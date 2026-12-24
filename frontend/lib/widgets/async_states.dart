@@ -174,7 +174,7 @@ void showSnack(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-/// Uppercase section label, as on the results screen.
+/// Small sentence-case section label, as on the results screen.
 class SectionLabel extends StatelessWidget {
   const SectionLabel(this.label, {super.key, this.trailing});
 
@@ -185,7 +185,7 @@ class SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final title = Text(
-      label.toUpperCase(),
+      label,
       style: text.labelSmall!.copyWith(color: context.appColors.textMuted),
     );
     if (trailing == null) return title;

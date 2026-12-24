@@ -111,15 +111,19 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
     await _submit();
   }
 
-  String _greeting() {
+  /// "Good evening, Hamza. What service do you need today?", or just the
+  /// question when there is no username.
+  String _heading() {
+    const question = 'What service do you need today?';
+    final name = widget.username?.trim();
+    if (name == null || name.isEmpty) return question;
     final hour = DateTime.now().hour;
     final part = hour < 12
         ? 'Good morning'
         : hour < 17
         ? 'Good afternoon'
         : 'Good evening';
-    final name = widget.username?.trim();
-    return (name == null || name.isEmpty) ? part : '$part, $name';
+    return '$part, $name. $question';
   }
 
   @override
@@ -176,15 +180,10 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        _greeting(),
-                        style: text.titleMedium!.copyWith(color: c.textMuted),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
                       Semantics(
                         header: true,
                         child: Text(
-                          'What service do you need today?',
+                          _heading(),
                           style: isMobile
                               ? text.displaySmall
                               : text.displayMedium,
@@ -206,20 +205,12 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                         hintText:
                             'e.g. Mera AC kharab hai, G-13 Islamabad mein '
                             'repair chahiye',
-                        footer: Text(
-                          'Include your area and city',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.bodySmall!.copyWith(
-                            color: c.textSecondary,
-                          ),
-                        ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       CurrentLocationToggle(enabled: !_locating),
                       const SizedBox(height: AppSpacing.lg),
                       Text(
-                        'SUGGESTIONS',
+                        'Suggestions',
                         style: text.labelSmall!.copyWith(color: c.textMuted),
                       ),
                       const SizedBox(height: AppSpacing.sm),

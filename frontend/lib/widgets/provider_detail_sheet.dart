@@ -297,7 +297,7 @@ class _ProviderDetailsViewState extends ConsumerState<ProviderDetailsView> {
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        'Provider details',
+                        provider.name ?? 'Provider details',
                         style: text.titleLarge,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -498,11 +498,12 @@ class _CommunitySection extends ConsumerWidget {
             style: text.bodySmall,
           ),
           for (final r in all) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const Divider(height: AppSpacing.lg),
             ReviewTile(
               key: ValueKey('review-${r.id ?? r.authorName}-${r.isMine}'),
               review: r,
               isMine: r.isMine,
+              inList: true,
               trailing: r.isMine
                   ? Row(
                       mainAxisSize: MainAxisSize.min,
@@ -617,6 +618,7 @@ class ReviewTile extends StatelessWidget {
     this.title,
     this.trailing,
     this.isMine = false,
+    this.inList = false,
   });
 
   final Review review;
@@ -625,6 +627,11 @@ class ReviewTile extends StatelessWidget {
   final String? title;
   final Widget? trailing;
   final bool isMine;
+
+  /// True inside a list that already has a card around it and dividers
+  /// between items: no fill, radius or padding of its own. False (Activity
+  /// tab) keeps the filled surface box.
+  final bool inList;
 
   @override
   Widget build(BuildContext context) {
@@ -643,8 +650,10 @@ class ReviewTile extends StatelessWidget {
       null => null,
     };
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(color: c.surface, borderRadius: AppRadii.smAll),
+      padding: inList ? EdgeInsets.zero : const EdgeInsets.all(AppSpacing.sm),
+      decoration: inList
+          ? null
+          : BoxDecoration(color: c.surface, borderRadius: AppRadii.smAll),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -686,7 +695,14 @@ class ReviewTile extends StatelessWidget {
           ),
           if (resolved != null || subs.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.xxs),
-            Text([?resolved, ...subs].join(' · '), style: text.bodySmall),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xxs,
+              children: [
+                for (final s in [?resolved, ...subs])
+                  Text(s, style: text.bodySmall),
+              ],
+            ),
           ],
           if (review.body.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.xs),

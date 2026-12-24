@@ -33,7 +33,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 /// screen to focus the prompt so the user can type a location.
 enum ResultsExit { focusPrompt }
 
-/// Top pick plus the remaining results, in rank order, without duplicates.
+/// Best match plus the remaining results, in rank order, without duplicates.
 class RankedResults {
   const RankedResults(this.topPick, this.others);
 
@@ -971,7 +971,10 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         children: [
           Row(
             children: [
-              const IconTile(icon: PhosphorIconsRegular.arrowsLeftRight, size: 36),
+              const IconTile(
+                icon: PhosphorIconsRegular.arrowsLeftRight,
+                size: 36,
+              ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
@@ -1008,7 +1011,10 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         children: [
           Row(
             children: [
-              const IconTile(icon: PhosphorIconsRegular.calendarCheck, size: 36),
+              const IconTile(
+                icon: PhosphorIconsRegular.calendarCheck,
+                size: 36,
+              ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(child: Text('Ready to book?', style: text.titleMedium)),
             ],
@@ -1042,7 +1048,7 @@ class _SectionLabel extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.xs),
       child: Text(
-        label.toUpperCase(),
+        label,
         style: text.labelSmall!.copyWith(color: context.appColors.textMuted),
       ),
     );

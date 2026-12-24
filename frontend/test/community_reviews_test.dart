@@ -142,10 +142,10 @@ void main() {
     expect(find.text('Quick and tidy'), findsOneWidget);
     expect(find.text('Came late'), findsOneWidget);
     expect(find.text('Mine'), findsOneWidget);
-    expect(
-      find.text('Problem resolved · Quality 5/5 · Punctuality 4/5'),
-      findsOneWidget,
-    );
+    // Sub-scores are separate items in a Wrap, without separator dots.
+    for (final s in ['Problem resolved', 'Quality 5/5', 'Punctuality 4/5']) {
+      expect(find.text(s), findsOneWidget);
+    }
     // One tile per review (my_review is not shown twice).
     expect(find.text('Self-reported'), findsNWidgets(3));
     expect(find.byKey(const ValueKey('review-you')), findsOneWidget);
@@ -211,8 +211,9 @@ void main() {
     );
     expect(find.text('bilal'), findsNothing);
     // The pull must pass a share of the (tall) test viewport to arm.
+    // The name is also the app bar title now; fling the one in the list.
     await tester.fling(
-      find.text('Ali Electric').first,
+      find.text('Ali Electric').last,
       const Offset(0, 1500),
       1000,
     );

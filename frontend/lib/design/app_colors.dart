@@ -60,8 +60,8 @@ class AppColors extends ThemeExtension<AppColors> {
 
   final Color textPrimary;
 
-  /// Secondary text. Meets WCAG AA (4.5:1) on [card]; use [textMuted] for
-  /// small text placed directly on [background] or [surface].
+  /// Secondary text. Meets WCAG AA (4.5:1) on [card], [background] and
+  /// [surface] (light: 5.3:1, 4.9:1 and 4.6:1).
   final Color textSecondary;
 
   /// AA-safe secondary text for small sizes on [background] and [surface].
@@ -87,7 +87,7 @@ class AppColors extends ThemeExtension<AppColors> {
     card: Color(0xFFFFFFFF),
     border: Color(0xFFE8E4DE),
     textPrimary: Color(0xFF252522),
-    textSecondary: Color(0xFF77736D),
+    textSecondary: Color(0xFF6E6A64),
     textMuted: Color(0xFF6E6A64),
     success: Color(0xFF3F7D58),
     warning: Color(0xFF9A6412),

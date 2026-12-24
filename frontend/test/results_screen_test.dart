@@ -149,6 +149,15 @@ Finder _inCard(String placeId, Finder matching) => find.descendant(
   matching: matching,
 );
 
+/// Rating line such as "4.3 ★ (1,541)". The star is a Phosphor icon in a
+/// WidgetSpan, which reads as U+FFFC in the plain text.
+Finder _rating(String line) => find.byWidgetPredicate(
+  (w) =>
+      w is Text &&
+      w.textSpan != null &&
+      w.textSpan!.toPlainText().replaceAll('\uFFFC', '★') == line,
+);
+
 Finder _inBestCard(Finder matching) => find.descendant(
   of: find.byKey(const ValueKey('best-match-card')),
   matching: matching,
@@ -628,7 +637,7 @@ void main() {
       expect(find.text('Biryani near Bahria Town Phase 8'), findsOneWidget);
       expect(find.textContaining("couldn't find Block X"), findsOneWidget);
       expect(find.text('2 results'), findsOneWidget);
-      expect(find.text('Top pick'), findsOneWidget);
+      expect(find.text('Best match'), findsOneWidget);
 
       // Selected provider appears once, not again in the list below.
       expect(find.text('Savour Foods'), findsOneWidget);
@@ -640,7 +649,7 @@ void main() {
       expect(find.text('About 1.7 km away'), findsOneWidget);
 
       // Verified rating shown; unverified rating hidden.
-      expect(find.text('4.5 ★'), findsOneWidget);
+      expect(_rating('4.5 ★'), findsOneWidget);
       expect(find.textContaining('3.9'), findsNothing);
 
       // No recommendations: no tabs and no attribution line.
@@ -681,7 +690,7 @@ void main() {
       );
       expect(find.text('Try a nearby area'), findsOneWidget);
       expect(find.text('Search for a different dish'), findsOneWidget);
-      expect(find.text('Top pick'), findsNothing);
+      expect(find.text('Best match'), findsNothing);
       _expectNoDeveloperWording(tester);
 
       await tester.tap(find.text('Try another search'));
@@ -709,7 +718,7 @@ void main() {
       expect(find.textContaining('4.0'), findsNothing);
       expect(find.textContaining('★'), findsNothing);
       expect(find.textContaining('%'), findsNothing);
-      expect(find.text('Top pick'), findsOneWidget);
+      expect(find.text('Best match'), findsOneWidget);
       expect(find.text(_attribution), findsNothing);
       // Old providers have no links, so no action buttons.
       expect(find.text('Call'), findsNothing);
@@ -752,7 +761,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(_inBestCard(find.text('4.3 ★ (1,541)')), findsOneWidget);
+      expect(_inBestCard(_rating('4.3 ★ (1,541)')), findsOneWidget);
       expect(_inBestCard(find.text('3.9 km by road · 8 min')), findsOneWidget);
       expect(
         _inBestCard(find.text('Open now · Today: 12:00 PM - 12:00 AM')),
@@ -789,12 +798,12 @@ void main() {
 
       // Straight-line distance, closed place, rating without decimals lost.
       expect(_inCard('p3', find.text('About 1.2 km away')), findsOneWidget);
-      expect(_inCard('p3', find.text('4.0 ★ (870)')), findsOneWidget);
+      expect(_inCard('p3', _rating('4.0 ★ (870)')), findsOneWidget);
       expect(
         _inCard('p4', find.text('Closed now · Today: Closed')),
         findsOneWidget,
       );
-      expect(_inCard('p4', find.text('4.6 ★ (5,002)')), findsOneWidget);
+      expect(_inCard('p4', _rating('4.6 ★ (5,002)')), findsOneWidget);
 
       // One attribution line, at the bottom.
       expect(find.text(_attribution), findsOneWidget);
@@ -914,7 +923,8 @@ void main() {
       final sheet = find.byType(ProviderDetailsView);
       expect(sheet, findsOneWidget);
       Finder inSheet(Finder f) => find.descendant(of: sheet, matching: f);
-      expect(inSheet(find.text('Bundu Khan')), findsOneWidget);
+      // Name as the app bar title and as the heading.
+      expect(inSheet(find.text('Bundu Khan')), findsNWidgets(2));
       expect(inSheet(find.text('Opening hours')), findsOneWidget);
       for (final day in [
         'Monday',
@@ -1020,7 +1030,7 @@ void main() {
         _inBestCard(find.text('Closest electrician with good reviews.')),
         findsOneWidget,
       );
-      expect(_inBestCard(find.text('4.2 ★ (42)')), findsOneWidget);
+      expect(_inBestCard(_rating('4.2 ★ (42)')), findsOneWidget);
       expect(find.text('Estimated price'), findsOneWidget);
       expect(find.text('Ready to book?'), findsOneWidget);
       expect(find.text(_attribution), findsOneWidget);

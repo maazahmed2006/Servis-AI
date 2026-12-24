@@ -256,7 +256,7 @@ class StarPicker extends StatelessWidget {
                       ? PhosphorIconsFill.star
                       : PhosphorIconsRegular.star,
                   size: size,
-                  color: (value ?? 0) >= i ? c.accent : c.textSecondary,
+                  color: (value ?? 0) >= i ? c.primary : c.textSecondary,
                 ),
               ),
             ),

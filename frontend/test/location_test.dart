@@ -200,11 +200,15 @@ Future<void> _type(WidgetTester tester, String text) async {
 }
 
 Future<void> _send(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('prompt-send-button')));
   await tester.tap(find.byKey(const ValueKey('prompt-send-button')));
   await tester.pumpAndSettle();
 }
 
 Future<void> _tick(WidgetTester tester) async {
+  // The greeting is part of the headline now, so the checkbox can sit below
+  // the 800x600 test viewport.
+  await tester.ensureVisible(_checkbox);
   await tester.tap(_checkbox);
   await tester.pumpAndSettle();
 }

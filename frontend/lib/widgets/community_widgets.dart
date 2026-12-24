@@ -114,7 +114,7 @@ class StarRow extends StatelessWidget {
                       ? PhosphorIconsFill.starHalf
                       : PhosphorIconsRegular.star),
             size: size,
-            color: c.accent,
+            color: c.primary,
           ),
       ],
     );

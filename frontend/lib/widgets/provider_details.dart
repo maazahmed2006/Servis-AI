@@ -189,9 +189,7 @@ class ProviderFacts extends StatelessWidget {
       if (open != null || hours != null)
         _Fact(
           icon: PhosphorIconsRegular.clock,
-          iconColor: open == null
-              ? null
-              : (open ? c.success : c.error),
+          iconColor: open == null ? null : (open ? c.success : c.error),
           expand: true,
           child: Text.rich(
             TextSpan(
@@ -241,7 +239,8 @@ class ProviderFacts extends StatelessWidget {
   }
 }
 
-/// "4.3 ★ (1,541)" with the star in the accent colour.
+/// "4.3 ★ (1,541)" with the Phosphor star icon, in the primary colour, in
+/// place of the text glyph.
 class _RatingText extends StatelessWidget {
   const _RatingText({required this.line});
 
@@ -258,7 +257,14 @@ class _RatingText extends StatelessWidget {
       TextSpan(
         children: [
           TextSpan(text: line.substring(0, star)),
-          TextSpan(text: '★', style: TextStyle(color: c.accent)),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Icon(
+              PhosphorIconsFill.star,
+              size: (base.fontSize ?? 14) + 1,
+              color: c.primary,
+            ),
+          ),
           TextSpan(
             text: line.substring(star + 1),
             style: text.bodyMedium!.copyWith(color: c.textSecondary),
@@ -266,6 +272,7 @@ class _RatingText extends StatelessWidget {
         ],
       ),
       style: base,
+      semanticsLabel: line.replaceFirst('★', 'stars'),
     );
   }
 }
@@ -336,10 +343,7 @@ class MatchReasonBox extends StatelessWidget {
     final c = context.appColors;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadii.smAll,
-      ),
+      decoration: BoxDecoration(color: c.surface, borderRadius: AppRadii.smAll),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

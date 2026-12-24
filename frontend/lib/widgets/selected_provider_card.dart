@@ -8,7 +8,7 @@ import 'provider_detail_sheet.dart';
 import 'provider_details.dart';
 import 'save_provider_button.dart';
 
-/// The top pick: the first and best result for the request. Tapping it
+/// The best match: the first and best result for the request. Tapping it
 /// opens the details sheet.
 class SelectedProviderCard extends StatelessWidget {
   const SelectedProviderCard({
@@ -16,7 +16,7 @@ class SelectedProviderCard extends StatelessWidget {
     required this.provider,
     this.reason,
     this.category,
-    this.label = 'Top pick',
+    this.label = 'Best match',
   });
 
   final ProviderListing provider;
@@ -27,7 +27,7 @@ class SelectedProviderCard extends StatelessWidget {
   /// Request category, used only to pick the icon.
   final String? category;
 
-  /// Pill text, "Top pick" (older responses) or "Best match".
+  /// Pill text.
   final String label;
 
   /// Name and category with the save toggle on the right.

@@ -56,9 +56,9 @@ abstract final class AppTypography {
       bodyLarge: sans(16, FontWeight.w400, 1.55),
       bodyMedium: sans(14, FontWeight.w400, 1.5),
       bodySmall: sans(12, FontWeight.w400, 1.45, color: c.textMuted),
-      labelLarge: sans(14, FontWeight.w600, 1.2, tracking: 0.1),
-      labelMedium: sans(12, FontWeight.w500, 1.2, tracking: 0.2),
-      labelSmall: sans(11, FontWeight.w500, 1.2, tracking: 0.4),
+      labelLarge: sans(14, FontWeight.w600, 1.2),
+      labelMedium: sans(12, FontWeight.w500, 1.2),
+      labelSmall: sans(11, FontWeight.w500, 1.2),
     );
   }
 }

@@ -101,7 +101,9 @@ class _CompareSelectionSheetState extends State<_CompareSelectionSheet> {
           PillButton(
             key: const ValueKey('compare-start'),
             label: n < _min ? 'Select at least $_min' : 'Compare $n providers',
-            trailingIcon: n < _min ? null : PhosphorIconsRegular.arrowsLeftRight,
+            trailingIcon: n < _min
+                ? null
+                : PhosphorIconsRegular.arrowsLeftRight,
             expand: true,
             onPressed: n < _min
                 ? null
@@ -117,7 +119,8 @@ class _CompareSelectionSheetState extends State<_CompareSelectionSheet> {
 typedef _Criterion = (String label, String? Function(ProviderListing p));
 
 final List<_Criterion> _criteria = [
-  ('Google rating', formatRatingLine),
+  // The row label names the rating, so the cell drops the text star.
+  ('Google rating', (p) => formatRatingLine(p)?.replaceFirst(' ★', '')),
   ('Community rating', (p) => formatCommunityRating(p.communityRating)),
   (
     'Your rating',
