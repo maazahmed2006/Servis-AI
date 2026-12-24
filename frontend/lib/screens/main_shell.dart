@@ -39,7 +39,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     NavigationDestination(
       icon: Icon(PhosphorIconsRegular.bookmarkSimple),
       selectedIcon: Icon(PhosphorIconsFill.bookmarkSimple),
-      label: 'My Providers',
+      label: 'Saved',
     ),
     NavigationDestination(
       icon: Icon(PhosphorIconsRegular.clockCounterClockwise),

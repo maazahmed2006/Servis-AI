@@ -262,7 +262,7 @@ void main() {
     for (final label in [
       'Home',
       'Explore',
-      'My Providers',
+      'Saved',
       'Activity',
       'Profile',
     ]) {
