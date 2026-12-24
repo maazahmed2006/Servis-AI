@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../design/design.dart';
 import '../models/provider.dart';
+import 'community_widgets.dart';
 import 'provider_actions.dart';
 import 'provider_detail_sheet.dart';
 import 'provider_details.dart';
+import 'save_provider_button.dart';
 
 /// A list of results as separate tappable cards, in the given order.
 class TopMatchesList extends StatelessWidget {
@@ -56,6 +58,17 @@ class ProviderCard extends StatelessWidget {
   final String? category;
   final bool bestMatch;
 
+  /// Name and category with the save toggle on the right.
+  Widget _titleRow() => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: ProviderTitle(provider: provider, category: category),
+      ),
+      SaveProviderButton(provider: provider),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final summary = provider.summary;
@@ -67,8 +80,12 @@ class ProviderCard extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: StatusPill(label: 'Best match', tone: StatusTone.accent),
         ),
-      ProviderTitle(provider: provider, category: category),
+      _titleRow(),
       ProviderFacts(provider: provider, compact: true),
+      if (provider.communityRating?.hasRatings ?? false)
+        CommunityRatingLine(rating: provider.communityRating),
+      if (provider.personal?.reasons.isNotEmpty ?? false)
+        PersonalReasonChips(reasons: provider.personal!.reasons),
       if (provider.services.isNotEmpty)
         ServiceChips(services: provider.services),
       if (summary != null) ProviderSummary(text: summary, maxLines: 2),

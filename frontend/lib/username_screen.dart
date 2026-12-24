@@ -3,27 +3,39 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class UsernameScreen extends StatefulWidget {
-  const UsernameScreen({super.key, required this.onSaved});
+  const UsernameScreen({
+    super.key,
+    required this.onSaved,
+    this.initialUsername,
+  });
 
   /// Called after the username is stored. AuthGate then shows the request
   /// screen, so sign-out keeps working from there.
   final ValueChanged<String> onSaved;
+
+  /// Set when changing an existing username from the Profile tab: the
+  /// field is prefilled and a back button is shown.
+  final String? initialUsername;
+
+  bool get isEditing => initialUsername != null;
 
   @override
   State<UsernameScreen> createState() => _UsernameScreenState();
 }
 
 class _UsernameScreenState extends State<UsernameScreen> {
-  final _usernameController = TextEditingController();
+  late final _usernameController = TextEditingController(
+    text: widget.initialUsername,
+  );
   final _supabase = Supabase.instance.client;
   bool _isLoading = false;
 
   Future<void> _saveUsername() async {
     final username = _usernameController.text.trim();
     if (username.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a username')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please enter a username')));
       return;
     }
 
@@ -44,9 +56,9 @@ class _UsernameScreenState extends State<UsernameScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not save username: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not save username: $e')));
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -67,13 +79,22 @@ class _UsernameScreenState extends State<UsernameScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const ContentWidth(
+            ContentWidth(
               maxWidth: 1200,
               child: SizedBox(
                 height: 64,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: BrandMark(),
+                child: Row(
+                  children: [
+                    if (widget.isEditing) ...[
+                      IconTileButton(
+                        icon: Icons.arrow_back_rounded,
+                        tooltip: 'Back',
+                        onPressed: () => Navigator.of(context).maybePop(),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                    ],
+                    const BrandMark(),
+                  ],
                 ),
               ),
             ),
@@ -133,7 +154,9 @@ class _UsernameScreenState extends State<UsernameScreen> {
                           PillButton(
                             label: _isLoading
                                 ? 'Saving…'
-                                : 'Continue to Chat',
+                                : (widget.isEditing
+                                      ? 'Save username'
+                                      : 'Continue to Chat'),
                             trailingIcon: _isLoading
                                 ? null
                                 : Icons.arrow_forward_rounded,

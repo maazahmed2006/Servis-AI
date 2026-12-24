@@ -121,10 +121,17 @@ void _expectNoDeveloperWording(WidgetTester tester) {
   expect(strings, isNotEmpty);
   final hits = strings.where((s) => _forbidden.hasMatch(s)).toList();
   expect(hits, isEmpty, reason: 'Developer wording on screen: $hits');
-  // "Google" may only appear in the attribution line and the maps action.
+  // "Google" may only appear in the attribution line, the maps action and
+  // the details page's "From Google" section (heading and source line).
+  const allowed = {
+    _attribution,
+    'Open in Google Maps',
+    'From Google',
+    'Source: Google Places',
+  };
   final google = strings
       .where((s) => s.toLowerCase().contains('google'))
-      .where((s) => s != _attribution && s != 'Open in Google Maps')
+      .where((s) => !allowed.contains(s))
       .toList();
   expect(google, isEmpty, reason: 'Unexpected data-source text: $google');
 }
@@ -553,7 +560,8 @@ Map<String, dynamic> _googleFoodResponse() => {
   },
   'selected_provider': _googlePlaces.first,
   'top_matches': _googlePlaces,
-  'matching_reason': 'Kolachi Grill is open now, serves biryani and is '
+  'matching_reason':
+      'Kolachi Grill is open now, serves biryani and is '
       'highly rated nearby.',
   'recommendations': {
     'best_match_id': 'p1',
@@ -936,7 +944,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(opened.last.toString(), 'https://maps.google.com/?cid=4');
 
-      await tester.tap(find.byTooltip('Close'));
+      // Full-screen details page (was a bottom sheet): Back closes it.
+      await tester.tap(find.byTooltip('Back').first);
       await tester.pumpAndSettle();
       expect(find.byType(ProviderDetailsView), findsNothing);
     });

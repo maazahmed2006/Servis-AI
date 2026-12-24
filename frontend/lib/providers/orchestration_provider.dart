@@ -2,10 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/orchestration_response.dart';
 import '../services/api_service.dart';
+import '../services/auth_session.dart';
 import '../services/dialing_region.dart';
 import '../services/location_service.dart';
 
-final apiServiceProvider = Provider((ref) => ApiService());
+/// Sends the Supabase access token (when signed in) with every call.
+final apiServiceProvider = Provider<ApiService>(
+  (ref) => ApiService(auth: ref.watch(authSessionProvider)),
+);
 
 class OrchestrationState {
   final OrchestrationResponse? response;
@@ -101,10 +105,7 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
     } catch (e, st) {
       // Detail stays in debug logs; the UI shows a friendly message.
       debugPrint('orchestrate failed: $e\n$st');
-      state = OrchestrationState(
-        isLoading: false,
-        error: e.toString(),
-      );
+      state = OrchestrationState(isLoading: false, error: e.toString());
     }
   }
 
@@ -157,17 +158,18 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
 
       // Serialize top matches for cancellation recovery
       final topMatchesList = (currentResponse.topMatches ?? [])
-          .map((m) => <String, dynamic>{
-                'name': m.name,
-                'rating': m.rating,
-                'distance_km': m.distanceKm,
-                'final_matching_score': m.matchingScore,
-                'address': m.address,
-              })
+          .map(
+            (m) => <String, dynamic>{
+              'name': m.name,
+              'rating': m.rating,
+              'distance_km': m.distanceKm,
+              'final_matching_score': m.matchingScore,
+              'address': m.address,
+            },
+          )
           .toList();
 
       final bookingResponse = await api.confirmBooking(
-        userId: 'demo_user',
         intent: intentMap,
         selectedProvider: providerMap,
         pricing: pricingMap,
@@ -187,6 +189,7 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
         selectedProvider: currentResponse.selectedProvider,
         topMatches: currentResponse.topMatches,
         matchingReason: currentResponse.matchingReason,
+        personalization: currentResponse.personalization,
         pricing: currentResponse.pricing,
         booking: bookingResponse.booking,
         lifecycle: bookingResponse.lifecycle,
@@ -196,10 +199,7 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
       state = OrchestrationState(response: merged, isBooking: false);
     } catch (e, st) {
       debugPrint('confirmBooking failed: $e\n$st');
-      state = state.copyWith(
-        isBooking: false,
-        error: e.toString(),
-      );
+      state = state.copyWith(isBooking: false, error: e.toString());
     }
   }
 
@@ -228,4 +228,5 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
 
 final orchestrationProvider =
     NotifierProvider<OrchestrationNotifier, OrchestrationState>(
-        OrchestrationNotifier.new);
+      OrchestrationNotifier.new,
+    );

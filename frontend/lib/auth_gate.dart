@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:chatbotui/screens/request_screen.dart';
+import 'package:chatbotui/screens/main_shell.dart';
 import 'package:chatbotui/username_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'homepage.dart';
 
 /// Root of the app. Shows the landing page when signed out, and the username
-/// setup or the request screen when signed in.
+/// setup or the main tabs ([MainShell]) when signed in.
 ///
 /// It starts from the session Supabase already restored and then follows
 /// auth events, so a sign-in from the login page, an OAuth redirect or a
@@ -48,9 +48,9 @@ class _AuthGateState extends State<AuthGate> {
         // For example a failed OAuth redirect or an expired refresh token.
         if (!mounted) return;
         final message = error is AuthException ? error.message : '$error';
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(content: Text('Sign-in failed: $message')),
-        );
+        ScaffoldMessenger.maybeOf(
+          context,
+        )?.showSnackBar(SnackBar(content: Text('Sign-in failed: $message')));
       },
     );
   }
@@ -121,9 +121,12 @@ class _AuthGateState extends State<AuthGate> {
             }),
           );
         }
-        return RequestScreen(
+        return MainShell(
           key: ValueKey(session.user.id),
           username: username,
+          onUsernameChanged: (name) => setState(() {
+            _usernameFuture = Future.value(name);
+          }),
         );
       },
     );

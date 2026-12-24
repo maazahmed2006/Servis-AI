@@ -4,6 +4,7 @@ import 'pricing.dart';
 import 'booking.dart';
 import 'lifecycle_event.dart';
 import 'agent_trace.dart';
+import 'community.dart';
 import 'recommendations.dart';
 
 class OrchestrationResponse {
@@ -20,6 +21,9 @@ class OrchestrationResponse {
 
   /// Google Places orderings. Null on older responses.
   final Recommendations? recommendations;
+
+  /// Signed-in requests only; null without a token or on older responses.
+  final Personalization? personalization;
 
   final Pricing? pricing;
   final Booking? booking;
@@ -45,6 +49,7 @@ class OrchestrationResponse {
     this.topMatches,
     this.matchingReason,
     this.recommendations,
+    this.personalization,
     this.pricing,
     this.booking,
     this.lifecycle,
@@ -67,8 +72,8 @@ class OrchestrationResponse {
           : null,
       topMatches: json['top_matches'] != null
           ? (json['top_matches'] as List)
-              .map((i) => TopMatch.fromJson(i))
-              .toList()
+                .map((i) => TopMatch.fromJson(i))
+                .toList()
           : null,
       matchingReason: json['matching_reason'],
       recommendations: json['recommendations'] is Map
@@ -76,17 +81,20 @@ class OrchestrationResponse {
               Map<String, dynamic>.from(json['recommendations'] as Map),
             )
           : null,
-      pricing:
-          json['pricing'] != null ? Pricing.fromJson(json['pricing']) : null,
-      booking:
-          json['booking'] != null ? Booking.fromJson(json['booking']) : null,
+      personalization: Personalization.fromJson(json['personalization']),
+      pricing: json['pricing'] != null
+          ? Pricing.fromJson(json['pricing'])
+          : null,
+      booking: json['booking'] != null
+          ? Booking.fromJson(json['booking'])
+          : null,
       lifecycle: json['lifecycle'] != null
           ? Lifecycle.fromJson(json['lifecycle'])
           : null,
       agentTrace: json['agent_trace'] != null
           ? (json['agent_trace'] as List)
-              .map((i) => AgentTrace.fromJson(i))
-              .toList()
+                .map((i) => AgentTrace.fromJson(i))
+                .toList()
           : null,
       clarificationReason:
           json['clarification_reason'] is String &&

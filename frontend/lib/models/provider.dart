@@ -1,3 +1,4 @@
+import 'community.dart';
 import 'matching_scores.dart';
 
 /// Fields shared by [SelectedProvider] and [TopMatch] that the results
@@ -68,6 +69,13 @@ abstract interface class ProviderListing {
   /// e.g. "Dine-in", "Takeaway". Empty when unknown.
   List<String> get services;
   String? get summary;
+
+  /// Servis AI community rating (separate from the Google [rating]).
+  /// Null when the backend could not load it or on older responses.
+  CommunityRating? get communityRating;
+
+  /// Saved / rated-by-you info; only present for signed-in requests.
+  PersonalInfo? get personal;
 }
 
 String? _string(dynamic v) => v is String && v.trim().isNotEmpty ? v : null;
@@ -103,6 +111,8 @@ class PlaceDetails {
   final String? priceRange;
   final List<String> services;
   final String? summary;
+  final CommunityRating? communityRating;
+  final PersonalInfo? personal;
 
   const PlaceDetails({
     this.placeId,
@@ -121,6 +131,8 @@ class PlaceDetails {
     this.priceRange,
     this.services = const [],
     this.summary,
+    this.communityRating,
+    this.personal,
   });
 
   factory PlaceDetails.fromJson(Map<String, dynamic> json) {
@@ -141,6 +153,8 @@ class PlaceDetails {
       priceRange: _string(json['price_range']),
       services: _strings(json['services']) ?? const [],
       summary: _string(json['summary']),
+      communityRating: CommunityRating.fromJson(json['community_rating']),
+      personal: PersonalInfo.fromJson(json['personal']),
     );
   }
 }
@@ -165,6 +179,8 @@ mixin PlaceDetailsAccess {
   String? get priceRange => details.priceRange;
   List<String> get services => details.services;
   String? get summary => details.summary;
+  CommunityRating? get communityRating => details.communityRating;
+  PersonalInfo? get personal => details.personal;
 }
 
 class SelectedProvider with PlaceDetailsAccess implements ProviderListing {
@@ -221,8 +237,12 @@ class SelectedProvider with PlaceDetailsAccess implements ProviderListing {
       distanceKm: (json['distance_km'] as num?)?.toDouble(),
       matchingScore: (json['matching_score'] as num?)?.toDouble(),
       source: json['source'],
-      ratingEstimated: json['rating_estimated'] is bool ? json['rating_estimated'] : null,
-      metricsEstimated: json['metrics_estimated'] is bool ? json['metrics_estimated'] : null,
+      ratingEstimated: json['rating_estimated'] is bool
+          ? json['rating_estimated']
+          : null,
+      metricsEstimated: json['metrics_estimated'] is bool
+          ? json['metrics_estimated']
+          : null,
       categoryLabel: _string(json['category_label']),
       matchReason: _string(json['match_reason']),
       distanceType: _string(json['distance_type']),

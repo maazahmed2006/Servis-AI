@@ -1,14 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../design/design.dart';
+import '../models/customer.dart';
 import '../models/provider.dart';
+import '../providers/customer_providers.dart';
+import '../providers/orchestration_provider.dart';
+import '../screens/review_form_screen.dart';
+import '../services/auth_session.dart';
+import 'async_states.dart';
+import 'community_widgets.dart';
 import 'provider_actions.dart';
 import 'provider_details.dart';
+import 'report_sheet.dart';
+import 'save_provider_button.dart';
 
-/// Opens the details sheet for one result.
-///
-/// The sheet has its own [ScaffoldMessenger] so a "couldn't open" snackbar
-/// shows above the sheet instead of behind it.
+/// Shares plain text through the platform share sheet. Overridden in tests.
+typedef TextSharer = Future<void> Function(String text, {String? subject});
+
+final textSharerProvider = Provider<TextSharer>(
+  (ref) =>
+      (text, {subject}) async =>
+          SharePlus.instance.share(ShareParams(text: text, subject: subject)),
+);
+
+/// Opens the full-screen details page for one result or saved provider.
 Future<void> showProviderDetails(
   BuildContext context, {
   required ProviderListing provider,
@@ -16,41 +33,47 @@ Future<void> showProviderDetails(
   String? reason,
   bool isBestMatch = false,
 }) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (_) => DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.85,
-      minChildSize: 0.4,
-      maxChildSize: 0.95,
-      builder: (context, controller) => ScaffoldMessenger(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: ProviderDetailsView(
-            provider: provider,
-            category: category,
-            reason: reason,
-            isBestMatch: isBestMatch,
-            controller: controller,
-          ),
-        ),
+  return Navigator.push<void>(
+    context,
+    MaterialPageRoute(
+      builder: (_) => ProviderDetailsView(
+        provider: provider,
+        category: category,
+        reason: reason,
+        isBestMatch: isBestMatch,
       ),
     ),
   );
 }
 
-/// Everything known about one result, including the weekly hours.
-class ProviderDetailsView extends StatelessWidget {
+/// Text for the share sheet. Missing values are left out.
+String shareTextFor(ProviderListing p) {
+  final lines = <String>[
+    p.name ?? 'Unnamed place',
+    ?p.categoryLabel,
+    ?p.address,
+    if ((p.phoneInternational ?? p.phone) != null)
+      'Phone: ${p.phoneInternational ?? p.phone}',
+    if (formatVerifiedRating(p) != null)
+      'Google rating: ${formatRatingLine(p)}',
+    if (formatCommunityRating(p.communityRating) != null)
+      'Servis AI community: ${formatCommunityRating(p.communityRating)}',
+    if (webUri(p.website) != null) p.website!,
+    if (webUri(p.mapsUrl) != null) p.mapsUrl!,
+  ];
+  return '${lines.join('\n')}\n\nShared from Servis AI';
+}
+
+/// Everything known about one provider: Google details, the Servis AI
+/// community section and the Save / Share / Review / Contact / Report
+/// actions. Saving, reviewing and reporting need a `place_id`.
+class ProviderDetailsView extends ConsumerStatefulWidget {
   const ProviderDetailsView({
     super.key,
     required this.provider,
     this.category,
     this.reason,
     this.isBestMatch = false,
-    this.controller,
   });
 
   final ProviderListing provider;
@@ -59,78 +82,548 @@ class ProviderDetailsView extends StatelessWidget {
   /// Why this result fits. Defaults to the provider's own match reason.
   final String? reason;
   final bool isBestMatch;
-  final ScrollController? controller;
+
+  @override
+  ConsumerState<ProviderDetailsView> createState() =>
+      _ProviderDetailsViewState();
+}
+
+class _ProviderDetailsViewState extends ConsumerState<ProviderDetailsView> {
+  ProviderListing get provider => widget.provider;
+  late final ProviderRef? _ref = ProviderRef.fromListing(provider);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(recentlyViewedProvider.notifier).record(provider);
+    });
+  }
+
+  bool get _signedIn => ref.read(authUserIdProvider) != null;
+
+  Future<void> _share() async {
+    try {
+      await ref.read(textSharerProvider)(
+        shareTextFor(provider),
+        subject: provider.name,
+      );
+    } catch (e) {
+      debugPrint('share failed: $e');
+      if (mounted) showSnack(context, "Couldn't open the share sheet.");
+    }
+  }
+
+  Future<void> _writeReview(Review? existing) async {
+    final r = _ref;
+    if (r == null) return;
+    if (!_signedIn) {
+      showSnack(context, 'Sign in required to write a review.');
+      return;
+    }
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ReviewFormScreen(provider: r, existing: existing),
+      ),
+    );
+    if (saved == true && mounted) {
+      _refreshAfterReviewChange(r.placeId);
+      showSnack(context, existing == null ? 'Review posted' : 'Review updated');
+    }
+  }
+
+  void _refreshAfterReviewChange(String placeId) {
+    ref.invalidate(providerReviewsProvider(placeId));
+    ref.invalidate(myReviewsProvider);
+    // my_rating on saved providers comes from the user's review.
+    ref.read(favoritesProvider.notifier).load();
+  }
+
+  Future<void> _deleteReview() async {
+    final r = _ref;
+    if (r == null) return;
+    final c = context.appColors;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete your review?'),
+        content: const Text('This removes your rating and comment.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            style: TextButton.styleFrom(foregroundColor: c.textPrimary),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: c.error),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await ref.read(apiServiceProvider).deleteMyReview(r.placeId);
+      if (!mounted) return;
+      _refreshAfterReviewChange(r.placeId);
+      showSnack(context, 'Review deleted');
+    } catch (e) {
+      if (mounted) showSnack(context, "Couldn't delete. ${apiErrorMessage(e)}");
+    }
+  }
+
+  void _report() {
+    final r = _ref;
+    if (r == null) return;
+    if (!_signedIn) {
+      showSnack(context, 'Sign in required to report a listing.');
+      return;
+    }
+    showReportSheet(context, provider: r);
+  }
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final why = reason ?? provider.matchReason;
-    final hours = provider.openingHours;
+    final c = context.appColors;
+    final why = widget.reason ?? provider.matchReason;
     final summary = provider.summary;
+    final placeId = _ref?.placeId;
+    final reviews = placeId == null
+        ? null
+        : ref.watch(providerReviewsProvider(placeId));
+    final myReview = reviews?.value?.myReview;
+    ref.watch(favoritesProvider);
+    final saved =
+        placeId != null &&
+        ref.read(favoritesProvider.notifier).isSaved(provider);
+
+    final actions = Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
+      children: [
+        if (placeId != null)
+          OutlinedButton.icon(
+            key: const ValueKey('detail-save'),
+            onPressed: () => SaveProviderButton.toggle(context, ref, provider),
+            icon: Icon(
+              saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              size: 18,
+              color: c.primary,
+            ),
+            label: Text(saved ? 'Saved' : 'Save'),
+          ),
+        OutlinedButton.icon(
+          key: const ValueKey('detail-share'),
+          onPressed: _share,
+          icon: Icon(Icons.ios_share_rounded, size: 18, color: c.primary),
+          label: const Text('Share'),
+        ),
+        if (placeId != null && reviews != null && !reviews.isLoading)
+          OutlinedButton.icon(
+            key: const ValueKey('detail-review'),
+            onPressed: () => _writeReview(myReview),
+            icon: Icon(Icons.rate_review_outlined, size: 18, color: c.primary),
+            label: Text(myReview == null ? 'Write a review' : 'Edit review'),
+          ),
+        if (placeId != null)
+          OutlinedButton.icon(
+            key: const ValueKey('detail-report'),
+            onPressed: _report,
+            icon: Icon(Icons.flag_outlined, size: 18, color: c.primary),
+            label: const Text('Report incorrect info'),
+          ),
+      ],
+    );
 
     final children = <Widget>[
-      // Right padding leaves room for the pinned close button.
-      Padding(
-        padding: const EdgeInsets.only(right: 44 + AppSpacing.xs),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.isBestMatch) ...[
+            const StatusPill(label: 'Best match', tone: StatusTone.accent),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          Semantics(
+            header: true,
+            child: ProviderTitle(
+              provider: provider,
+              category: widget.category,
+              large: true,
+            ),
+          ),
+        ],
+      ),
+      if (provider.personal?.reasons.isNotEmpty ?? false)
+        PersonalReasonChips(reasons: provider.personal!.reasons),
+      if (provider.services.isNotEmpty)
+        ServiceChips(services: provider.services),
+      if (summary != null) ProviderSummary(text: summary),
+      if (why != null && why.trim().isNotEmpty) MatchReasonBox(reason: why),
+      actions,
+      if (ProviderActions.hasAny(provider)) ...[
+        const SectionLabel('Contact'),
+        ProviderActions(provider: provider, mapsLabel: 'Open in Google Maps'),
+      ],
+      _GoogleSection(provider: provider),
+      if (placeId != null && reviews != null)
+        _CommunitySection(
+          placeId: placeId,
+          reviews: reviews,
+          onWrite: () => _writeReview(myReview),
+          onDelete: _deleteReview,
+        ),
+    ];
+
+    return Scaffold(
+      body: SafeArea(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (isBestMatch) ...[
-              const StatusPill(label: 'Best match', tone: StatusTone.accent),
-              const SizedBox(height: AppSpacing.sm),
-            ],
-            Semantics(
-              header: true,
-              child: ProviderTitle(
-                provider: provider,
-                category: category,
-                large: true,
+            ContentWidth(
+              child: SizedBox(
+                height: 64,
+                child: Row(
+                  children: [
+                    const BackTileButton(),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        'Provider details',
+                        style: text.titleLarge,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.only(
+                  top: AppSpacing.sm,
+                  bottom: AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
+                ),
+                children: [
+                  ContentWidth(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < children.length; i++) ...[
+                          if (i > 0) const SizedBox(height: AppSpacing.md),
+                          children[i],
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
         ),
       ),
-      ProviderFacts(provider: provider),
-      if (provider.services.isNotEmpty)
-        ServiceChips(services: provider.services),
-      if (summary != null) ProviderSummary(text: summary),
-      if (why != null && why.trim().isNotEmpty) MatchReasonBox(reason: why),
-      if (ProviderActions.hasAny(provider))
-        ProviderActions(provider: provider, mapsLabel: 'Open in Google Maps'),
-      if (hours != null && hours.isNotEmpty) ...[
-        const Divider(),
-        Text('Opening hours', style: text.titleSmall),
-        _WeeklyHours(lines: hours, today: provider.hoursToday),
-      ],
-    ];
+    );
+  }
+}
 
-    return Stack(
-      children: [
-        ListView(
-          controller: controller,
-          padding: EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            0,
-            AppSpacing.lg,
-            AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
+/// Facts from Google Places: rating and count, distance, open status,
+/// address, phone, website, weekly hours and the source.
+class _GoogleSection extends StatelessWidget {
+  const _GoogleSection({required this.provider});
+
+  final ProviderListing provider;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final hours = provider.openingHours;
+    final site = webUri(provider.website);
+    final fromGoogle = provider.placeId != null;
+    final body = text.bodyMedium!.copyWith(color: c.textSecondary);
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            fromGoogle ? 'From Google' : 'Listing details',
+            style: text.titleSmall,
           ),
-          children: [
-            for (var i = 0; i < children.length; i++) ...[
-              if (i > 0) const SizedBox(height: AppSpacing.md),
-              children[i],
-            ],
+          const SizedBox(height: AppSpacing.sm),
+          ProviderFacts(provider: provider),
+          if (formatVerifiedRating(provider) == null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text('Rating not available', style: body),
           ],
-        ),
-        Positioned(
-          top: 0,
-          right: AppSpacing.md,
-          child: IconTileButton(
-            icon: Icons.close_rounded,
-            tooltip: 'Close',
-            onPressed: () => Navigator.of(context).pop(),
+          if (site != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(
+                    Icons.language_rounded,
+                    size: 16,
+                    color: c.textSecondary,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Expanded(child: Text(site.host, style: body)),
+              ],
+            ),
+          ],
+          if (hours != null && hours.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            const Divider(),
+            Text('Opening hours', style: text.titleSmall),
+            const SizedBox(height: AppSpacing.xs),
+            _WeeklyHours(lines: hours, today: provider.hoursToday),
+          ],
+          if (fromGoogle) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text('Source: Google Places', style: text.bodySmall),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Servis AI community reviews: average, sub-scores, resolved counts, the
+/// user's own review and the latest reviews. All self-reported.
+class _CommunitySection extends ConsumerWidget {
+  const _CommunitySection({
+    required this.placeId,
+    required this.reviews,
+    required this.onWrite,
+    required this.onDelete,
+  });
+
+  final String placeId;
+  final AsyncValue<ProviderReviews> reviews;
+  final VoidCallback onWrite;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+
+    final Widget content;
+    if (reviews.isLoading && !reviews.hasValue) {
+      content = const LoadingState(label: 'Loading reviews');
+    } else if (reviews.hasError && !reviews.hasValue) {
+      content = ErrorState(
+        error: reviews.error!,
+        onRetry: () => ref.invalidate(providerReviewsProvider(placeId)),
+      );
+    } else {
+      final data = reviews.value!;
+      final s = data.summary;
+      final others = data.items.where((r) => !r.isMine).toList();
+      content = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (s.count == 0 || s.average == null)
+            Text(
+              'No Servis AI reviews yet. Used this provider? Share how it '
+              'went.',
+              style: text.bodyMedium!.copyWith(color: c.textSecondary),
+            )
+          else ...[
+            Row(
+              children: [
+                Text(s.average!.toStringAsFixed(1), style: text.headlineMedium),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      StarRow(value: s.average!),
+                      Text(
+                        '${s.count} ${s.count == 1 ? 'review' : 'reviews'}',
+                        style: text.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            for (final (label, value) in [
+              ('Quality', s.quality),
+              ('Professionalism', s.professionalism),
+              ('Punctuality', s.punctuality),
+              ('Pricing fairness', s.pricingFairness),
+            ])
+              if (value != null) _ScoreRow(label: label, value: value),
+            if (s.resolvedYes + s.resolvedNo > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: Text(
+                  'Problem resolved: ${s.resolvedYes} yes, '
+                  '${s.resolvedNo} no',
+                  style: text.bodyMedium!.copyWith(color: c.textSecondary),
+                ),
+              ),
+          ],
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'Reviews are self-reported by Servis AI users and are not '
+            'verified.',
+            style: text.bodySmall,
           ),
-        ),
-      ],
+          if (data.myReview != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            ReviewTile(
+              review: data.myReview!,
+              title: 'Your review',
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextButton(
+                    key: const ValueKey('my-review-edit'),
+                    onPressed: onWrite,
+                    child: const Text('Edit'),
+                  ),
+                  TextButton(
+                    key: const ValueKey('my-review-delete'),
+                    onPressed: onDelete,
+                    style: TextButton.styleFrom(foregroundColor: c.error),
+                    child: const Text('Delete'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          for (final r in others) ...[
+            const SizedBox(height: AppSpacing.sm),
+            ReviewTile(review: r),
+          ],
+        ],
+      );
+    }
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Servis AI community', style: text.titleSmall),
+          const SizedBox(height: AppSpacing.sm),
+          content,
+        ],
+      ),
+    );
+  }
+}
+
+class _ScoreRow extends StatelessWidget {
+  const _ScoreRow({required this.label, required this.value});
+
+  final String label;
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: text.bodyMedium!.copyWith(color: c.textSecondary),
+            ),
+          ),
+          StarRow(value: value, size: 14),
+          const SizedBox(width: AppSpacing.xs),
+          Text(value.toStringAsFixed(1), style: text.labelLarge),
+        ],
+      ),
+    );
+  }
+}
+
+/// One community review, always labelled "Self-reported".
+class ReviewTile extends StatelessWidget {
+  const ReviewTile({
+    super.key,
+    required this.review,
+    this.title,
+    this.trailing,
+  });
+
+  final Review review;
+
+  /// Replaces the author name, e.g. "Your review" or the provider name.
+  final String? title;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final subs = [
+      if (review.quality != null) 'Quality ${review.quality}/5',
+      if (review.professionalism != null)
+        'Professionalism ${review.professionalism}/5',
+      if (review.punctuality != null) 'Punctuality ${review.punctuality}/5',
+      if (review.pricingFairness != null) 'Pricing ${review.pricingFairness}/5',
+    ];
+    final resolved = switch (review.problemResolved) {
+      true => 'Problem resolved',
+      false => 'Problem not resolved',
+      null => null,
+    };
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(color: c.surface, borderRadius: AppRadii.smAll),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title ?? review.authorName ?? 'Servis AI user',
+                  style: text.titleSmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              ?trailing,
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xxs),
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xxs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              StarRow(value: review.overall, size: 14),
+              Text(
+                formatShortDate(review.updatedAt ?? review.createdAt),
+                style: text.bodySmall,
+              ),
+              const StatusPill(label: 'Self-reported'),
+            ],
+          ),
+          if (resolved != null || subs.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xxs),
+            Text([?resolved, ...subs].join(' · '), style: text.bodySmall),
+          ],
+          if (review.body.trim().isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(review.body, style: text.bodyMedium),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -163,10 +656,7 @@ class _WeeklyHours extends StatelessWidget {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: 112,
-                      child: Text(day, style: style),
-                    ),
+                    SizedBox(width: 112, child: Text(day, style: style)),
                     Expanded(child: Text(hours, style: style)),
                   ],
                 );

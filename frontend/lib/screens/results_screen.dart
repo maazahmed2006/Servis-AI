@@ -1,13 +1,20 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../design/design.dart';
 import '../models/orchestration_response.dart';
+import '../models/customer.dart';
 import '../models/provider.dart';
+import '../providers/customer_providers.dart';
 import '../providers/location_provider.dart';
 import '../providers/orchestration_provider.dart';
+import '../services/auth_session.dart';
+import '../widgets/async_states.dart';
+import '../widgets/recommendation_feedback_card.dart';
+import 'compare_screen.dart';
 import '../widgets/agent_stages.dart';
 import '../widgets/booking_card.dart';
 import '../widgets/completion_evidence_card.dart';
@@ -57,7 +64,7 @@ bool sameListing(ProviderListing a, ProviderListing b) {
       (a.address == null || b.address == null || a.address == b.address);
 }
 
-enum ResultsTab { best, nearest, topRated }
+enum ResultsTab { best, forYou, nearest, topRated }
 
 /// Results arranged by `recommendations`: the best match plus the three
 /// orders. Unknown place_ids are skipped.
@@ -69,6 +76,7 @@ class RecommendedResults {
     required this.nearest,
     required this.topRated,
     required this.attribution,
+    this.forYou = const [],
   });
 
   final ProviderListing best;
@@ -82,6 +90,10 @@ class RecommendedResults {
 
   /// `order_rating`, including [best].
   final List<ProviderListing> topRated;
+
+  /// `order_for_you`, including [best]. Empty when the response has no
+  /// personal order or it equals `order_best`.
+  final List<ProviderListing> forYou;
   final String? attribution;
 
   bool isBest(ProviderListing p) => sameListing(p, best);
@@ -89,7 +101,7 @@ class RecommendedResults {
   /// Number of distinct places across the card and all three lists.
   int get count {
     final all = <ProviderListing>[best];
-    for (final p in [...others, ...nearest, ...topRated]) {
+    for (final p in [...others, ...nearest, ...topRated, ...forYou]) {
       if (!all.any((q) => sameListing(p, q))) all.add(p);
     }
     return all.length;
@@ -97,6 +109,7 @@ class RecommendedResults {
 
   List<ProviderListing> listFor(ResultsTab tab) => switch (tab) {
     ResultsTab.best => others,
+    ResultsTab.forYou => forYou,
     ResultsTab.nearest => nearest,
     ResultsTab.topRated => topRated,
   };
@@ -134,6 +147,10 @@ class RecommendedResults {
     if (best == null) return null;
 
     final ranked = orderBest.isNotEmpty ? orderBest : matches;
+    final forYouIds = rec.orderForYou;
+    final forYou = forYouIds == null || listEquals(forYouIds, rec.orderBest)
+        ? const <ProviderListing>[]
+        : resolve(forYouIds);
     return RecommendedResults(
       best: best,
       reason: rec.bestMatchReason ?? best.matchReason ?? d.matchingReason,
@@ -141,6 +158,7 @@ class RecommendedResults {
       nearest: resolve(rec.orderDistance),
       topRated: resolve(rec.orderRating),
       attribution: rec.attribution,
+      forYou: forYou,
     );
   }
 }
@@ -318,6 +336,78 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
     }
   }
 
+  /// Distinct results that have a place_id (needed to compare them).
+  List<ProviderListing> _comparable(OrchestrationResponse d) {
+    final out = <ProviderListing>[];
+    for (final p in <ProviderListing>[?d.selectedProvider, ...?d.topMatches]) {
+      if (p.placeId != null && !out.any((q) => sameListing(p, q))) out.add(p);
+    }
+    return out;
+  }
+
+  bool _hasResults(OrchestrationState state) {
+    final d = state.response;
+    if (state.isLoading || d == null) return false;
+    if (d.status == 'clarification_needed' ||
+        d.effectiveClarificationReason != null) {
+      return false;
+    }
+    return RecommendedResults.from(d) != null || !RankedResults.from(d).isEmpty;
+  }
+
+  /// "Save this search" and "Compare" in the header, only with results.
+  List<Widget> _headerActions(OrchestrationState state) {
+    if (!_hasResults(state)) return const [];
+    final query = ref.read(orchestrationProvider.notifier).lastMessage;
+    final signedIn = ref.watch(authUserIdProvider) != null;
+    final comparable = _comparable(state.response!);
+    final saved = signedIn && query != null
+        ? (ref.watch(savedSearchesProvider).value ?? const <SavedSearch>[]).any(
+            (s) => s.queryText == query.trim(),
+          )
+        : false;
+    return [
+      if (signedIn && comparable.length >= 2) ...[
+        const SizedBox(width: AppSpacing.xs),
+        IconTileButton(
+          key: const ValueKey('results-compare'),
+          icon: Icons.compare_arrows_rounded,
+          tooltip: 'Compare providers',
+          onPressed: () => showCompareSelection(
+            context,
+            providers: comparable,
+            queryText: query,
+          ),
+        ),
+      ],
+      if (signedIn && query != null) ...[
+        const SizedBox(width: AppSpacing.xs),
+        IconTileButton(
+          key: const ValueKey('results-save-search'),
+          icon: saved
+              ? Icons.bookmark_added_rounded
+              : Icons.bookmark_add_outlined,
+          tooltip: saved ? 'Search saved' : 'Save this search',
+          onPressed: saved || _savingSearch ? null : () => _saveSearch(query),
+        ),
+      ],
+    ];
+  }
+
+  bool _savingSearch = false;
+
+  Future<void> _saveSearch(String query) async {
+    setState(() => _savingSearch = true);
+    try {
+      await ref.read(savedSearchesProvider.notifier).add(query);
+      if (mounted) showSnack(context, 'Search saved to Activity');
+    } catch (e) {
+      if (mounted) showSnack(context, "Couldn't save. ${apiErrorMessage(e)}");
+    } finally {
+      if (mounted) setState(() => _savingSearch = false);
+    }
+  }
+
   /// Back to the request screen, which keeps the typed request.
   void _startNewSearch({bool focusPrompt = false}) {
     ref.read(orchestrationProvider.notifier).reset();
@@ -370,6 +460,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(child: Text('Results', style: text.titleLarge)),
+                    ..._headerActions(state),
                   ],
                 ),
               ),
@@ -466,6 +557,12 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
 
     return _scroll([
       if (ru != null) RequestUnderstandingCard(data: ru, resultCount: count),
+      if (data.personalization?.notes.isNotEmpty ?? false)
+        _Notice(
+          key: const ValueKey('personalization-notes'),
+          icon: Icons.person_outline_rounded,
+          message: data.personalization!.notes.join('\n'),
+        ),
       if (data.fallbackResponse != null &&
           data.fallbackResponse!['message'] != null)
         _Notice(
@@ -523,6 +620,13 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
 
       ...moreOptions,
 
+      if (ref.watch(authUserIdProvider) != null)
+        RecommendationFeedbackCard(
+          key: ObjectKey(data),
+          response: data,
+          queryText: ref.read(orchestrationProvider.notifier).lastMessage,
+        ),
+
       // Required by Google's terms when showing Places data without a map.
       if (recommended?.attribution == 'Google')
         Padding(
@@ -540,17 +644,16 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
 
   /// Segmented "Best match / Nearest / Top rated" lists. Tabs without any
   /// result are hidden; with a single tab the list shows without tabs.
-  List<Widget> _buildRecommendedLists(
-    RecommendedResults r,
-    String? category,
-  ) {
+  List<Widget> _buildRecommendedLists(RecommendedResults r, String? category) {
     const labels = {
       ResultsTab.best: 'Best match',
+      ResultsTab.forYou: 'For you',
       ResultsTab.nearest: 'Nearest',
       ResultsTab.topRated: 'Top rated',
     };
     final tabs = [
       ResultsTab.best,
+      if (r.forYou.isNotEmpty) ResultsTab.forYou,
       if (r.nearest.isNotEmpty) ResultsTab.nearest,
       if (r.topRated.isNotEmpty) ResultsTab.topRated,
     ];
@@ -655,9 +758,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
               onPressed: _typeLocation,
               icon: const Icon(Icons.edit_outlined, size: 18),
               label: const Text('Type a location'),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(0, 48),
-              ),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
             ),
           ] else
             PillButton(
@@ -950,6 +1051,7 @@ class _SectionLabel extends StatelessWidget {
 /// Small card with an icon, optional title, a message and optional detail.
 class _Notice extends StatelessWidget {
   const _Notice({
+    super.key,
     required this.icon,
     required this.message,
     this.title,

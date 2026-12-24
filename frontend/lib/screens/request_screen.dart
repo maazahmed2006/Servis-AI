@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../design/design.dart';
+import '../models/customer.dart';
+import '../providers/customer_providers.dart';
 import '../providers/location_provider.dart';
+import '../providers/navigation_provider.dart';
 import '../providers/orchestration_provider.dart';
-import '../providers/theme_provider.dart';
+import '../services/auth_session.dart';
 import '../services/dialing_region.dart';
 import '../services/location_service.dart';
 import '../widgets/agent_stages.dart';
+import '../widgets/async_states.dart';
 import '../widgets/current_location.dart';
 import 'results_screen.dart';
 
@@ -109,36 +112,20 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
       context,
       MaterialPageRoute(builder: (_) => const ResultsScreen()),
     );
+    // The backend writes the history row after answering; reload it so the
+    // recent-search chips include this search.
+    if (mounted && ref.read(authUserIdProvider) != null) {
+      ref.invalidate(historyProvider);
+    }
     if (exit == ResultsExit.focusPrompt) _focusPrompt();
   }
 
-  Future<void> _confirmSignOut() async {
-    final c = context.appColors;
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Sign out'),
-        content: const Text(
-          'Are you sure you want to sign out of your account?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            style: TextButton.styleFrom(foregroundColor: c.textPrimary),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: c.error),
-            child: const Text('Sign out'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirm == true) {
-      await Supabase.instance.client.auth.signOut();
-    }
+  /// Fills the prompt with [text] and runs the normal search, e.g. from a
+  /// recent-search chip, a saved search or another tab.
+  Future<void> _runSearch(String text) async {
+    if (_locating) return;
+    _controller.text = text;
+    await _submit();
   }
 
   String _greeting() {
@@ -164,9 +151,18 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
     final theme = Theme.of(context);
     final text = theme.textTheme;
     final c = context.appColors;
-    final isDark = theme.brightness == Brightness.dark;
     final size = Responsive.sizeOf(context);
     final isMobile = size == ScreenSize.mobile;
+
+    // Searches started from other tabs (Explore, Activity) run here so they
+    // use the same location check and developer flags.
+    ref.listen<SearchRequest?>(pendingSearchProvider, (_, next) {
+      if (next == null) return;
+      ref.read(pendingSearchProvider.notifier).clear();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _runSearch(next.text);
+      });
+    });
 
     final tips = _InfoCard(
       icon: Icons.place_outlined,
@@ -206,6 +202,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                         child: BrandMark(),
                       ),
                     ),
+                    // Theme and sign-out live on the Profile tab.
                     IconButton(
                       tooltip: 'Developer options',
                       onPressed: _showSettingsModal,
@@ -214,23 +211,6 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                         size: 20,
                         color: c.textSecondary,
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.xxs),
-                    IconTileButton(
-                      icon: isDark
-                          ? Icons.light_mode_outlined
-                          : Icons.dark_mode_outlined,
-                      tooltip: isDark
-                          ? 'Switch to light mode'
-                          : 'Switch to dark mode',
-                      onPressed: () =>
-                          ref.read(themeProvider.notifier).toggleTheme(),
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    IconTileButton(
-                      icon: Icons.logout_rounded,
-                      tooltip: 'Sign out',
-                      onPressed: _confirmSignOut,
                     ),
                   ],
                 ),
@@ -300,6 +280,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       CurrentLocationToggle(enabled: !_locating),
+                      _RecentAndSaved(onRun: _runSearch),
                       const SizedBox(height: AppSpacing.lg),
                       Text(
                         'TRY AN EXAMPLE',
@@ -442,10 +423,16 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
 /// Tappable example that fills the prompt. Wraps to two lines for long
 /// examples instead of overflowing.
 class _SuggestionChip extends StatelessWidget {
-  const _SuggestionChip({required this.label, required this.onTap});
+  const _SuggestionChip({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.icon = Icons.north_west_rounded,
+  });
 
   final String label;
   final VoidCallback onTap;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
@@ -467,7 +454,7 @@ class _SuggestionChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.north_west_rounded, size: 14, color: c.primary),
+              Icon(icon, size: 14, color: c.primary),
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(
@@ -523,6 +510,107 @@ class _InfoCard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Recent searches (GET /history) and saved-search shortcuts below the
+/// prompt. Tapping one runs it. Hidden when signed out.
+class _RecentAndSaved extends ConsumerWidget {
+  const _RecentAndSaved({required this.onRun});
+
+  final ValueChanged<String> onRun;
+
+  static const _maxRecent = 5;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(authUserIdProvider) == null) return const SizedBox.shrink();
+    final history = ref.watch(historyProvider);
+    final saved = ref.watch(savedSearchesProvider);
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+
+    // Distinct query texts, newest first.
+    final recent = <String>[];
+    for (final h in history.value ?? const <HistoryItem>[]) {
+      if (!recent.contains(h.queryText)) recent.add(h.queryText);
+      if (recent.length == _maxRecent) break;
+    }
+    final shortcuts = saved.value ?? const <SavedSearch>[];
+    final failed = history.hasError || saved.hasError;
+    final loading =
+        (history.isLoading && !history.hasValue) ||
+        (saved.isLoading && !saved.hasValue);
+
+    Widget section(String label, List<Widget> chips) => Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(label, style: text.labelSmall!.copyWith(color: c.textMuted)),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: chips,
+          ),
+        ],
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (shortcuts.isNotEmpty)
+          section('SAVED SEARCHES', [
+            for (final s in shortcuts.take(6))
+              _SuggestionChip(
+                key: ValueKey('saved-search-${s.id}'),
+                label: s.title,
+                icon: Icons.bookmark_rounded,
+                onTap: () => onRun(s.queryText),
+              ),
+          ]),
+        if (recent.isNotEmpty)
+          section('RECENT SEARCHES', [
+            for (final q in recent)
+              _SuggestionChip(
+                key: ValueKey('recent-search-$q'),
+                label: q,
+                icon: Icons.history_rounded,
+                onTap: () => onRun(q),
+              ),
+          ]),
+        if (loading && recent.isEmpty && shortcuts.isEmpty)
+          const Padding(
+            padding: EdgeInsets.only(top: AppSpacing.md),
+            child: LinearProgressIndicator(minHeight: 2),
+          ),
+        if (failed && recent.isEmpty && shortcuts.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: Row(
+              children: [
+                Icon(Icons.cloud_off_rounded, size: 16, color: c.textMuted),
+                const SizedBox(width: AppSpacing.xs),
+                Expanded(
+                  child: Text(
+                    apiErrorMessage(history.error ?? saved.error!),
+                    style: text.bodySmall,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    ref.invalidate(historyProvider);
+                    ref.invalidate(savedSearchesProvider);
+                  },
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

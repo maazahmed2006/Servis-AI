@@ -13,6 +13,10 @@ class Recommendations {
   /// place_ids, highest rated first.
   final List<String> orderRating;
 
+  /// Personal order (signed-in requests only): place_ids from order_best,
+  /// saved / well-rated first. Null without a token or on older responses.
+  final List<String>? orderForYou;
+
   /// Data provider to credit, e.g. "Google".
   final String? attribution;
 
@@ -23,6 +27,7 @@ class Recommendations {
     this.orderDistance = const [],
     this.orderRating = const [],
     this.attribution,
+    this.orderForYou,
   });
 
   static String? _string(dynamic v) =>
@@ -43,6 +48,9 @@ class Recommendations {
       orderDistance: _ids(json['order_distance']),
       orderRating: _ids(json['order_rating']),
       attribution: _string(json['attribution']),
+      orderForYou: json['order_for_you'] is List
+          ? _ids(json['order_for_you'])
+          : null,
     );
   }
 }

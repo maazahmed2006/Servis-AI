@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../design/design.dart';
 import '../models/provider.dart';
+import 'community_widgets.dart';
 import 'provider_actions.dart';
 import 'provider_detail_sheet.dart';
 import 'provider_details.dart';
+import 'save_provider_button.dart';
 
 /// The top pick: the first and best result for the request. Tapping it
 /// opens the details sheet.
@@ -28,6 +30,21 @@ class SelectedProviderCard extends StatelessWidget {
   /// Pill text, "Top pick" (older responses) or "Best match".
   final String label;
 
+  /// Name and category with the save toggle on the right.
+  Widget _titleRow() => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: ProviderTitle(
+          provider: provider,
+          category: category,
+          large: true,
+        ),
+      ),
+      SaveProviderButton(provider: provider),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final why = reason ?? provider.matchReason;
@@ -38,8 +55,12 @@ class SelectedProviderCard extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: StatusPill(label: label, tone: StatusTone.accent),
       ),
-      ProviderTitle(provider: provider, category: category, large: true),
+      _titleRow(),
       ProviderFacts(provider: provider, compact: true),
+      if (provider.communityRating?.hasRatings ?? false)
+        CommunityRatingLine(rating: provider.communityRating),
+      if (provider.personal?.reasons.isNotEmpty ?? false)
+        PersonalReasonChips(reasons: provider.personal!.reasons),
       if (provider.services.isNotEmpty)
         ServiceChips(services: provider.services),
       if (summary != null) ProviderSummary(text: summary, maxLines: 3),
