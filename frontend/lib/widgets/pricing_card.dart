@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../design/design.dart';
 import '../models/pricing.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Price estimate for home services. Shows the price, the expected range and
 /// a short breakdown of the user-relevant parts (visit fee, travel, discount).
@@ -67,7 +68,7 @@ class PricingCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.payments_outlined, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.money, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(child: Text('Estimated price', style: text.titleSmall)),
             ],

@@ -1,7 +1,11 @@
 import 'dart:async';
 import 'package:chatbotui/design/design.dart';
+import 'package:chatbotui/services/api_service.dart';
+import 'package:chatbotui/services/password_tools.dart';
 import 'package:chatbotui/services/supabase_services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -14,7 +18,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final supabase = Supabase.instance.client;
   final SupabaseService _supabaseService = SupabaseService();
-  
+
   bool _isLoading = false;
   bool _isLogin = true; // Toggle between Login and Register
 
@@ -27,6 +31,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   // UI only: whether the password field hides its text.
   bool _obscurePassword = true;
+
+  /// The last password from "Suggest strong password", while the field
+  /// still holds it. Shows the copy row.
+  String? _suggested;
 
   @override
   void initState() {
@@ -41,91 +49,30 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       }
     });
+    _passwordController.addListener(_onPasswordChanged);
   }
 
   @override
   void dispose() {
     _authStateSubscription.cancel();
+    _passwordController.removeListener(_onPasswordChanged);
     _emailController.dispose();
     _passwordController.dispose();
     _usernameController.dispose();
     super.dispose();
   }
 
-  void _showError(String message) {
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-    }
-  }
-
-  Future<void> _submitAuth() async {
-    final email = _emailController.text.trim();
-    final password = _passwordController.text.trim();
-    final username = _usernameController.text.trim();
-
-    if (email.isEmpty || password.isEmpty) {
-      _showError('Please fill in all fields');
-      return;
-    }
-
-    if (!_isLogin && username.isEmpty) {
-      _showError('Please enter a username');
-      return;
-    }
-
-    setState(() => _isLoading = true);
-
-    try {
-      if (_isLogin) {
-        await _supabaseService.signIn(email, password);
-        // On success the auth listener above closes this screen.
-      } else {
-        final signedIn =
-            await _supabaseService.signUp(email, password, username);
-        if (!signedIn && mounted) {
-          setState(() => _isLogin = true);
-          _showMessage(
-            'Account created. We sent a confirmation link to $email. '
-            'Open it, then sign in here.',
-            duration: const Duration(seconds: 8),
-          );
-        }
+  void _onPasswordChanged() {
+    if (!mounted) return;
+    setState(() {
+      if (_suggested != null && _passwordController.text != _suggested) {
+        _suggested = null;
       }
-    } on AuthException catch (e) {
-      if (_isEmailNotConfirmed(e)) {
-        _showMessage(
-          'Your email is not confirmed yet. Open the link we sent to '
-          '$email, then sign in.',
-          duration: const Duration(seconds: 10),
-          action: SnackBarAction(
-            label: 'Resend',
-            onPressed: () => _resendConfirmation(email),
-          ),
-        );
-      } else {
-        _showError(e.message);
-      }
-    } catch (e) {
-      _showError('An unexpected error occurred: $e');
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
+    });
   }
 
-  bool _isEmailNotConfirmed(AuthException e) =>
-      e.code == 'email_not_confirmed' ||
-      e.message.toLowerCase().contains('email not confirmed');
-
-  Future<void> _resendConfirmation(String email) async {
-    try {
-      await _supabaseService.resendConfirmation(email);
-      _showMessage('Confirmation email sent again to $email.');
-    } on AuthException catch (e) {
-      _showError(e.message);
-    } catch (e) {
-      _showError('Could not resend the email: $e');
-    }
-  }
+  PasswordCheck get _passwordCheck =>
+      PasswordCheck(_passwordController.text.trim());
 
   void _showMessage(
     String message, {
@@ -139,14 +86,106 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  void _switchMode(bool isLogin) {
+    setState(() {
+      _isLogin = isLogin;
+      _suggested = null;
+    });
+  }
+
+  Future<void> _submitAuth() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+    final username = _usernameController.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      _showMessage('Please fill in all fields');
+      return;
+    }
+    if (!isAcceptableEmail(email)) {
+      _showMessage('Enter an email address with an @, e.g. name@example.com.');
+      return;
+    }
+    if (!_isLogin && username.isEmpty) {
+      _showMessage('Please enter a username');
+      return;
+    }
+    if (!_isLogin && !PasswordCheck(password).allPassed) {
+      _showMessage('The password does not meet every rule in the list yet.');
+      return;
+    }
+
+    setState(() => _isLoading = true);
+    try {
+      if (_isLogin) {
+        await _supabaseService.signIn(email, password);
+      } else {
+        await _supabaseService.signUp(email, password, username);
+      }
+      // On success the auth listener above closes this screen.
+    } on ApiException catch (e) {
+      _showSignUpError(e);
+    } on SignInAfterSignUpException catch (e) {
+      if (mounted) _switchMode(true);
+      _showMessage(
+        'Your account was created, but signing in failed: '
+        '${signInErrorMessage(e.cause)} Sign in with your email and password.',
+        duration: const Duration(seconds: 8),
+      );
+    } catch (e) {
+      _showMessage(signInErrorMessage(e), duration: const Duration(seconds: 6));
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _showSignUpError(ApiException e) {
+    if (e.isOffline) {
+      _showMessage(
+        'Could not reach the Servis AI server. Check your internet '
+        'connection and try again.',
+        duration: const Duration(seconds: 6),
+      );
+      return;
+    }
+    if (e.kind == ApiErrorKind.emailExists) {
+      _showMessage(
+        e.message,
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: 'Sign in',
+          onPressed: () => _switchMode(true),
+        ),
+      );
+      return;
+    }
+    _showMessage(e.message, duration: const Duration(seconds: 6));
+  }
+
+  void _suggestPassword() {
+    final password = generateStrongPassword();
+    setState(() {
+      _suggested = password;
+      _obscurePassword = false;
+    });
+    _passwordController.text = password;
+  }
+
+  Future<void> _copySuggested() async {
+    final value = _suggested;
+    if (value == null) return;
+    await Clipboard.setData(ClipboardData(text: value));
+    _showMessage('Password copied. Keep it somewhere safe.');
+  }
+
   Future<void> _signInWithGoogle() async {
     setState(() => _isLoading = true);
     try {
       await _supabaseService.signInWithGoogle();
     } on AuthException catch (e) {
-      _showError(e.message);
+      _showMessage(e.message);
     } catch (e) {
-      _showError('Google sign-in failed: $e');
+      _showMessage('Google sign-in failed: $e');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -157,6 +196,8 @@ class _LoginScreenState extends State<LoginScreen> {
     final text = Theme.of(context).textTheme;
     final c = context.appColors;
     final canPop = Navigator.canPop(context);
+    final check = _passwordCheck;
+    final canSubmit = !_isLoading && (_isLogin || check.allPassed);
 
     final form = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -173,8 +214,8 @@ class _LoginScreenState extends State<LoginScreen> {
         const SizedBox(height: AppSpacing.xs),
         Text(
           _isLogin
-              ? 'Sign in to access your dashboard'
-              : 'Sign up to start finding services instantly',
+              ? 'Sign in to search for and save providers'
+              : 'Create an account to search for and save providers',
           style: text.bodyLarge!.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: AppSpacing.lg),
@@ -182,7 +223,7 @@ class _LoginScreenState extends State<LoginScreen> {
         SegmentedTabs<bool>(
           segments: const [(true, 'Sign In'), (false, 'Sign Up')],
           selected: _isLogin,
-          onChanged: (isLogin) => setState(() => _isLogin = isLogin),
+          onChanged: _switchMode,
         ),
         const SizedBox(height: AppSpacing.lg),
 
@@ -193,7 +234,7 @@ class _LoginScreenState extends State<LoginScreen> {
             autofillHints: const [AutofillHints.username],
             decoration: const InputDecoration(
               labelText: 'Username',
-              prefixIcon: Icon(Icons.person_outline),
+              prefixIcon: Icon(PhosphorIconsRegular.user),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -206,12 +247,13 @@ class _LoginScreenState extends State<LoginScreen> {
           autofillHints: const [AutofillHints.email],
           decoration: const InputDecoration(
             labelText: 'Email',
-            prefixIcon: Icon(Icons.email_outlined),
+            prefixIcon: Icon(PhosphorIconsRegular.envelope),
           ),
         ),
         const SizedBox(height: AppSpacing.md),
 
         TextField(
+          key: const ValueKey('password-field'),
           controller: _passwordController,
           obscureText: _obscurePassword,
           textInputAction: TextInputAction.done,
@@ -219,23 +261,49 @@ class _LoginScreenState extends State<LoginScreen> {
             _isLogin ? AutofillHints.password : AutofillHints.newPassword,
           ],
           onSubmitted: (_) {
-            if (!_isLoading) _submitAuth();
+            if (canSubmit) _submitAuth();
           },
           decoration: InputDecoration(
             labelText: 'Password',
-            prefixIcon: const Icon(Icons.lock_outline),
+            prefixIcon: const Icon(PhosphorIconsRegular.lock),
             suffixIcon: IconButton(
               tooltip: _obscurePassword ? 'Show password' : 'Hide password',
               icon: Icon(
                 _obscurePassword
-                    ? Icons.visibility_outlined
-                    : Icons.visibility_off_outlined,
+                    ? PhosphorIconsRegular.eye
+                    : PhosphorIconsRegular.eyeSlash,
               ),
               onPressed: () =>
                   setState(() => _obscurePassword = !_obscurePassword),
             ),
           ),
         ),
+
+        if (!_isLogin) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _PasswordStrength(check: check),
+          const SizedBox(height: AppSpacing.xs),
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xxs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              TextButton.icon(
+                key: const ValueKey('suggest-password'),
+                onPressed: _isLoading ? null : _suggestPassword,
+                icon: const Icon(PhosphorIconsRegular.key, size: 18),
+                label: const Text('Suggest strong password'),
+              ),
+              if (_suggested != null)
+                TextButton.icon(
+                  key: const ValueKey('copy-password'),
+                  onPressed: _copySuggested,
+                  icon: const Icon(PhosphorIconsRegular.copy, size: 18),
+                  label: const Text('Copy'),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: AppSpacing.lg),
 
         // Main auth button (email/password).
@@ -244,9 +312,9 @@ class _LoginScreenState extends State<LoginScreen> {
           label: _isLoading
               ? 'Please wait…'
               : (_isLogin ? 'Sign In' : 'Create Account'),
-          trailingIcon: _isLoading ? null : Icons.arrow_forward_rounded,
+          trailingIcon: _isLoading ? null : PhosphorIconsRegular.arrowRight,
           expand: true,
-          onPressed: _isLoading ? null : _submitAuth,
+          onPressed: canSubmit ? _submitAuth : null,
         ),
         if (_isLoading) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -281,9 +349,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 22,
                 width: 22,
                 errorBuilder: (context, error, stackTrace) => const Icon(
-                  Icons.g_mobiledata,
+                  PhosphorIconsRegular.googleLogo,
                   color: Color(0xFF4285F4),
-                  size: 30,
+                  size: 24,
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -319,7 +387,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     if (canPop) ...[
                       IconTileButton(
-                        icon: Icons.arrow_back_rounded,
+                        icon: PhosphorIconsRegular.arrowLeft,
                         tooltip: 'Back',
                         onPressed: () => Navigator.maybePop(context),
                       ),
@@ -362,6 +430,89 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Live strength meter plus the rule checklist for the sign-up password.
+class _PasswordStrength extends StatelessWidget {
+  const _PasswordStrength({required this.check});
+
+  final PasswordCheck check;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final strength = check.strength;
+    final color = switch (strength) {
+      PasswordStrength.empty || PasswordStrength.weak => c.error,
+      PasswordStrength.fair => c.warning,
+      PasswordStrength.good || PasswordStrength.strong => c.success,
+    };
+    return Column(
+      key: const ValueKey('password-strength'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: AppRadii.pillAll,
+                child: LinearProgressIndicator(
+                  value: check.meter,
+                  minHeight: 6,
+                  color: color,
+                  backgroundColor: c.border,
+                  semanticsLabel: 'Password strength',
+                  semanticsValue: strength.label,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            SizedBox(
+              width: 56,
+              child: Text(
+                strength.label,
+                key: const ValueKey('password-strength-label'),
+                textAlign: TextAlign.end,
+                style: text.labelMedium!.copyWith(color: color),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        for (final rule in PasswordRule.values)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
+            child: Row(
+              key: ValueKey('rule-${rule.name}'),
+              children: [
+                Icon(
+                  check.passed.contains(rule)
+                      ? PhosphorIconsFill.checkCircle
+                      : PhosphorIconsRegular.circle,
+                  size: 16,
+                  color: check.passed.contains(rule) ? c.success : c.textMuted,
+                  semanticLabel: check.passed.contains(rule)
+                      ? 'Met'
+                      : 'Not met',
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Expanded(
+                  child: Text(
+                    rule.label,
+                    style: text.bodySmall!.copyWith(
+                      color: check.passed.contains(rule)
+                          ? c.textPrimary
+                          : c.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

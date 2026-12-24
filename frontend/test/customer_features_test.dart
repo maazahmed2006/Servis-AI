@@ -418,7 +418,7 @@ void main() {
     expect(find.text('From Google'), findsOneWidget);
     expect(find.text('Servis AI community'), findsOneWidget);
     expect(find.text('Self-reported'), findsNWidgets(2));
-    expect(find.text('Your review'), findsOneWidget);
+    expect(find.byKey(const ValueKey('review-you')), findsOneWidget);
     expect(find.text('Problem resolved: 1 yes, 1 no'), findsOneWidget);
     expect(find.text('Edit review'), findsOneWidget);
     expect(find.byKey(const ValueKey('my-review-delete')), findsOneWidget);

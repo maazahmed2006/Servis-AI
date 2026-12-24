@@ -5,6 +5,7 @@ import '../design/design.dart';
 import '../models/provider.dart';
 import '../providers/customer_providers.dart';
 import 'async_states.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Bookmark toggle for one provider. Hidden when the provider has no
 /// `place_id` (CONTRACT.md: such providers cannot be saved). The change is
@@ -51,7 +52,7 @@ class SaveProviderButton extends ConsumerWidget {
       tooltip: saved ? 'Remove from My Providers' : 'Save provider',
       onPressed: () => toggle(context, ref, provider),
       icon: Icon(
-        saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+        saved ? PhosphorIconsFill.bookmarkSimple : PhosphorIconsRegular.bookmarkSimple,
         color: saved ? c.primary : c.textSecondary,
       ),
     );

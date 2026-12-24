@@ -2,6 +2,7 @@ import 'package:chatbotui/design/design.dart';
 import 'package:chatbotui/login_page.dart';
 import 'package:chatbotui/widgets/agent_stages.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Pre-login landing page.
 class HomePage extends StatelessWidget {
@@ -194,22 +195,16 @@ class _Hero extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const StatusPill(
-          label: 'Multi-agent service assistant',
-          tone: StatusTone.accent,
-        ),
-        const SizedBox(height: AppSpacing.lg),
         Semantics(
           header: true,
           child: Text.rich(
             TextSpan(
               children: [
-                const TextSpan(text: 'One prompt.\n'),
+                const TextSpan(text: 'Describe what you need.\n'),
                 TextSpan(
-                  text: 'Multiple intelligent agents.\n',
+                  text: 'Find a local provider.',
                   style: TextStyle(color: c.primary),
                 ),
-                const TextSpan(text: 'The right service provider.'),
               ],
             ),
             style: display,
@@ -219,10 +214,9 @@ class _Hero extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Text(
-            'Describe the service you need in English, Urdu or Roman Urdu. '
-            'Servis AI\'s agents understand your request, find nearby '
-            'professionals, compare them and prepare a price estimate. '
-            'Nothing is booked until you confirm.',
+            'Write your request in English or Roman Urdu. Servis AI looks up '
+            'nearby providers, compares them and, for home services, gives a '
+            'rough price estimate. Nothing is booked until you confirm.',
             style: text.bodyLarge!.copyWith(color: c.textMuted),
           ),
         ),
@@ -255,7 +249,7 @@ class _ExampleCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.chat_bubble_outline_rounded, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.chatCircle, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
@@ -271,8 +265,8 @@ class _ExampleCard extends StatelessWidget {
           const Divider(),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Roman Urdu works too: “Mera AC kharab hai, G-13 Islamabad mein '
-            'repair chahiye.”',
+            'Roman Urdu works too: “Plumber chahiye in G-13, kitchen ka nalka '
+            'leak ho raha hai.”',
             style: t.bodySmall!.copyWith(color: c.textSecondary),
           ),
         ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../design/design.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Messages sent to the provider after a booking (demo preview).
 class ProviderFeedCard extends StatelessWidget {
@@ -45,7 +46,7 @@ class ProviderFeedCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.storefront_outlined, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.storefront, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text('Sent to the provider', style: text.titleSmall),

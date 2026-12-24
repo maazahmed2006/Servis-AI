@@ -8,6 +8,7 @@ import '../services/auth_session.dart';
 import '../username_screen.dart';
 import '../widgets/async_states.dart';
 import '../widgets/current_location.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Up to two initials from [name] (or the e-mail), for the avatar.
 String initialsFor(String? name, {String? email}) {
@@ -130,7 +131,7 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
               IconTileButton(
-                icon: Icons.edit_outlined,
+                icon: PhosphorIconsRegular.pencilSimple,
                 tooltip: 'Edit username',
                 onPressed: () => _editUsername(context),
               ),
@@ -149,7 +150,7 @@ class ProfileScreen extends ConsumerWidget {
               SwitchListTile(
                 key: const ValueKey('profile-dark-mode'),
                 secondary: Icon(
-                  isDark ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
+                  isDark ? PhosphorIconsRegular.moon : PhosphorIconsRegular.sun,
                   color: c.primary,
                 ),
                 title: Text('Dark mode', style: text.bodyMedium),
@@ -174,7 +175,7 @@ class ProfileScreen extends ConsumerWidget {
         OutlinedButton.icon(
           key: const ValueKey('profile-sign-out'),
           onPressed: () => _confirmSignOut(context),
-          icon: Icon(Icons.logout_rounded, size: 18, color: c.error),
+          icon: Icon(PhosphorIconsRegular.signOut, size: 18, color: c.error),
           label: Text('Sign out', style: TextStyle(color: c.error)),
           style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
         ),

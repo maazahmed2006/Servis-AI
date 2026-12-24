@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/agent_trace.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class AgentTraceCard extends StatefulWidget {
   final AgentTrace trace;
@@ -69,7 +70,7 @@ class _AgentTraceCardState extends State<AgentTraceCard> {
                     ),
                   const SizedBox(width: 6),
                   Icon(
-                    _expanded ? Icons.expand_less : Icons.expand_more,
+                    _expanded ? PhosphorIconsRegular.caretUp : PhosphorIconsRegular.caretDown,
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
                     size: 20,
                   ),
@@ -134,19 +135,19 @@ class _AgentTraceCardState extends State<AgentTraceCard> {
   IconData _stepIcon(String? step) {
     switch (step?.toLowerCase()) {
       case 'intent':
-        return Icons.psychology;
+        return PhosphorIconsRegular.chatCircle;
       case 'discovery':
-        return Icons.search;
+        return PhosphorIconsRegular.magnifyingGlass;
       case 'matching':
-        return Icons.leaderboard;
+        return PhosphorIconsRegular.chartBar;
       case 'pricing':
-        return Icons.payments;
+        return PhosphorIconsRegular.money;
       case 'booking':
-        return Icons.calendar_month;
+        return PhosphorIconsRegular.calendarBlank;
       case 'lifecycle':
-        return Icons.timeline;
+        return PhosphorIconsRegular.listBullets;
       default:
-        return Icons.bolt;
+        return PhosphorIconsRegular.circle;
     }
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_colors.dart';
 import '../tokens.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Large multi-line prompt box with a circular send button.
 ///
@@ -190,7 +191,7 @@ class _SendButton extends StatelessWidget {
               key: const ValueKey('prompt-send-button'),
               onTap: onPressed,
               child: Icon(
-                Icons.arrow_upward_rounded,
+                PhosphorIconsRegular.arrowUp,
                 size: 22,
                 color: enabled ? c.onPrimary : c.textSecondary,
               ),

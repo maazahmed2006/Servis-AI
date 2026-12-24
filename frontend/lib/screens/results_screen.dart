@@ -27,6 +27,7 @@ import '../widgets/request_understanding_card.dart';
 import '../widgets/selected_provider_card.dart';
 import '../widgets/top_matches_list.dart';
 import 'feedback_screen.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Value the results screen pops with. [focusPrompt] asks the request
 /// screen to focus the prompt so the user can type a location.
@@ -258,7 +259,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                   child: Row(
                     children: [
                       Icon(
-                        Icons.check_circle_rounded,
+                        PhosphorIconsRegular.checkCircle,
                         color: c.background,
                         size: 18,
                       ),
@@ -371,7 +372,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         const SizedBox(width: AppSpacing.xs),
         IconTileButton(
           key: const ValueKey('results-compare'),
-          icon: Icons.compare_arrows_rounded,
+          icon: PhosphorIconsRegular.arrowsLeftRight,
           tooltip: 'Compare providers',
           onPressed: () => showCompareSelection(
             context,
@@ -385,8 +386,8 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         IconTileButton(
           key: const ValueKey('results-save-search'),
           icon: saved
-              ? Icons.bookmark_added_rounded
-              : Icons.bookmark_add_outlined,
+              ? PhosphorIconsFill.bookmarkSimple
+              : PhosphorIconsRegular.bookmarkSimple,
           tooltip: saved ? 'Search saved' : 'Save this search',
           onPressed: saved || _savingSearch ? null : () => _saveSearch(query),
         ),
@@ -454,7 +455,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                 child: Row(
                   children: [
                     IconTileButton(
-                      icon: Icons.arrow_back_rounded,
+                      icon: PhosphorIconsRegular.arrowLeft,
                       tooltip: 'Back',
                       onPressed: _startNewSearch,
                     ),
@@ -497,7 +498,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
       if (state.error != null) return _buildErrorState(context, state.error!);
       return _buildMessageState(
         context,
-        icon: Icons.search_rounded,
+        icon: PhosphorIconsRegular.magnifyingGlass,
         title: 'Nothing to show yet',
         message: 'Go back and describe what you need.',
         actionLabel: 'Back to your request',
@@ -560,13 +561,13 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
       if (data.personalization?.notes.isNotEmpty ?? false)
         _Notice(
           key: const ValueKey('personalization-notes'),
-          icon: Icons.person_outline_rounded,
+          icon: PhosphorIconsRegular.user,
           message: data.personalization!.notes.join('\n'),
         ),
       if (data.fallbackResponse != null &&
           data.fallbackResponse!['message'] != null)
         _Notice(
-          icon: Icons.info_outline_rounded,
+          icon: PhosphorIconsRegular.info,
           message: data.fallbackResponse!['message'].toString(),
         ),
       if (data.paymentFallback != null)
@@ -579,7 +580,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
 
       if (bookingFailed && data.pricing != null)
         const _Notice(
-          icon: Icons.error_outline_rounded,
+          icon: PhosphorIconsRegular.warningCircle,
           tone: StatusTone.error,
           title: "We couldn't complete the booking",
           message: 'Please check your connection and try again.',
@@ -614,7 +615,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
             context,
             MaterialPageRoute(builder: (_) => const FeedbackScreen()),
           ),
-          icon: const Icon(Icons.rate_review_outlined, size: 18),
+          icon: const Icon(PhosphorIconsRegular.notePencil, size: 18),
           label: const Text('Leave feedback'),
         ),
 
@@ -730,8 +731,8 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
             alignment: Alignment.centerLeft,
             child: IconTile(
               icon: isLocationReason
-                  ? Icons.place_outlined
-                  : Icons.help_outline_rounded,
+                  ? PhosphorIconsRegular.mapPin
+                  : PhosphorIconsRegular.question,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -748,7 +749,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
             PillButton(
               key: const ValueKey('clarification-use-current-location'),
               label: 'Use my current location',
-              trailingIcon: Icons.my_location_rounded,
+              trailingIcon: PhosphorIconsRegular.crosshair,
               expand: true,
               onPressed: () => _retryWithCurrentLocation(),
             ),
@@ -756,14 +757,14 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
             OutlinedButton.icon(
               key: const ValueKey('clarification-type-location'),
               onPressed: _typeLocation,
-              icon: const Icon(Icons.edit_outlined, size: 18),
+              icon: const Icon(PhosphorIconsRegular.pencilSimple, size: 18),
               label: const Text('Type a location'),
               style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
             ),
           ] else
             PillButton(
               label: 'Edit request',
-              trailingIcon: Icons.edit_outlined,
+              trailingIcon: PhosphorIconsRegular.pencilSimple,
               expand: true,
               onPressed: isLocationReason ? _typeLocation : _startNewSearch,
             ),
@@ -802,8 +803,8 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
             alignment: Alignment.centerLeft,
             child: IconTile(
               icon: unavailable
-                  ? Icons.cloud_off_rounded
-                  : Icons.search_off_rounded,
+                  ? PhosphorIconsRegular.cloudSlash
+                  : PhosphorIconsRegular.magnifyingGlassMinus,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -846,7 +847,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
           const SizedBox(height: AppSpacing.lg),
           PillButton(
             label: 'Try another search',
-            trailingIcon: Icons.search_rounded,
+            trailingIcon: PhosphorIconsRegular.magnifyingGlass,
             expand: true,
             onPressed: _startNewSearch,
           ),
@@ -871,7 +872,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
     }
     return _buildMessageState(
       context,
-      icon: Icons.wifi_off_rounded,
+      icon: PhosphorIconsRegular.wifiSlash,
       title: "We couldn't load results",
       message: message,
       actionLabel: 'Back to your request',
@@ -922,7 +923,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
     Map<String, dynamic> fallback,
   ) {
     return _Notice(
-      icon: Icons.credit_card_off_outlined,
+      icon: PhosphorIconsRegular.creditCard,
       tone: StatusTone.error,
       title: 'Payment failed',
       message:
@@ -970,7 +971,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.swap_horiz_rounded, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.arrowsLeftRight, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
@@ -1007,7 +1008,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.event_available_rounded, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.calendarCheck, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(child: Text('Ready to book?', style: text.titleMedium)),
             ],
@@ -1020,7 +1021,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
           const SizedBox(height: AppSpacing.md),
           PillButton(
             label: isBooking ? 'Booking…' : 'Confirm booking',
-            trailingIcon: isBooking ? null : Icons.check_rounded,
+            trailingIcon: isBooking ? null : PhosphorIconsRegular.check,
             expand: true,
             onPressed: isBooking ? null : _handleConfirmBooking,
           ),

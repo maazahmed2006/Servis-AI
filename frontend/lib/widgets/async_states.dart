@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../design/design.dart';
 import '../services/api_service.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Loading, empty and error states shared by the customer-feature screens.
 
@@ -129,14 +130,14 @@ class ErrorState extends StatelessWidget {
     final e = error;
     if (e is ApiException && e.isAuth) {
       return const MessageCard(
-        icon: Icons.lock_outline_rounded,
+        icon: PhosphorIconsRegular.lock,
         title: 'Sign in required',
         message: 'Sign in to see your saved providers, searches and reviews.',
       );
     }
     if (e is ApiException && e.isOffline) {
       return MessageCard(
-        icon: Icons.wifi_off_rounded,
+        icon: PhosphorIconsRegular.wifiSlash,
         title: 'Could not reach server',
         message:
             "We couldn't connect. Check your internet connection and try "
@@ -146,7 +147,7 @@ class ErrorState extends StatelessWidget {
       );
     }
     return MessageCard(
-      icon: Icons.error_outline_rounded,
+      icon: PhosphorIconsRegular.warningCircle,
       title: 'Something went wrong',
       message: e is ApiException
           ? e.message
@@ -310,7 +311,7 @@ class BackTileButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconTileButton(
-    icon: Icons.arrow_back_rounded,
+    icon: PhosphorIconsRegular.arrowLeft,
     tooltip: tooltip,
     onPressed: () => Navigator.of(context).maybePop(),
   );

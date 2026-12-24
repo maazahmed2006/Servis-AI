@@ -7,6 +7,7 @@ import '../providers/customer_providers.dart';
 import '../providers/navigation_provider.dart';
 import '../widgets/async_states.dart';
 import '../widgets/provider_detail_sheet.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 enum ActivitySection { history, saved, reviews, viewed, feedback }
 
@@ -140,7 +141,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       ref.watch(historyProvider),
       onRetry: () => ref.invalidate(historyProvider),
       empty: const EmptyState(
-        icon: Icons.history_rounded,
+        icon: PhosphorIconsRegular.clockCounterClockwise,
         title: 'No searches yet',
         message: 'Your searches appear here so you can repeat them.',
       ),
@@ -158,7 +159,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
             for (final h in items)
               ListTile(
                 key: ValueKey('history-${h.id}'),
-                leading: const IconTile(icon: Icons.search_rounded, size: 36),
+                leading: const IconTile(icon: PhosphorIconsRegular.magnifyingGlass, size: 36),
                 title: Text(
                   h.queryText,
                   maxLines: 2,
@@ -178,12 +179,12 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                     IconButton(
                       tooltip: 'Search again',
                       onPressed: () => runSearch(ref, h.queryText),
-                      icon: const Icon(Icons.replay_rounded),
+                      icon: const Icon(PhosphorIconsRegular.arrowCounterClockwise),
                     ),
                     IconButton(
                       tooltip: 'Delete',
                       onPressed: () => _deleteHistory(h),
-                      icon: const Icon(Icons.delete_outline_rounded),
+                      icon: const Icon(PhosphorIconsRegular.trash),
                     ),
                   ],
                 ),
@@ -210,7 +211,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       ref.watch(savedSearchesProvider),
       onRetry: () => ref.invalidate(savedSearchesProvider),
       empty: const EmptyState(
-        icon: Icons.bookmark_add_outlined,
+        icon: PhosphorIconsRegular.bookmarkSimple,
         title: 'No saved searches',
         message:
             'On a results screen, tap "Save this search" to run it again '
@@ -222,7 +223,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
             for (final s in items)
               ListTile(
                 key: ValueKey('saved-${s.id}'),
-                leading: const IconTile(icon: Icons.bookmark_rounded, size: 36),
+                leading: const IconTile(icon: PhosphorIconsRegular.bookmarkSimple, size: 36),
                 title: Text(s.title, style: text.titleSmall),
                 subtitle: s.label != null
                     ? Text(s.queryText, style: text.bodySmall)
@@ -234,12 +235,12 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                     IconButton(
                       tooltip: 'Run search',
                       onPressed: () => runSearch(ref, s.queryText),
-                      icon: const Icon(Icons.play_arrow_rounded),
+                      icon: const Icon(PhosphorIconsRegular.play),
                     ),
                     IconButton(
                       tooltip: 'Delete',
                       onPressed: () => _deleteSaved(s),
-                      icon: const Icon(Icons.delete_outline_rounded),
+                      icon: const Icon(PhosphorIconsRegular.trash),
                     ),
                   ],
                 ),
@@ -257,7 +258,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       ref.watch(myReviewsProvider),
       onRetry: () => ref.invalidate(myReviewsProvider),
       empty: const EmptyState(
-        icon: Icons.rate_review_outlined,
+        icon: PhosphorIconsRegular.notePencil,
         title: 'No reviews yet',
         message:
             'Open a provider and tap "Write a review" to share your '
@@ -295,7 +296,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     if (items.isEmpty) {
       return const [
         EmptyState(
-          icon: Icons.visibility_outlined,
+          icon: PhosphorIconsRegular.eye,
           title: 'Nothing viewed yet',
           message: 'Providers you open appear here, on this device only.',
         ),
@@ -314,7 +315,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           for (final r in items)
             ListTile(
               key: ValueKey('viewed-${r.provider.placeId}'),
-              leading: const IconTile(icon: Icons.place_rounded, size: 36),
+              leading: const IconTile(icon: PhosphorIconsRegular.mapPin, size: 36),
               title: Text(r.provider.name, style: text.titleSmall),
               subtitle: Text(
                 [
@@ -323,7 +324,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                 ].join(' · '),
                 style: text.bodySmall,
               ),
-              trailing: const Icon(Icons.chevron_right_rounded),
+              trailing: const Icon(PhosphorIconsRegular.caretRight),
               onTap: () => showProviderDetails(context, provider: r.listing),
             ),
         ],
@@ -340,7 +341,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       ref.watch(feedbackHistoryProvider),
       onRetry: () => ref.invalidate(feedbackHistoryProvider),
       empty: const EmptyState(
-        icon: Icons.thumbs_up_down_outlined,
+        icon: PhosphorIconsRegular.thumbsUp,
         title: 'No feedback yet',
         message:
             'After a search, tell us whether the recommendations fit. Your '
@@ -354,10 +355,10 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                 key: ValueKey('feedback-${f.id}'),
                 leading: IconTile(
                   icon: switch (f.verdict) {
-                    FeedbackVerdict.relevant => Icons.thumb_up_alt_outlined,
+                    FeedbackVerdict.relevant => PhosphorIconsRegular.thumbsUp,
                     FeedbackVerdict.notSuitable =>
-                      Icons.thumb_down_alt_outlined,
-                    _ => Icons.thumbs_up_down_outlined,
+                      PhosphorIconsRegular.thumbsDown,
+                    _ => PhosphorIconsRegular.thumbsUp,
                   },
                   size: 36,
                 ),

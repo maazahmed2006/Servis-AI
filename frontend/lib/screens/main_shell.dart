@@ -8,6 +8,7 @@ import 'explore_screen.dart';
 import 'my_providers_screen.dart';
 import 'profile_screen.dart';
 import 'request_screen.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Signed-in root: bottom navigation over the five tabs. Tabs keep their
 /// state (scroll position, typed prompt) through an [IndexedStack].
@@ -26,28 +27,28 @@ class MainShell extends ConsumerStatefulWidget {
 class _MainShellState extends ConsumerState<MainShell> {
   static const _destinations = [
     NavigationDestination(
-      icon: Icon(Icons.home_outlined),
-      selectedIcon: Icon(Icons.home_rounded),
+      icon: Icon(PhosphorIconsRegular.house),
+      selectedIcon: Icon(PhosphorIconsFill.house),
       label: 'Home',
     ),
     NavigationDestination(
-      icon: Icon(Icons.explore_outlined),
-      selectedIcon: Icon(Icons.explore_rounded),
+      icon: Icon(PhosphorIconsRegular.compass),
+      selectedIcon: Icon(PhosphorIconsFill.compass),
       label: 'Explore',
     ),
     NavigationDestination(
-      icon: Icon(Icons.bookmark_border_rounded),
-      selectedIcon: Icon(Icons.bookmark_rounded),
+      icon: Icon(PhosphorIconsRegular.bookmarkSimple),
+      selectedIcon: Icon(PhosphorIconsFill.bookmarkSimple),
       label: 'My Providers',
     ),
     NavigationDestination(
-      icon: Icon(Icons.history_rounded),
-      selectedIcon: Icon(Icons.history_toggle_off_rounded),
+      icon: Icon(PhosphorIconsRegular.clockCounterClockwise),
+      selectedIcon: Icon(PhosphorIconsFill.clockCounterClockwise),
       label: 'Activity',
     ),
     NavigationDestination(
-      icon: Icon(Icons.person_outline_rounded),
-      selectedIcon: Icon(Icons.person_rounded),
+      icon: Icon(PhosphorIconsRegular.user),
+      selectedIcon: Icon(PhosphorIconsFill.user),
       label: 'Profile',
     ),
   ];

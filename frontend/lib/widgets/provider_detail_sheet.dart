@@ -15,6 +15,7 @@ import 'provider_actions.dart';
 import 'provider_details.dart';
 import 'report_sheet.dart';
 import 'save_provider_button.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Shares plain text through the platform share sheet. Overridden in tests.
 typedef TextSharer = Future<void> Function(String text, {String? subject});
@@ -209,7 +210,9 @@ class _ProviderDetailsViewState extends ConsumerState<ProviderDetailsView> {
             key: const ValueKey('detail-save'),
             onPressed: () => SaveProviderButton.toggle(context, ref, provider),
             icon: Icon(
-              saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              saved
+                  ? PhosphorIconsFill.bookmarkSimple
+                  : PhosphorIconsRegular.bookmarkSimple,
               size: 18,
               color: c.primary,
             ),
@@ -218,21 +221,25 @@ class _ProviderDetailsViewState extends ConsumerState<ProviderDetailsView> {
         OutlinedButton.icon(
           key: const ValueKey('detail-share'),
           onPressed: _share,
-          icon: Icon(Icons.ios_share_rounded, size: 18, color: c.primary),
+          icon: Icon(PhosphorIconsRegular.export, size: 18, color: c.primary),
           label: const Text('Share'),
         ),
         if (placeId != null && reviews != null && !reviews.isLoading)
           OutlinedButton.icon(
             key: const ValueKey('detail-review'),
             onPressed: () => _writeReview(myReview),
-            icon: Icon(Icons.rate_review_outlined, size: 18, color: c.primary),
+            icon: Icon(
+              PhosphorIconsRegular.notePencil,
+              size: 18,
+              color: c.primary,
+            ),
             label: Text(myReview == null ? 'Write a review' : 'Edit review'),
           ),
         if (placeId != null)
           OutlinedButton.icon(
             key: const ValueKey('detail-report'),
             onPressed: _report,
-            icon: Icon(Icons.flag_outlined, size: 18, color: c.primary),
+            icon: Icon(PhosphorIconsRegular.flag, size: 18, color: c.primary),
             label: const Text('Report incorrect info'),
           ),
       ],
@@ -301,24 +308,37 @@ class _ProviderDetailsViewState extends ConsumerState<ProviderDetailsView> {
               ),
             ),
             Expanded(
-              child: ListView(
-                padding: EdgeInsets.only(
-                  top: AppSpacing.sm,
-                  bottom: AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
-                ),
-                children: [
-                  ContentWidth(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var i = 0; i < children.length; i++) ...[
-                          if (i > 0) const SizedBox(height: AppSpacing.md),
-                          children[i],
-                        ],
-                      ],
-                    ),
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  if (placeId == null) return;
+                  try {
+                    ref.invalidate(providerReviewsProvider(placeId));
+                    await ref.read(providerReviewsProvider(placeId).future);
+                  } catch (_) {
+                    // The community section shows the error and a retry.
+                  }
+                },
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: EdgeInsets.only(
+                    top: AppSpacing.sm,
+                    bottom:
+                        AppSpacing.xl + MediaQuery.paddingOf(context).bottom,
                   ),
-                ],
+                  children: [
+                    ContentWidth(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var i = 0; i < children.length; i++) ...[
+                            if (i > 0) const SizedBox(height: AppSpacing.md),
+                            children[i],
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -366,7 +386,7 @@ class _GoogleSection extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 2),
                   child: Icon(
-                    Icons.language_rounded,
+                    PhosphorIconsRegular.globe,
                     size: 16,
                     color: c.textSecondary,
                   ),
@@ -424,7 +444,7 @@ class _CommunitySection extends ConsumerWidget {
     } else {
       final data = reviews.value!;
       final s = data.summary;
-      final others = data.items.where((r) => !r.isMine).toList();
+      final all = reviewsForDisplay(data);
       content = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -477,32 +497,31 @@ class _CommunitySection extends ConsumerWidget {
             'verified.',
             style: text.bodySmall,
           ),
-          if (data.myReview != null) ...[
-            const SizedBox(height: AppSpacing.md),
-            ReviewTile(
-              review: data.myReview!,
-              title: 'Your review',
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextButton(
-                    key: const ValueKey('my-review-edit'),
-                    onPressed: onWrite,
-                    child: const Text('Edit'),
-                  ),
-                  TextButton(
-                    key: const ValueKey('my-review-delete'),
-                    onPressed: onDelete,
-                    style: TextButton.styleFrom(foregroundColor: c.error),
-                    child: const Text('Delete'),
-                  ),
-                ],
-              ),
-            ),
-          ],
-          for (final r in others) ...[
+          for (final r in all) ...[
             const SizedBox(height: AppSpacing.sm),
-            ReviewTile(review: r),
+            ReviewTile(
+              key: ValueKey('review-${r.id ?? r.authorName}-${r.isMine}'),
+              review: r,
+              isMine: r.isMine,
+              trailing: r.isMine
+                  ? Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TextButton(
+                          key: const ValueKey('my-review-edit'),
+                          onPressed: onWrite,
+                          child: const Text('Edit'),
+                        ),
+                        TextButton(
+                          key: const ValueKey('my-review-delete'),
+                          onPressed: onDelete,
+                          style: TextButton.styleFrom(foregroundColor: c.error),
+                          child: const Text('Delete'),
+                        ),
+                      ],
+                    )
+                  : null,
+            ),
           ],
         ],
       );
@@ -550,20 +569,62 @@ class _ScoreRow extends StatelessWidget {
   }
 }
 
-/// One community review, always labelled "Self-reported".
+/// Every review to list on the details page: the viewer's own review first
+/// (from `my_review`, or the item marked `is_mine`), then everyone else's in
+/// the server's order (newest first). Nothing from `items` is dropped.
+List<Review> reviewsForDisplay(ProviderReviews data) {
+  Review? mine = data.myReview;
+  final others = <Review>[];
+  for (final r in data.items) {
+    final sameAsMine =
+        r.isMine || (mine != null && mine.id != null && r.id == mine.id);
+    if (sameAsMine) {
+      mine ??= r;
+    } else {
+      others.add(r);
+    }
+  }
+  if (mine != null && !mine.isMine) {
+    // my_review always belongs to the viewer, even if is_mine was missing.
+    mine = Review(
+      id: mine.id,
+      placeId: mine.placeId,
+      providerName: mine.providerName,
+      categoryLabel: mine.categoryLabel,
+      authorName: mine.authorName,
+      isMine: true,
+      overall: mine.overall,
+      quality: mine.quality,
+      professionalism: mine.professionalism,
+      punctuality: mine.punctuality,
+      pricingFairness: mine.pricingFairness,
+      problemResolved: mine.problemResolved,
+      body: mine.body,
+      verification: mine.verification,
+      createdAt: mine.createdAt,
+      updatedAt: mine.updatedAt,
+    );
+  }
+  return [?mine, ...others];
+}
+
+/// One community review, always labelled "Self-reported". The viewer's own
+/// review also carries a "You" label.
 class ReviewTile extends StatelessWidget {
   const ReviewTile({
     super.key,
     required this.review,
     this.title,
     this.trailing,
+    this.isMine = false,
   });
 
   final Review review;
 
-  /// Replaces the author name, e.g. "Your review" or the provider name.
+  /// Replaces the author name, e.g. the provider name on the Activity tab.
   final String? title;
   final Widget? trailing;
+  final bool isMine;
 
   @override
   Widget build(BuildContext context) {
@@ -589,7 +650,7 @@ class ReviewTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
+              Flexible(
                 child: Text(
                   title ?? review.authorName ?? 'Servis AI user',
                   style: text.titleSmall,
@@ -597,6 +658,15 @@ class ReviewTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+              if (isMine) ...[
+                const SizedBox(width: AppSpacing.xs),
+                const StatusPill(
+                  key: ValueKey('review-you'),
+                  label: 'You',
+                  tone: StatusTone.accent,
+                ),
+              ],
+              const Spacer(),
               ?trailing,
             ],
           ),

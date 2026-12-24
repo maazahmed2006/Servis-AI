@@ -7,6 +7,7 @@ import '../models/orchestration_response.dart';
 import '../providers/customer_providers.dart';
 import '../providers/orchestration_provider.dart';
 import 'async_states.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Result sets that already received feedback, so the card accepts one
 /// submission per response even if it is rebuilt.
@@ -104,7 +105,7 @@ class _RecommendationFeedbackCardState
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Row(
           children: [
-            Icon(Icons.check_circle_rounded, color: c.success, size: 20),
+            Icon(PhosphorIconsRegular.checkCircle, color: c.success, size: 20),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(

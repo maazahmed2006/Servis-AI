@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../design/design.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Completion checklist for a booked job.
 class CompletionEvidenceCard extends StatelessWidget {
@@ -37,7 +38,7 @@ class CompletionEvidenceCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.fact_check_outlined, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.listChecks, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text('Completion checklist', style: text.titleSmall),
@@ -53,8 +54,8 @@ class CompletionEvidenceCard extends StatelessWidget {
                   children: [
                     Icon(
                       entry.value == true
-                          ? Icons.check_circle_rounded
-                          : Icons.radio_button_unchecked_rounded,
+                          ? PhosphorIconsRegular.checkCircle
+                          : PhosphorIconsRegular.circle,
                       size: 18,
                       color: entry.value == true ? c.success : c.textSecondary,
                     ),

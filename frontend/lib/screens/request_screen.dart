@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+
 import '../design/design.dart';
 import '../models/customer.dart';
 import '../providers/customer_providers.dart';
@@ -9,9 +11,9 @@ import '../providers/orchestration_provider.dart';
 import '../services/auth_session.dart';
 import '../services/dialing_region.dart';
 import '../services/location_service.dart';
-import '../widgets/agent_stages.dart';
 import '../widgets/async_states.dart';
 import '../widgets/current_location.dart';
+import '../widgets/provider_detail_sheet.dart';
 import 'results_screen.dart';
 
 class RequestScreen extends ConsumerStatefulWidget {
@@ -33,27 +35,14 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
   /// being obtained, so a second tap does not send twice.
   bool _locating = false;
 
+  /// Prompt suggestions in English and Roman Urdu.
   static const List<String> _examples = [
-    'AC repair in G-13',
-    'Plumber chahiye F-8',
-    'Electrician aaj subah',
-    'I need an electrician in Bahria Town Rawalpindi to fix a faulty '
-        'circuit. My budget is Rs. 3,000.',
+    'Plumber chahiye in G-13',
+    'Electrician near me',
+    'AC repair Bahria Town Phase 7',
+    'Mera AC kharab hai, F-8 Islamabad mein repair chahiye',
+    'Carpenter chahiye kal subah, DHA Phase 2 Lahore',
   ];
-
-  // Simulation flags
-  bool _simulateMapsFailure = false;
-  bool _simulateNoProviders = false;
-  bool _simulateBookingFailure = false;
-  bool _simulatePaymentFailure = false;
-  bool _simulateProviderCancellation = false;
-
-  bool get _anySimulationOn =>
-      _simulateMapsFailure ||
-      _simulateNoProviders ||
-      _simulateBookingFailure ||
-      _simulatePaymentFailure ||
-      _simulateProviderCancellation;
 
   @override
   void initState() {
@@ -96,17 +85,11 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
       if (position == null || !mounted) return;
     }
 
+    // Simulation flags are not sent from the UI; ApiService sends them as
+    // false.
     ref
         .read(orchestrationProvider.notifier)
-        .sendRequest(
-          text,
-          simulateMapsFailure: _simulateMapsFailure,
-          simulateNoProviders: _simulateNoProviders,
-          simulateBookingFailure: _simulateBookingFailure,
-          simulatePaymentFailure: _simulatePaymentFailure,
-          simulateProviderCancellation: _simulateProviderCancellation,
-          currentLocation: position,
-        );
+        .sendRequest(text, currentLocation: position);
 
     final exit = await Navigator.push<ResultsExit>(
       context,
@@ -155,7 +138,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
     final isMobile = size == ScreenSize.mobile;
 
     // Searches started from other tabs (Explore, Activity) run here so they
-    // use the same location check and developer flags.
+    // use the same location check.
     ref.listen<SearchRequest?>(pendingSearchProvider, (_, next) {
       if (next == null) return;
       ref.read(pendingSearchProvider.notifier).clear();
@@ -164,55 +147,19 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
       });
     });
 
-    final tips = _InfoCard(
-      icon: Icons.place_outlined,
-      title: 'Tips for better matches',
-      lines: const [
-        'Add the area and the city, e.g. “Bahria Town Phase 4 Islamabad” '
-            'rather than just “Bahria Town Phase 4”.',
-        'Mention when you need it and your budget, if you have one.',
-      ],
-    );
-    final next = AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text('What happens when you send', style: text.titleSmall),
-          const SizedBox(height: AppSpacing.md),
-          const AgentStageList(showDescriptions: false),
-        ],
-      ),
-    );
-
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: Column(
           children: [
-            // Header (fixed at top)
-            ContentWidth(
+            // Header (fixed at top). Theme and sign-out live on Profile.
+            const ContentWidth(
               maxWidth: 1040,
               child: SizedBox(
                 height: 68,
-                child: Row(
-                  children: [
-                    const Expanded(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: BrandMark(),
-                      ),
-                    ),
-                    // Theme and sign-out live on the Profile tab.
-                    IconButton(
-                      tooltip: 'Developer options',
-                      onPressed: _showSettingsModal,
-                      icon: Icon(
-                        Icons.science_outlined,
-                        size: 20,
-                        color: c.textSecondary,
-                      ),
-                    ),
-                  ],
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: BrandMark(),
                 ),
               ),
             ),
@@ -245,21 +192,11 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
-                        'Describe the problem and where you are, in English, '
-                        'Urdu or Roman Urdu.',
+                        'Describe the problem and where you are, in English '
+                        'or Roman Urdu.',
                         style: text.bodyLarge!.copyWith(color: c.textMuted),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      if (_anySimulationOn) ...[
-                        const Align(
-                          alignment: Alignment.centerLeft,
-                          child: StatusPill(
-                            label: 'Developer simulation is on',
-                            tone: StatusTone.warning,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
                       PromptInput(
                         controller: _controller,
                         focusNode: _promptFocus,
@@ -280,10 +217,9 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       CurrentLocationToggle(enabled: !_locating),
-                      _RecentAndSaved(onRun: _runSearch),
                       const SizedBox(height: AppSpacing.lg),
                       Text(
-                        'TRY AN EXAMPLE',
+                        'SUGGESTIONS',
                         style: text.labelSmall!.copyWith(color: c.textMuted),
                       ),
                       const SizedBox(height: AppSpacing.sm),
@@ -298,22 +234,10 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
                             ),
                         ],
                       ),
+                      _RecentAndSaved(onRun: _runSearch),
+                      const _TrustedProvidersStrip(),
                       const SizedBox(height: AppSpacing.xl),
-                      if (isMobile) ...[
-                        tips,
-                        const SizedBox(height: AppSpacing.md),
-                        next,
-                      ] else
-                        IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Expanded(child: tips),
-                              const SizedBox(width: AppSpacing.md),
-                              Expanded(child: next),
-                            ],
-                          ),
-                        ),
+                      const _TipsCard(),
                     ],
                   ),
                 ),
@@ -322,100 +246,6 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
           ],
         ),
       ),
-    );
-  }
-
-  void _showSettingsModal() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      constraints: const BoxConstraints(maxWidth: 640),
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            final text = Theme.of(context).textTheme;
-            final c = context.appColors;
-            return SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.xs,
-                  0,
-                  AppSpacing.xs,
-                  AppSpacing.md,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Developer options', style: text.headlineSmall),
-                          const SizedBox(height: AppSpacing.xxs),
-                          Text(
-                            'Simulation toggles for testing failure paths. '
-                            'They are sent with your next request.',
-                            style: text.bodySmall!.copyWith(
-                              color: c.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    _toggle('Simulate Maps Failure', _simulateMapsFailure, (v) {
-                      setModalState(() => _simulateMapsFailure = v);
-                      setState(() => _simulateMapsFailure = v);
-                    }),
-                    _toggle('Simulate No Providers', _simulateNoProviders, (v) {
-                      setModalState(() => _simulateNoProviders = v);
-                      setState(() => _simulateNoProviders = v);
-                    }),
-                    _toggle(
-                      'Simulate Booking Failure',
-                      _simulateBookingFailure,
-                      (v) {
-                        setModalState(() => _simulateBookingFailure = v);
-                        setState(() => _simulateBookingFailure = v);
-                      },
-                    ),
-                    _toggle(
-                      'Simulate Payment Failure',
-                      _simulatePaymentFailure,
-                      (v) {
-                        setModalState(() => _simulatePaymentFailure = v);
-                        setState(() => _simulatePaymentFailure = v);
-                      },
-                    ),
-                    _toggle(
-                      'Simulate Provider Cancellation',
-                      _simulateProviderCancellation,
-                      (v) {
-                        setModalState(() => _simulateProviderCancellation = v);
-                        setState(() => _simulateProviderCancellation = v);
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-
-  Widget _toggle(String title, bool value, ValueChanged<bool> onChanged) {
-    return SwitchListTile(
-      title: Text(title, style: Theme.of(context).textTheme.bodyMedium),
-      value: value,
-      onChanged: onChanged,
-      shape: const RoundedRectangleBorder(borderRadius: AppRadii.smAll),
     );
   }
 }
@@ -427,7 +257,7 @@ class _SuggestionChip extends StatelessWidget {
     super.key,
     required this.label,
     required this.onTap,
-    this.icon = Icons.north_west_rounded,
+    this.icon = PhosphorIconsRegular.arrowUpLeft,
   });
 
   final String label;
@@ -474,16 +304,16 @@ class _SuggestionChip extends StatelessWidget {
   }
 }
 
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({
-    required this.icon,
-    required this.title,
-    required this.lines,
-  });
+/// Short, plain tips for writing a request that matches well.
+class _TipsCard extends StatelessWidget {
+  const _TipsCard();
 
-  final IconData icon;
-  final String title;
-  final List<String> lines;
+  static const _tips = [
+    'Mention the area and the city, e.g. "Bahria Town Phase 4 Islamabad" '
+        'rather than just "Bahria Town Phase 4".',
+    'Describe the problem, e.g. "AC is not cooling" or "kitchen tap leaking".',
+    'Say when you need it, e.g. "today evening" or "kal subah".',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -493,21 +323,92 @@ class _InfoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text('Tips for better matches', style: text.titleSmall),
+          const SizedBox(height: AppSpacing.sm),
+          for (final tip in _tips)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Icon(
+                      PhosphorIconsRegular.check,
+                      size: 14,
+                      color: c.primary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      tip,
+                      style: text.bodyMedium!.copyWith(color: c.textSecondary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Up to five saved (trusted) providers from GET /favorites. Tapping one
+/// opens its details. Hidden when signed out or when nothing is saved.
+class _TrustedProvidersStrip extends ConsumerWidget {
+  const _TrustedProvidersStrip();
+
+  static const _max = 5;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(favoritesProvider);
+    if (!state.signedIn || state.items.isEmpty) return const SizedBox.shrink();
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final items = state.items.take(_max).toList();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           Row(
             children: [
-              IconTile(icon: icon, size: 36),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(child: Text(title, style: text.titleSmall)),
+              Expanded(
+                child: Text(
+                  'YOUR TRUSTED PROVIDERS',
+                  style: text.labelSmall!.copyWith(color: c.textMuted),
+                ),
+              ),
+              TextButton(
+                key: const ValueKey('trusted-see-all'),
+                onPressed: () => ref
+                    .read(mainTabProvider.notifier)
+                    .select(MainTab.myProviders),
+                child: const Text('See all'),
+              ),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
-          for (final line in lines) ...[
-            Text(
-              line,
-              style: text.bodyMedium!.copyWith(color: c.textSecondary),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-          ],
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              for (final f in items)
+                _SuggestionChip(
+                  key: ValueKey('trusted-${f.placeId}'),
+                  label: f.categoryLabel == null
+                      ? f.name
+                      : '${f.name} · ${f.categoryLabel}',
+                  icon: PhosphorIconsRegular.bookmarkSimple,
+                  onTap: () => showProviderDetails(
+                    context,
+                    provider: SavedProviderListing(f),
+                  ),
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -568,7 +469,7 @@ class _RecentAndSaved extends ConsumerWidget {
               _SuggestionChip(
                 key: ValueKey('saved-search-${s.id}'),
                 label: s.title,
-                icon: Icons.bookmark_rounded,
+                icon: PhosphorIconsRegular.bookmarkSimple,
                 onTap: () => onRun(s.queryText),
               ),
           ]),
@@ -578,7 +479,7 @@ class _RecentAndSaved extends ConsumerWidget {
               _SuggestionChip(
                 key: ValueKey('recent-search-$q'),
                 label: q,
-                icon: Icons.history_rounded,
+                icon: PhosphorIconsRegular.clockCounterClockwise,
                 onTap: () => onRun(q),
               ),
           ]),
@@ -592,7 +493,11 @@ class _RecentAndSaved extends ConsumerWidget {
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: Row(
               children: [
-                Icon(Icons.cloud_off_rounded, size: 16, color: c.textMuted),
+                Icon(
+                  PhosphorIconsRegular.cloudSlash,
+                  size: 16,
+                  color: c.textMuted,
+                ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(

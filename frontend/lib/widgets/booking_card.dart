@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../design/design.dart';
 import '../models/booking.dart';
 import '../screens/reschedule_screen.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class BookingCard extends StatelessWidget {
   final Booking booking;
@@ -84,7 +85,7 @@ class BookingCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Row(
               children: [
-                Icon(Icons.schedule_rounded, size: 16, color: c.textSecondary),
+                Icon(PhosphorIconsRegular.clock, size: 16, color: c.textSecondary),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(
@@ -115,14 +116,14 @@ class BookingCard extends StatelessWidget {
                 children: [
                   _infoRow(
                     context,
-                    Icons.access_time_rounded,
+                    PhosphorIconsRegular.clock,
                     'Time',
                     _formatTimeSlot(scheduling['assigned_slot']?.toString()),
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   _infoRow(
                     context,
-                    Icons.calendar_today_rounded,
+                    PhosphorIconsRegular.calendarBlank,
                     'Date',
                     _formatDate(booking.createdAt),
                   ),
@@ -151,7 +152,7 @@ class BookingCard extends StatelessWidget {
             PillButton(
               label: 'Reschedule',
               expand: true,
-              trailingIcon: Icons.event_repeat_rounded,
+              trailingIcon: PhosphorIconsRegular.arrowsClockwise,
               onPressed: () {
                 Navigator.push(
                   context,
@@ -204,11 +205,11 @@ class BookingCard extends StatelessWidget {
   IconData _headerIcon(String? status) {
     switch (status) {
       case 'pending_reschedule':
-        return Icons.event_busy_rounded;
+        return PhosphorIconsRegular.calendarX;
       case 'pending_sync':
-        return Icons.hourglass_top_rounded;
+        return PhosphorIconsRegular.hourglass;
       default:
-        return Icons.event_available_rounded;
+        return PhosphorIconsRegular.calendarCheck;
     }
   }
 

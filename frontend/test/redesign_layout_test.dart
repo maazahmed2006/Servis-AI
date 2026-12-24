@@ -108,9 +108,9 @@ void main() {
     );
     // The "Use my current location" row sits above the examples, so the
     // chip can be below the fold at phone height.
-    await tester.ensureVisible(find.text('Plumber chahiye F-8'));
+    await tester.ensureVisible(find.text('Plumber chahiye in G-13'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Plumber chahiye F-8'));
+    await tester.tap(find.text('Plumber chahiye in G-13'));
     await tester.pump();
     final field = tester.widget<TextField>(
       find.descendant(
@@ -118,20 +118,38 @@ void main() {
         matching: find.byType(TextField),
       ),
     );
-    expect(field.controller!.text, 'Plumber chahiye F-8');
+    expect(field.controller!.text, 'Plumber chahiye in G-13');
   });
 
-  testWidgets('Developer options sheet opens with all toggles', (tester) async {
+  testWidgets('Home has no developer options, simulation toggles or '
+      'how-it-works section', (tester) async {
     await _pump(
       tester,
       const RequestScreen(),
       const Size(360, 780),
       Brightness.dark,
     );
-    await tester.tap(find.byTooltip('Developer options'));
-    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.byType(SwitchListTile), findsNWidgets(5));
+    expect(find.byTooltip('Developer options'), findsNothing);
+    expect(find.byType(SwitchListTile), findsNothing);
+    expect(find.text('What happens when you send'), findsNothing);
+    expect(find.byType(AgentStageList), findsNothing);
+    expect(find.text('Tips for better matches'), findsOneWidget);
+  });
+
+  testWidgets('Home and landing page have no Urdu-script text', (tester) async {
+    final urdu = RegExp(
+      r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]',
+    );
+    for (final page in const [HomePage(), RequestScreen()]) {
+      await _pump(tester, page, const Size(1440, 900), Brightness.light);
+      final texts = tester
+          .widgetList<Text>(find.byType(Text))
+          .map((t) => t.data ?? t.textSpan?.toPlainText() ?? '')
+          .where(urdu.hasMatch)
+          .toList();
+      expect(texts, isEmpty);
+    }
   });
 
   testWidgets('PromptInput send button is disabled until text is entered', (

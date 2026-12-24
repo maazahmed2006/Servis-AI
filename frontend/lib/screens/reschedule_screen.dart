@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../themepage.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class RescheduleScreen extends StatefulWidget {
   const RescheduleScreen({super.key});
@@ -78,7 +79,7 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
                             border: Border.all(color: theme.dividerColor.withValues(alpha: 0.2)),
                           ),
                           child: Icon(
-                            Icons.arrow_back_ios_new_rounded,
+                            PhosphorIconsRegular.caretLeft,
                             color: theme.colorScheme.primary,
                             size: 16,
                           ),
@@ -180,7 +181,7 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
                                                 BorderRadius.circular(10),
                                           ),
                                           child: Icon(
-                                            Icons.calendar_today_rounded,
+                                            PhosphorIconsRegular.calendarBlank,
                                             size: 16,
                                             color: _selectedDate != null
                                                 ? theme.colorScheme.onPrimary
@@ -218,7 +219,7 @@ class _RescheduleScreenState extends State<RescheduleScreen> {
                                           ),
                                         ),
                                         Icon(
-                                          Icons.chevron_right_rounded,
+                                          PhosphorIconsRegular.caretRight,
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
                                           size: 22,
                                         ),

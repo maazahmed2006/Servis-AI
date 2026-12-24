@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:chatbotui/screens/main_shell.dart';
+import 'package:chatbotui/services/supabase_services.dart';
 import 'package:chatbotui/username_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'homepage.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Root of the app. Shows the landing page when signed out, and the username
 /// setup or the main tabs ([MainShell]) when signed in.
@@ -62,8 +64,9 @@ class _AuthGateState extends State<AuthGate> {
   }
 
   /// Reads the username from `profiles`. If there is no row yet but the user
-  /// chose a username at email sign-up, saves that one so they are not asked
-  /// twice. Returns null when the user still has to pick a username.
+  /// chose a username at email sign-up (user metadata, or the name typed on
+  /// the sign-up form), saves that one so they are not asked twice. Returns
+  /// null when the user still has to pick a username.
   Future<String?> _loadUsername(User user) async {
     final row = await _client
         .from('profiles')
@@ -74,7 +77,10 @@ class _AuthGateState extends State<AuthGate> {
     final saved = (row?['username'] as String?)?.trim();
     if (saved != null && saved.isNotEmpty) return saved;
 
-    final fromSignUp = (user.userMetadata?['username'] as String?)?.trim();
+    final meta = (user.userMetadata?['username'] as String?)?.trim();
+    final fromSignUp = (meta != null && meta.isNotEmpty)
+        ? meta
+        : SupabaseService.takePendingUsername(user.email);
     if (fromSignUp != null && fromSignUp.isNotEmpty) {
       await _client.from('profiles').upsert({
         'id': user.id,
@@ -174,7 +180,7 @@ class _ProfileError extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Icon(
-                    Icons.error_outline,
+                    PhosphorIconsRegular.warningCircle,
                     size: 40,
                     color: Theme.of(context).colorScheme.error,
                   ),

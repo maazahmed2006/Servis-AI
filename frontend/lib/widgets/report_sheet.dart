@@ -5,6 +5,7 @@ import '../design/design.dart';
 import '../models/customer.dart';
 import '../providers/orchestration_provider.dart';
 import 'async_states.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// "Report incorrect info": one of the five contract reasons plus optional
 /// details. Reports never change provider data.
@@ -105,8 +106,8 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
                   _reason == r
-                      ? Icons.radio_button_checked_rounded
-                      : Icons.radio_button_unchecked_rounded,
+                      ? PhosphorIconsFill.radioButton
+                      : PhosphorIconsRegular.circle,
                   color: _reason == r ? c.primary : c.textSecondary,
                 ),
                 title: Text(r.label, style: text.bodyMedium),
@@ -133,7 +134,7 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
             PillButton(
               key: const ValueKey('report-submit'),
               label: _sending ? 'Sending…' : 'Send report',
-              trailingIcon: _sending ? null : Icons.send_rounded,
+              trailingIcon: _sending ? null : PhosphorIconsRegular.paperPlaneRight,
               expand: true,
               onPressed: _reason == null || _sending ? null : _submit,
             ),

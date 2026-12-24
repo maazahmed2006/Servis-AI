@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../themepage.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({super.key});
@@ -99,7 +100,7 @@ class _FeedbackScreenState extends State<FeedbackScreen>
                             border: Border.all(color: theme.dividerColor.withValues(alpha: 0.2)),
                           ),
                           child: Icon(
-                            Icons.arrow_back_ios_new_rounded,
+                            PhosphorIconsRegular.caretLeft,
                             color: theme.colorScheme.primary,
                             size: 16,
                           ),
@@ -198,8 +199,8 @@ class _FeedbackScreenState extends State<FeedbackScreen>
                                     horizontal: 4),
                                 child: Icon(
                                   i < _rating
-                                      ? Icons.star_rounded
-                                      : Icons.star_border_rounded,
+                                      ? PhosphorIconsFill.star
+                                      : PhosphorIconsRegular.star,
                                   size: i < _rating ? 42 : 38,
                                   color: i < _rating
                                       ? Colors.amber
@@ -331,13 +332,13 @@ class _FeedbackScreenState extends State<FeedbackScreen>
                   ),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle_rounded,
+                child: const Icon(PhosphorIconsRegular.checkCircle,
                     size: 52, color: Colors.green),
               ),
             ),
             const SizedBox(height: 24),
             Text(
-              'Thank you!',
+              'Thank you',
               style: GoogleFonts.dmSans(
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
@@ -392,7 +393,7 @@ class _FeedbackScreenState extends State<FeedbackScreen>
       case 4:
         return 'Very Good';
       case 5:
-        return 'Excellent!';
+        return 'Excellent';
       default:
         return '';
     }

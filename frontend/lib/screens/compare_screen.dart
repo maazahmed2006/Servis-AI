@@ -9,6 +9,7 @@ import '../widgets/async_states.dart';
 import '../widgets/community_widgets.dart';
 import '../widgets/provider_actions.dart';
 import '../widgets/provider_details.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 const _notAvailable = 'Not available';
 
@@ -100,7 +101,7 @@ class _CompareSelectionSheetState extends State<_CompareSelectionSheet> {
           PillButton(
             key: const ValueKey('compare-start'),
             label: n < _min ? 'Select at least $_min' : 'Compare $n providers',
-            trailingIcon: n < _min ? null : Icons.compare_arrows_rounded,
+            trailingIcon: n < _min ? null : PhosphorIconsRegular.arrowsLeftRight,
             expand: true,
             onPressed: n < _min
                 ? null
@@ -183,7 +184,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
             }
             if (snap.hasError) {
               return MessageCard(
-                icon: Icons.cloud_off_rounded,
+                icon: PhosphorIconsRegular.cloudSlash,
                 title: 'Summary unavailable',
                 message:
                     '${apiErrorMessage(snap.error!)} The table above uses '
@@ -339,13 +340,13 @@ class _CompareSummary extends StatelessWidget {
                     bullets(
                       'Pros',
                       e.pros,
-                      Icons.add_circle_outline,
+                      PhosphorIconsRegular.plusCircle,
                       c.success,
                     ),
                     bullets(
                       'Cons',
                       e.cons,
-                      Icons.remove_circle_outline,
+                      PhosphorIconsRegular.minusCircle,
                       c.error,
                     ),
                     if (e.unavailable.isNotEmpty)

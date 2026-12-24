@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../design/design.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// One step of the Servis AI agent pipeline, described in plain language.
 class AgentStage {
@@ -14,22 +15,22 @@ class AgentStage {
 /// The stages that run inside a single /orchestrate request.
 const List<AgentStage> kOrchestrateStages = [
   AgentStage(
-    Icons.translate_rounded,
+    PhosphorIconsRegular.translate,
     'Understanding your request',
-    'Reads English, Urdu or Roman Urdu and works out what you need and where.',
+    'Reads your request in English or Roman Urdu and works out what you need and where.',
   ),
   AgentStage(
-    Icons.travel_explore_rounded,
+    PhosphorIconsRegular.mapTrifold,
     'Finding places nearby',
     'Looks for businesses and professionals around the location you gave.',
   ),
   AgentStage(
-    Icons.compare_arrows_rounded,
+    PhosphorIconsRegular.arrowsLeftRight,
     'Checking each match',
     'Keeps only places that clearly offer what you asked for, closest first.',
   ),
   AgentStage(
-    Icons.payments_outlined,
+    PhosphorIconsRegular.money,
     'Estimating the price',
     'For home services, works out a rough price for the job.',
   ),
@@ -37,7 +38,7 @@ const List<AgentStage> kOrchestrateStages = [
 
 /// Booking happens in a separate step, only after the user confirms.
 const AgentStage kBookingStage = AgentStage(
-  Icons.event_available_outlined,
+  PhosphorIconsRegular.calendarCheck,
   'Booking when you confirm',
   'Nothing is booked until you review the match and confirm.',
 );

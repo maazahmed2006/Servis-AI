@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../design/design.dart';
 import '../models/provider.dart';
 import '../services/dialing_region.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Opens a link outside the app. Returns false when nothing could open it.
 typedef LinkOpener = Future<bool> Function(Uri uri);
@@ -139,28 +140,28 @@ class ProviderActions extends ConsumerWidget {
     final actions = <_Action>[
       if (tel != null)
         _Action(
-          Icons.call_rounded,
+          PhosphorIconsRegular.phone,
           'Call',
           tel,
           "Couldn't start a call on this device.",
         ),
       if (menu != null)
         _Action(
-          Icons.restaurant_menu_rounded,
+          PhosphorIconsRegular.forkKnife,
           'Menu',
           menu,
           "Couldn't open the menu.",
         ),
       if (site != null)
         _Action(
-          Icons.language_rounded,
+          PhosphorIconsRegular.globe,
           'Website',
           site,
           "Couldn't open the website.",
         ),
       if (maps != null)
         _Action(
-          Icons.directions_rounded,
+          PhosphorIconsRegular.navigationArrow,
           mapsLabel,
           maps,
           "Couldn't open the map.",

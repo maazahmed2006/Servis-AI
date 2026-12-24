@@ -10,6 +10,7 @@ import '../widgets/community_widgets.dart';
 import '../widgets/provider_actions.dart';
 import '../widgets/provider_detail_sheet.dart';
 import '../widgets/provider_details.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// My Providers tab: saved (trusted) providers with a category filter,
 /// notes, the user's own rating and the community rating.
@@ -43,7 +44,7 @@ class _MyProvidersScreenState extends ConsumerState<MyProvidersScreen> {
     } else if (state.byId.isEmpty) {
       children = [
         EmptyState(
-          icon: Icons.bookmark_border_rounded,
+          icon: PhosphorIconsRegular.bookmarkSimple,
           title: 'No saved providers yet',
           message:
               'Tap the bookmark on a search result to keep providers you '
@@ -163,7 +164,7 @@ class _FavoriteCard extends ConsumerWidget {
                   key: ValueKey('remove-${favorite.placeId}'),
                   tooltip: 'Remove from My Providers',
                   onPressed: () => _remove(context, ref),
-                  icon: Icon(Icons.bookmark_rounded, color: c.primary),
+                  icon: Icon(PhosphorIconsFill.bookmarkSimple, color: c.primary),
                 ),
               ],
             ),
@@ -196,7 +197,7 @@ class _FavoriteCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(
-                    Icons.sticky_note_2_outlined,
+                    PhosphorIconsRegular.note,
                     size: 16,
                     color: c.primary,
                   ),
@@ -220,14 +221,14 @@ class _FavoriteCard extends ConsumerWidget {
                 OutlinedButton.icon(
                   key: ValueKey('notes-${favorite.placeId}'),
                   onPressed: () => _editNotes(context, ref),
-                  icon: Icon(Icons.edit_outlined, size: 18, color: c.primary),
+                  icon: Icon(PhosphorIconsRegular.pencilSimple, size: 18, color: c.primary),
                   label: Text(notes.isEmpty ? 'Add note' : 'Edit note'),
                 ),
                 OutlinedButton.icon(
                   onPressed: () =>
                       showProviderDetails(context, provider: listing),
                   icon: Icon(
-                    Icons.info_outline_rounded,
+                    PhosphorIconsRegular.info,
                     size: 18,
                     color: c.primary,
                   ),

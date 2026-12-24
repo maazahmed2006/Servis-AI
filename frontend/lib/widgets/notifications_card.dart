@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../design/design.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Updates sent to the user about their booking (title + message).
 ///
@@ -34,7 +35,7 @@ class NotificationsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.notifications_none_rounded, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.bell, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(child: Text('Updates', style: text.titleSmall)),
             ],

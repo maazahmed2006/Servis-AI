@@ -14,6 +14,10 @@ enum ApiErrorKind {
   notFound,
   invalidInput,
   storageUnavailable,
+  emailExists,
+  invalidEmail,
+  weakPassword,
+  tooManyRequests,
   network,
   timeout,
   server,
@@ -21,11 +25,14 @@ enum ApiErrorKind {
 
 /// Error from a backend call. [message] is safe to show to the user.
 class ApiException implements Exception {
-  const ApiException(this.kind, this.message, {this.statusCode});
+  const ApiException(this.kind, this.message, {this.statusCode, this.detail});
 
   final ApiErrorKind kind;
   final String message;
   final int? statusCode;
+
+  /// The `detail` code the server sent, if any.
+  final String? detail;
 
   bool get isAuth => kind == ApiErrorKind.authRequired;
   bool get isOffline =>
@@ -61,8 +68,8 @@ class ApiService {
   /// True when a Supabase session is available (token is sent).
   bool get isSignedIn => _auth.accessToken != null;
 
-  Map<String, String> _headers({bool json = true}) {
-    final token = _auth.accessToken;
+  Map<String, String> _headers({bool json = true, bool withAuth = true}) {
+    final token = withAuth ? _auth.accessToken : null;
     return {
       if (json) 'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
@@ -85,11 +92,12 @@ class ApiService {
     Object? body,
     Map<String, String>? query,
     Duration timeout = _defaultTimeout,
+    bool withAuth = true,
   }) async {
     final client = _client ?? http.Client();
     try {
       final request = http.Request(method, _uri(path, query))
-        ..headers.addAll(_headers(json: body != null));
+        ..headers.addAll(_headers(json: body != null, withAuth: withAuth));
       if (body != null) request.body = jsonEncode(body);
       final streamed = await client.send(request).timeout(timeout);
       return await http.Response.fromStream(streamed).timeout(timeout);
@@ -129,6 +137,23 @@ class ApiService {
       if (m is Map && m['detail'] is String) detail = m['detail'] as String;
     } catch (_) {}
     final (kind, message) = switch ((r.statusCode, detail)) {
+      (_, 'email_exists') => (
+        ApiErrorKind.emailExists,
+        'An account with this email already exists. Sign in instead.',
+      ),
+      (_, 'invalid_email') => (
+        ApiErrorKind.invalidEmail,
+        'Enter an email address with an @, e.g. name@example.com.',
+      ),
+      (_, 'weak_password') => (
+        ApiErrorKind.weakPassword,
+        'Use at least 8 characters with an uppercase letter, a lowercase '
+            'letter, a digit and a symbol.',
+      ),
+      (429, _) || (_, 'too_many_requests') => (
+        ApiErrorKind.tooManyRequests,
+        'Too many attempts. Wait a minute and try again.',
+      ),
       (401, _) || (_, 'auth_required') => (
         ApiErrorKind.authRequired,
         'Please sign in again to continue.',
@@ -150,7 +175,7 @@ class ApiService {
         'Something went wrong on the server. Please try again.',
       ),
     };
-    throw ApiException(kind, message, statusCode: r.statusCode);
+    throw ApiException(kind, message, statusCode: r.statusCode, detail: detail);
   }
 
   Future<dynamic> _json(
@@ -179,6 +204,39 @@ class ApiService {
 
   List<Map<String, dynamic>> _items(dynamic json) =>
       jsonMaps(jsonMap(json)?['items']);
+
+  // ─── Sign-up ────────────────────────────────────────────────
+
+  /// `POST /auth/signup`: creates a confirmed account (no confirmation
+  /// email). Sent without a token. The caller signs in with Supabase
+  /// afterwards. Throws [ApiException] with kind emailExists, invalidEmail,
+  /// weakPassword, tooManyRequests, network or timeout.
+  Future<void> signUp({
+    required String email,
+    required String password,
+    String? username,
+  }) async {
+    final name = username?.trim();
+    final response = await _send(
+      'POST',
+      '/auth/signup',
+      body: {
+        'email': email,
+        'password': password,
+        if (name != null && name.isNotEmpty) 'username': name,
+      },
+      withAuth: false,
+    );
+    if (response.statusCode == 404 || response.statusCode == 405) {
+      throw ApiException(
+        ApiErrorKind.server,
+        'Sign-up is not available on the server right now. Please try '
+        'again later.',
+        statusCode: response.statusCode,
+      );
+    }
+    _decode(response);
+  }
 
   // ─── Search and booking ─────────────────────────────────────
 

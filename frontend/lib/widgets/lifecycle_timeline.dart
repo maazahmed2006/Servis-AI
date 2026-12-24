@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../design/design.dart';
 import '../models/lifecycle_event.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Progress of a booked job, from assignment to the feedback request.
 class LifecycleTimeline extends StatelessWidget {
@@ -60,7 +61,7 @@ class LifecycleTimeline extends StatelessWidget {
         children: [
           Row(
             children: [
-              const IconTile(icon: Icons.timeline_rounded, size: 36),
+              const IconTile(icon: PhosphorIconsRegular.listBullets, size: 36),
               const SizedBox(width: AppSpacing.sm),
               Expanded(child: Text('Service progress', style: text.titleSmall)),
             ],

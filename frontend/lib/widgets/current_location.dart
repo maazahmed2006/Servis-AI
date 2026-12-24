@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../design/design.dart';
 import '../providers/location_provider.dart';
 import '../services/location_service.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// "±25 m" / "±1.2 km", or null when the accuracy is unknown.
 String? formatAccuracy(double? metres) {
@@ -37,7 +38,7 @@ Future<void> maybeShowLocationIntro(BuildContext context, WidgetRef ref) async {
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('location-intro-dialog'),
-      icon: Icon(Icons.near_me_outlined, color: c.primary),
+      icon: Icon(PhosphorIconsRegular.navigationArrow, color: c.primary),
       title: const Text('Find providers near you'),
       content: const Text(
         'Your location helps us find service providers near you. It is '
@@ -112,7 +113,7 @@ Future<_Choice> _showLocationNeeded(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('location-needed-dialog'),
-      icon: Icon(Icons.location_off_outlined, color: c.primary),
+      icon: Icon(PhosphorIconsRegular.gpsSlash, color: c.primary),
       title: const Text('Location needed for this option'),
       content: Text(message),
       actions: [

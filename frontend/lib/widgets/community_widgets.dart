@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../design/design.dart';
 import '../models/community.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// "4.3 (12)" style text for a Servis AI community rating, or null when
 /// there are no ratings yet.
@@ -27,7 +28,7 @@ class CommunityRatingLine extends StatelessWidget {
     final c = context.appColors;
     return Row(
       children: [
-        Icon(Icons.groups_2_outlined, size: 16, color: c.primary),
+        Icon(PhosphorIconsRegular.users, size: 16, color: c.primary),
         const SizedBox(width: AppSpacing.xs),
         Expanded(
           child: Text(
@@ -47,10 +48,10 @@ class PersonalReasonChips extends StatelessWidget {
   final List<PersonalReason> reasons;
 
   static IconData _icon(String code) => switch (code) {
-    'saved_by_you' => Icons.bookmark_rounded,
-    'rated_by_you' => Icons.star_rounded,
-    'community_top' => Icons.groups_2_rounded,
-    _ => Icons.person_rounded,
+    'saved_by_you' => PhosphorIconsRegular.bookmarkSimple,
+    'rated_by_you' => PhosphorIconsRegular.star,
+    'community_top' => PhosphorIconsRegular.users,
+    _ => PhosphorIconsRegular.user,
   };
 
   @override
@@ -108,10 +109,10 @@ class StarRow extends StatelessWidget {
         for (var i = 1; i <= 5; i++)
           Icon(
             value >= i
-                ? Icons.star_rounded
+                ? PhosphorIconsFill.star
                 : (value >= i - 0.5
-                      ? Icons.star_half_rounded
-                      : Icons.star_outline_rounded),
+                      ? PhosphorIconsFill.starHalf
+                      : PhosphorIconsRegular.star),
             size: size,
             color: c.accent,
           ),

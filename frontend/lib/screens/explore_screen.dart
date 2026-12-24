@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../design/design.dart';
 import '../providers/navigation_provider.dart';
 import '../widgets/async_states.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// A category or popular service. [query] is the prompt sent to the normal
 /// AI search on the Home tab.
@@ -18,58 +19,58 @@ class ExploreItem {
 const kExploreCategories = <ExploreItem>[
   ExploreItem(
     'Electrician',
-    Icons.electrical_services_rounded,
+    PhosphorIconsRegular.lightning,
     'I need an electrician near me',
   ),
-  ExploreItem('Plumber', Icons.plumbing_rounded, 'I need a plumber near me'),
-  ExploreItem('AC repair', Icons.ac_unit_rounded, 'AC repair near me'),
+  ExploreItem('Plumber', PhosphorIconsRegular.pipe, 'I need a plumber near me'),
+  ExploreItem('AC repair', PhosphorIconsRegular.snowflake, 'AC repair near me'),
   ExploreItem(
     'Carpenter',
-    Icons.carpenter_rounded,
+    PhosphorIconsRegular.hammer,
     'I need a carpenter near me',
   ),
-  ExploreItem('Painter', Icons.format_paint_rounded, 'House painter near me'),
+  ExploreItem('Painter', PhosphorIconsRegular.paintRoller, 'House painter near me'),
   ExploreItem(
     'Cleaning',
-    Icons.cleaning_services_rounded,
+    PhosphorIconsRegular.broom,
     'Home cleaning service near me',
   ),
-  ExploreItem('Mechanic', Icons.car_repair_rounded, 'Car mechanic near me'),
+  ExploreItem('Mechanic', PhosphorIconsRegular.car, 'Car mechanic near me'),
   ExploreItem(
     'Restaurants',
-    Icons.restaurant_rounded,
+    PhosphorIconsRegular.forkKnife,
     'Good restaurant near me',
   ),
-  ExploreItem('Gyms', Icons.fitness_center_rounded, 'Gym near me'),
-  ExploreItem('Pharmacy', Icons.local_pharmacy_rounded, 'Pharmacy near me'),
-  ExploreItem('Salon', Icons.content_cut_rounded, 'Hair salon near me'),
-  ExploreItem('Tutor', Icons.school_rounded, 'Home tutor near me'),
+  ExploreItem('Gyms', PhosphorIconsRegular.barbell, 'Gym near me'),
+  ExploreItem('Pharmacy', PhosphorIconsRegular.pill, 'Pharmacy near me'),
+  ExploreItem('Salon', PhosphorIconsRegular.scissors, 'Hair salon near me'),
+  ExploreItem('Tutor', PhosphorIconsRegular.graduationCap, 'Home tutor near me'),
 ];
 
 const kPopularServices = <ExploreItem>[
   ExploreItem(
     'AC repair in G-13 Islamabad',
-    Icons.ac_unit_rounded,
+    PhosphorIconsRegular.snowflake,
     'AC repair in G-13 Islamabad',
   ),
   ExploreItem(
     'Electrician in Bahria Town Rawalpindi',
-    Icons.electrical_services_rounded,
+    PhosphorIconsRegular.lightning,
     'I need an electrician in Bahria Town Rawalpindi to fix a faulty circuit',
   ),
   ExploreItem(
     'Biryani restaurant near me',
-    Icons.restaurant_rounded,
+    PhosphorIconsRegular.forkKnife,
     'Biryani restaurant near me',
   ),
   ExploreItem(
     'Ice cream shop nearby',
-    Icons.icecream_outlined,
+    PhosphorIconsRegular.iceCream,
     'Ice cream shop nearby',
   ),
   ExploreItem(
     'Plumber in F-8 Islamabad',
-    Icons.plumbing_rounded,
+    PhosphorIconsRegular.pipe,
     'Plumber chahiye F-8 Islamabad',
   ),
 ];
@@ -124,7 +125,7 @@ class ExploreScreen extends ConsumerWidget {
                     style: text.titleSmall,
                   ),
                   trailing: Icon(
-                    Icons.arrow_forward_rounded,
+                    PhosphorIconsRegular.arrowRight,
                     size: 18,
                     color: c.primary,
                   ),

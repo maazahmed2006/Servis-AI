@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../models/agent_trace.dart';
 import '../themepage.dart';
 import '../widgets/agent_trace_card.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class AgentTraceScreen extends StatelessWidget {
   final List<AgentTrace> traces;
@@ -59,7 +60,7 @@ class AgentTraceScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: theme.dividerColor.withValues(alpha: 0.2)),
                           ),
-                          child: Icon(Icons.arrow_back_ios_new_rounded,
+                          child: Icon(PhosphorIconsRegular.caretLeft,
                               color: theme.colorScheme.primary, size: 16),
                         ),
                       ),

@@ -1,6 +1,7 @@
 import 'package:chatbotui/design/design.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class UsernameScreen extends StatefulWidget {
   const UsernameScreen({
@@ -87,7 +88,7 @@ class _UsernameScreenState extends State<UsernameScreen> {
                   children: [
                     if (widget.isEditing) ...[
                       IconTileButton(
-                        icon: Icons.arrow_back_rounded,
+                        icon: PhosphorIconsRegular.arrowLeft,
                         tooltip: 'Back',
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
@@ -118,7 +119,7 @@ class _UsernameScreenState extends State<UsernameScreen> {
                         children: [
                           const Align(
                             alignment: Alignment.centerLeft,
-                            child: IconTile(icon: Icons.person_outline_rounded),
+                            child: IconTile(icon: PhosphorIconsRegular.user),
                           ),
                           const SizedBox(height: AppSpacing.md),
                           Semantics(
@@ -132,7 +133,7 @@ class _UsernameScreenState extends State<UsernameScreen> {
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
-                            'This name will be used by our AI to address you.',
+                            'This name is shown on your reviews and in greetings.',
                             style: text.bodyLarge!.copyWith(
                               color: c.textSecondary,
                             ),
@@ -145,7 +146,7 @@ class _UsernameScreenState extends State<UsernameScreen> {
                             decoration: const InputDecoration(
                               hintText: 'e.g., Alex, Sarah, TechGuru',
                               labelText: 'Your username',
-                              prefixIcon: Icon(Icons.badge_outlined),
+                              prefixIcon: Icon(PhosphorIconsRegular.identificationCard),
                             ),
                             textInputAction: TextInputAction.done,
                             onSubmitted: (_) => _saveUsername(),
@@ -159,7 +160,7 @@ class _UsernameScreenState extends State<UsernameScreen> {
                                       : 'Continue to Chat'),
                             trailingIcon: _isLoading
                                 ? null
-                                : Icons.arrow_forward_rounded,
+                                : PhosphorIconsRegular.arrowRight,
                             expand: true,
                             onPressed: _isLoading ? null : _saveUsername,
                           ),

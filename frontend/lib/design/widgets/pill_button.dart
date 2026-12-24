@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_colors.dart';
 import '../tokens.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Primary pill-shaped call to action. Optionally shows a trailing icon in a
 /// small circle and/or a floating shadow (for bottom-pinned CTAs).
@@ -10,7 +11,7 @@ class PillButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.trailingIcon = Icons.arrow_forward_rounded,
+    this.trailingIcon = PhosphorIconsRegular.arrowRight,
     this.expand = false,
     this.floating = false,
   });

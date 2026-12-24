@@ -5,6 +5,7 @@ import '../design/design.dart';
 import '../models/customer.dart';
 import '../providers/orchestration_provider.dart';
 import '../widgets/async_states.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Write or edit the user's review of one provider. Overall rating is
 /// required; the four sub-ratings, "problem resolved" and the text are
@@ -167,7 +168,7 @@ class _ReviewFormScreenState extends ConsumerState<ReviewFormScreen> {
           label: _saving
               ? 'Saving…'
               : (editing ? 'Save changes' : 'Post review'),
-          trailingIcon: _saving ? null : Icons.check_rounded,
+          trailingIcon: _saving ? null : PhosphorIconsRegular.check,
           expand: true,
           onPressed: _overall == null || _saving ? null : _submit,
         ),
@@ -210,7 +211,7 @@ class _SubRating extends StatelessWidget {
                     tooltip: 'Clear $label',
                     iconSize: 18,
                     onPressed: () => onChanged(null),
-                    icon: Icon(Icons.close_rounded, color: c.textSecondary),
+                    icon: Icon(PhosphorIconsRegular.x, color: c.textSecondary),
                   ),
           ),
         ],
@@ -252,8 +253,8 @@ class StarPicker extends StatelessWidget {
                 padding: const EdgeInsets.all(2),
                 child: Icon(
                   (value ?? 0) >= i
-                      ? Icons.star_rounded
-                      : Icons.star_outline_rounded,
+                      ? PhosphorIconsFill.star
+                      : PhosphorIconsRegular.star,
                   size: size,
                   color: (value ?? 0) >= i ? c.accent : c.textSecondary,
                 ),

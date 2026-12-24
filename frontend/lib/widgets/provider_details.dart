@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../design/design.dart';
 import '../models/provider.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Distance line for a result, or null when the distance is unknown.
 ///
@@ -71,13 +72,13 @@ String? formatPrice(ProviderListing p) {
 IconData categoryIcon(String? category) {
   switch (category) {
     case 'food':
-      return Icons.restaurant_rounded;
+      return PhosphorIconsRegular.forkKnife;
     case 'retail':
-      return Icons.storefront_rounded;
+      return PhosphorIconsRegular.storefront;
     case 'home_service':
-      return Icons.handyman_rounded;
+      return PhosphorIconsRegular.wrench;
     default:
-      return Icons.place_rounded;
+      return PhosphorIconsRegular.mapPin;
   }
 }
 
@@ -174,20 +175,20 @@ class ProviderFacts extends StatelessWidget {
             if (distance != null)
               _Fact(
                 icon: provider.distanceType == 'road'
-                    ? Icons.directions_car_outlined
-                    : Icons.near_me_outlined,
+                    ? PhosphorIconsRegular.car
+                    : PhosphorIconsRegular.navigationArrow,
                 child: Text(distance, style: body),
               ),
             if (price != null)
               _Fact(
-                icon: Icons.payments_outlined,
+                icon: PhosphorIconsRegular.money,
                 child: Text(price, style: body),
               ),
           ],
         ),
       if (open != null || hours != null)
         _Fact(
-          icon: Icons.schedule_rounded,
+          icon: PhosphorIconsRegular.clock,
           iconColor: open == null
               ? null
               : (open ? c.success : c.error),
@@ -211,7 +212,7 @@ class ProviderFacts extends StatelessWidget {
         ),
       if (provider.address != null)
         _Fact(
-          icon: Icons.place_outlined,
+          icon: PhosphorIconsRegular.mapPin,
           expand: true,
           child: Text(
             provider.address!,
@@ -222,7 +223,7 @@ class ProviderFacts extends StatelessWidget {
         ),
       if (phone != null)
         _Fact(
-          icon: Icons.call_outlined,
+          icon: PhosphorIconsRegular.phone,
           expand: true,
           child: SelectableText(phone, style: body),
         ),
@@ -345,7 +346,7 @@ class MatchReasonBox extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Icon(
-              Icons.check_circle_outline_rounded,
+              PhosphorIconsRegular.checkCircle,
               size: 16,
               color: c.success,
             ),

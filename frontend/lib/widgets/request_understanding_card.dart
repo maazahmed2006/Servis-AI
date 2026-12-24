@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../design/design.dart';
 import '../models/request_understanding.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Turns "ac_repair" / "biryani" into "AC repair" / "Biryani".
 String? _humanize(String? raw) {
@@ -111,7 +112,7 @@ class RequestUnderstandingCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: Icon(
-                  Icons.my_location_rounded,
+                  PhosphorIconsRegular.crosshair,
                   size: 16,
                   color: c.primary,
                 ),
@@ -150,7 +151,7 @@ class RequestUnderstandingCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 1),
                   child: Icon(
-                    Icons.info_outline_rounded,
+                    PhosphorIconsRegular.info,
                     size: 16,
                     color: c.textMuted,
                   ),
