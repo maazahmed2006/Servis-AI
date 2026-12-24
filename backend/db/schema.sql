@@ -247,3 +247,10 @@ grant all on all sequences in schema public to service_role;
 --       'create policy "dev_anon_all" on public.%I for all to anon using (true) with check (true)', t);
 --   end loop;
 -- end $$;
+
+-- =====================================================================
+-- MIGRATIONS (run after this file, in order)
+--   db/migrations/002_customer_features.sql
+--     favorites, provider_reviews, search_history, saved_searches,
+--     recommendation_feedback, provider_reports (CONTRACT.md v1).
+-- =====================================================================
