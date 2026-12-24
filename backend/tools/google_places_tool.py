@@ -137,7 +137,16 @@ QUERY_TEXT = {
     "laundry": "laundry", "tailor": "tailor", "pharmacy": "pharmacy", "grocery": "grocery store",
     "hardware": "hardware store", "electronics": "electronics store", "clothing": "clothing store",
     "hospital": "hospital", "clinic": "clinic", "salon": "salon", "gym": "gym",
+    "dentist": "dentist", "veterinarian": "veterinarian", "physiotherapist": "physiotherapist",
+    "lawyer": "lawyer", "tutor": "tutor", "car_wash": "car wash", "travel_agency": "travel agency",
+    "photographer": "photographer", "real_estate": "real estate agency",
 }
+
+# Broad catalogue entries: when the user asked for something more specific that
+# matched one of them ("skin doctor" -> clinic, "barber" -> salon), the search
+# uses the user's own words instead of the broad term.
+BROAD_QUERY_KEYS = {"clinic", "hospital", "salon"}
+_QUERY_FILLER_WORDS = {"near", "me", "nearby", "the", "a", "an", "best", "good", "cheap", "please", "find", "need"}
 
 _SOCIAL_HOSTS = ("facebook.com", "fb.com", "instagram.com", "tiktok.com", "twitter.com", "x.com",
                  "youtube.com", "wa.me", "whatsapp.com", "linkedin.com", "google.com", "goo.gl")
@@ -565,8 +574,20 @@ def resolve_location(location: str, city: str | None = None, stats: dict | None 
 # Place search
 # ─────────────────────────────────────────────────────────────
 
+def _specific_query(search_item: str | None, service_type: str | None, broad_text: str) -> str | None:
+    """The user's own term when it says more than the broad catalogue query, else None."""
+    raw = search_item or service_type
+    words = [w for w in re.findall(r"[a-z0-9&']+", (raw or "").lower()) if w not in _QUERY_FILLER_WORDS]
+    text = " ".join(words)
+    if text and text != broad_text:
+        return text[:80]
+    return None
+
+
 def query_text_for(spec: dict, search_item: str | None, service_type: str | None) -> str:
     text = QUERY_TEXT.get(spec.get("key"))
+    if text and spec.get("key") in BROAD_QUERY_KEYS:
+        return _specific_query(search_item, service_type, text) or text
     if text:
         return text
     return (search_item or service_type or spec.get("label") or "").strip().lower()

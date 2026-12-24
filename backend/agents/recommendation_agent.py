@@ -58,13 +58,23 @@ TYPE_RULES = {
     "plumber": {"strong": {"plumber"}, "allow": set()},
     "painter": {"strong": {"painter"}, "allow": {"general_contractor"}},
     "locksmith": {"strong": {"locksmith"}, "allow": set()},
-    "mechanic": {"strong": {"car_repair"}, "allow": {"car_dealer", "auto_parts_store"}},
+    "mechanic": {"strong": {"car_repair"}, "allow": {"car_dealer", "auto_parts_store", "car_wash"}},
     "laundry": {"strong": {"laundry"}, "allow": set()},
     "salon": {"strong": {"hair_salon", "beauty_salon", "barber_shop", "hair_care", "nail_salon"},
               "allow": {"spa", "beauty_salon"}},
     "hospital": {"strong": {"hospital", "general_hospital"}, "allow": {"medical_clinic", "doctor"}},
-    "clinic": {"strong": {"doctor", "dentist", "dental_clinic", "medical_clinic"},
-               "allow": {"hospital", "physiotherapist", "medical_lab"}},
+    "clinic": {"strong": {"doctor", "medical_clinic"},
+               "allow": {"hospital", "physiotherapist", "medical_lab", "dentist", "dental_clinic"}},
+    "dentist": {"strong": {"dentist", "dental_clinic"}, "allow": {"hospital", "medical_clinic", "doctor"}},
+    "veterinarian": {"strong": {"veterinary_care"}, "allow": {"pet_store"}},
+    "physiotherapist": {"strong": {"physiotherapist"}, "allow": {"hospital", "medical_clinic", "doctor"}},
+    "lawyer": {"strong": {"lawyer"}, "allow": set()},
+    "travel_agency": {"strong": {"travel_agency"}, "allow": set()},
+    "car_wash": {"strong": {"car_wash"}, "allow": {"car_repair", "gas_station"}},
+    "real_estate": {"strong": {"real_estate_agency"}, "allow": set()},
+    # No dedicated Google type is relied on: the name or description is the evidence.
+    "tutor": {"strong": set(), "allow": {"school", "primary_school", "secondary_school"}, "name_evidence": True},
+    "photographer": {"strong": set(), "allow": set(), "name_evidence": True},
     "grocery": {"strong": {"grocery_store", "supermarket", "convenience_store"},
                 "allow": {"market", "food_store", "store", "department_store"}},
     "hardware": {"strong": {"hardware_store", "home_improvement_store"}, "allow": {"store"}},
@@ -89,6 +99,18 @@ TYPE_RULES = {
     "shawarma": {"strong": set(), "allow": set(), "food": True},
     "broast": {"strong": set(), "allow": set(), "food": True},
 }
+
+# Service items whose results must not be another kind of business: a place whose
+# primary type is the defining (strong) type of another catalogue entry, e.g. a
+# travel_agency for "dentist", is rejected even when the item word is in its name
+# ("Dental Visa Services"). Food and retail items are left out because eateries and
+# shops often overlap (a bakery that sells ice cream).
+STRICT_CATEGORY_KEYS = {
+    "gym", "electrician", "plumber", "painter", "locksmith", "mechanic", "laundry", "salon",
+    "hospital", "clinic", "dentist", "veterinarian", "physiotherapist", "lawyer", "travel_agency",
+    "car_wash", "real_estate", "tutor", "photographer",
+}
+CATEGORY_DEFINING_TYPES = set().union(*(r["strong"] for r in TYPE_RULES.values()))
 
 
 # Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
@@ -127,13 +149,21 @@ def assess(provider: dict, item: dict, regex=None) -> dict:
             strong_type = primary if primary in strong_types else sorted(strong_types)[0]
         compatible = strong or bool(types & rules["allow"]) or (rules.get("food", False) and any(map(_is_food_type, types)))
         wrong_primary = primary in EDUCATION_TYPES and primary not in rules["strong"] | rules["allow"]
+        # The primary type clearly belongs to another category (travel_agency for dentist).
+        wrong_category = (not compatible and item.get("key") in STRICT_CATEGORY_KEYS
+                          and primary in CATEGORY_DEFINING_TYPES)
         # Safety net: a compatible type, or the item in the name with a non-absurd type.
-        allowed = compatible or (name_hit and not wrong_primary and not (types & EDUCATION_TYPES))
-        deterministic = strong or (compatible and (name_hit or summary_hit))
+        allowed = compatible or (name_hit and not wrong_primary and not wrong_category
+                                 and not (types & EDUCATION_TYPES))
+        # Without the LLM only facts count: the item's own type, or a compatible type plus the
+        # item in the name or description (name alone for items Google has no type for).
+        evidence_ok = compatible or (rules.get("name_evidence", False) and allowed)
+        deterministic = strong or (evidence_ok and (name_hit or summary_hit))
     else:
         strong = False
         strong_type = None
         compatible = True
+        wrong_category = False
         allowed = primary not in EDUCATION_TYPES or name_hit
         deterministic = name_hit or summary_hit
 
@@ -144,6 +174,7 @@ def assess(provider: dict, item: dict, regex=None) -> dict:
         "name": name_hit,
         "summary": summary_hit,
         "allowed": allowed,
+        "wrong_category": wrong_category,
         "deterministic": deterministic,
         "has_rules": rules is not None,
     }

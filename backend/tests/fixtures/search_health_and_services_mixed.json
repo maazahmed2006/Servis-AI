@@ -1,0 +1,120 @@
+{
+  "endpoint": "places:searchText",
+  "note": "Synthetic offline fixture (not a recorded response). Mixed results of the kind a broad 'clinic' query returned live for 'Dentist near me': generic, skin and vet clinics, a pharmacy, travel agencies with 'Clinic'/'Dental' in the name, plus a dentist, a dental hospital, a law firm and a car wash for the other catalogue tests.",
+  "request": {"textQuery": "clinic", "maxResultCount": 20, "languageCode": "en"},
+  "response": {
+    "places": [
+      {
+        "id": "mix-city-care",
+        "displayName": {"text": "City Care Medical Clinic", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4876, "longitude": 73.0789},
+        "types": ["medical_clinic", "doctor", "health", "point_of_interest", "establishment"],
+        "primaryType": "medical_clinic",
+        "primaryTypeDisplayName": {"text": "Medical clinic", "languageCode": "en"},
+        "rating": 4.7, "userRatingCount": 900, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-spring-north",
+        "displayName": {"text": "Spring North Hospital", "languageCode": "en"},
+        "formattedAddress": "Spring North, Bahria Town Phase 7, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.5056, "longitude": 73.0789},
+        "types": ["hospital", "dental_clinic", "health", "point_of_interest", "establishment"],
+        "primaryType": "hospital",
+        "primaryTypeDisplayName": {"text": "Hospital", "languageCode": "en"},
+        "editorialSummary": {"text": "Hospital with dental and general departments."},
+        "rating": 4.3, "userRatingCount": 300, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-smile-dental",
+        "displayName": {"text": "Smile Dental Care", "languageCode": "en"},
+        "formattedAddress": "Civic Center, Bahria Town Phase 4, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.5011, "longitude": 73.0789},
+        "types": ["dentist", "dental_clinic", "health", "point_of_interest", "establishment"],
+        "primaryType": "dentist",
+        "primaryTypeDisplayName": {"text": "Dentist", "languageCode": "en"},
+        "rating": 4.5, "userRatingCount": 120, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-bright-teeth",
+        "displayName": {"text": "Bright Teeth Clinic", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.5146, "longitude": 73.0789},
+        "types": ["medical_clinic", "health", "point_of_interest", "establishment"],
+        "primaryType": "medical_clinic",
+        "primaryTypeDisplayName": {"text": "Medical clinic", "languageCode": "en"},
+        "rating": 4.9, "userRatingCount": 400, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-derma",
+        "displayName": {"text": "Derma Skin Clinic", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4858, "longitude": 73.0789},
+        "types": ["skin_care_clinic", "health", "point_of_interest", "establishment"],
+        "primaryType": "skin_care_clinic",
+        "primaryTypeDisplayName": {"text": "Skin care clinic", "languageCode": "en"},
+        "rating": 4.8, "userRatingCount": 400, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-paws",
+        "displayName": {"text": "Paws Pet Clinic", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4921, "longitude": 73.0789},
+        "types": ["veterinary_care", "point_of_interest", "establishment"],
+        "primaryType": "veterinary_care",
+        "primaryTypeDisplayName": {"text": "Veterinarian", "languageCode": "en"},
+        "rating": 4.6, "userRatingCount": 200, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-visa-clinic",
+        "displayName": {"text": "Visa Clinic", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4831, "longitude": 73.0789},
+        "types": ["travel_agency", "point_of_interest", "establishment"],
+        "primaryType": "travel_agency",
+        "primaryTypeDisplayName": {"text": "Travel agency", "languageCode": "en"},
+        "rating": 4.9, "userRatingCount": 500, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-dental-visa",
+        "displayName": {"text": "Dental Visa Services", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4849, "longitude": 73.0789},
+        "types": ["travel_agency", "point_of_interest", "establishment"],
+        "primaryType": "travel_agency",
+        "primaryTypeDisplayName": {"text": "Travel agency", "languageCode": "en"},
+        "rating": 4.9, "userRatingCount": 50, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-al-shifa",
+        "displayName": {"text": "Al Shifa Pharmacy", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4840, "longitude": 73.0789},
+        "types": ["pharmacy", "health", "store", "point_of_interest", "establishment"],
+        "primaryType": "pharmacy",
+        "primaryTypeDisplayName": {"text": "Pharmacy", "languageCode": "en"},
+        "rating": 4.4, "userRatingCount": 150, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-khan-law",
+        "displayName": {"text": "Khan & Co Law Associates", "languageCode": "en"},
+        "formattedAddress": "Phase 7, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4966, "longitude": 73.0789},
+        "types": ["lawyer", "point_of_interest", "establishment"],
+        "primaryType": "lawyer",
+        "primaryTypeDisplayName": {"text": "Lawyer", "languageCode": "en"},
+        "rating": 4.6, "userRatingCount": 80, "businessStatus": "OPERATIONAL"
+      },
+      {
+        "id": "mix-sparkle-wash",
+        "displayName": {"text": "Sparkle Car Wash", "languageCode": "en"},
+        "formattedAddress": "Phase 8, Bahria Town, Rawalpindi, Pakistan",
+        "location": {"latitude": 33.4894, "longitude": 73.0789},
+        "types": ["car_wash", "point_of_interest", "establishment"],
+        "primaryType": "car_wash",
+        "primaryTypeDisplayName": {"text": "Car wash", "languageCode": "en"},
+        "rating": 4.2, "userRatingCount": 60, "businessStatus": "OPERATIONAL"
+      }
+    ]
+  }
+}

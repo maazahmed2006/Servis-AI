@@ -177,6 +177,38 @@ class ReviewTests(RouteTestCase):
         self.assertTrue(mine["my_review"]["is_mine"])
         self.assertTrue(all(i["verification"] == "self_reported" for i in mine["items"]))
 
+    def test_every_users_reviews_visible_to_each_viewer(self):
+        self.db.tables["profiles"] = [{"id": USER_A, "username": "alia"}, {"id": USER_B, "username": "hamza"}]
+        self.put_review(overall=5, body="A's review")
+        self.put_review(headers=B, overall=3, body="B's review")  # newer
+        for headers, mine_body in ((A, "A's review"), (B, "B's review")):
+            data = self.client.get("/api/providers/ChIJ_a/reviews", headers=headers).json()
+            items = data["items"]
+            # Both users' reviews, newest first, the viewer's own one included in items.
+            self.assertEqual([i["body"] for i in items], ["B's review", "A's review"])
+            self.assertEqual([i["author_name"] for i in items], ["hamza", "alia"])
+            self.assertEqual([i["is_mine"] for i in items], [i["body"] == mine_body for i in items])
+            self.assertEqual(data["my_review"]["body"], mine_body)
+            self.assertTrue(data["my_review"]["is_mine"])
+            self.assertEqual(data["summary"]["count"], 2)
+        # The query is by place only, never by the caller.
+        anon = self.client.get("/api/providers/ChIJ_a/reviews").json()
+        self.assertEqual(len(anon["items"]), 2)
+        self.assertFalse(any(i["is_mine"] for i in anon["items"]))
+
+    def test_items_capped_at_50_newest_first(self):
+        self.put_review(overall=4, body="mine, oldest")
+        rows = self.db.tables["provider_reviews"]
+        for i in range(55):
+            rows.append({"id": 1000 + i, "user_id": f"other-{i}", "place_id": "ChIJ_a", "overall": 3,
+                         "body": f"r{i}", "created_at": f"2025-02-01T00:{i:02d}:00+00:00"})
+        data = self.client.get("/api/providers/ChIJ_a/reviews", headers=A).json()
+        self.assertEqual(len(data["items"]), 50)
+        self.assertEqual(data["items"][0]["body"], "r54")
+        self.assertEqual(data["summary"]["count"], 56)
+        # The viewer's review is outside the newest 50 but still returned as my_review.
+        self.assertEqual(data["my_review"]["body"], "mine, oldest")
+
     def test_delete_only_own(self):
         self.put_review()
         self.assertEqual(self.client.delete("/api/providers/ChIJ_a/reviews/me", headers=B).json(),

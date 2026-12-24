@@ -113,7 +113,19 @@ Top level:
   - "Based on your previous searches for {service}" when the user searched this service type >= 2 times before.
 - `recommendations.order_for_you`: null without token, else a list of `place_id`s. Built from `order_best` (already relevance-filtered): providers the user saved or rated >= 4 move to the front (keeping order_best order among them); providers the user rated <= 2 move to the end; the rest keep order_best order. Irrelevant providers never enter (only providers already in `top_matches`).
 
-## AI comparison (stretch, Priority 4)
+## Sign-up without email confirmation (hackathon decision by the user)
+
+- `POST /auth/signup` (no token) body `{ "email", "password", "username"? }`.
+  - Email rule: must contain one `@` with text on both sides (no other format checks, no confirmation email).
+  - Password rule (backend enforces, frontend shows): at least 8 characters, with an uppercase letter, a lowercase letter, a digit and a symbol.
+  - The backend creates the user with the Supabase admin API, `email_confirm: true`, so no email is sent.
+  - 201 `{ "user_id", "email" }`.
+  - 409 `{"detail":"email_exists"}`.
+  - 422 `{"detail":"invalid_email"}` or `{"detail":"weak_password"}`.
+  - 429 `{"detail":"too_many_requests"}` (simple in-memory limit per IP).
+- The client then signs in with `supabase.auth.signInWithPassword` as today.
+
+## AI Provider Comparison (stretch, Priority 4)
 
 - `POST /compare` body `{ "query_text"?: string, "providers": [2..4 objects with ProviderRef fields plus "distance_km", "price_range", "services", "open_now", "community_rating", "personal"] }`.
 - Response `{ "summary": string, "providers": [ { "place_id", "pros": [string], "cons": [string], "unavailable": [string] } ], "generated_by": "llm"|"rules" }`.

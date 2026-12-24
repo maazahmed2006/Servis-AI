@@ -11,6 +11,7 @@ from routes.orchestration_routes import router as orchestration_router
 from routes.feedback_routes import router as feedback_router
 from routes.booking_routes import router as booking_router
 from routes.customer_routes import router as customer_router
+from routes.auth_routes import router as auth_router
 
 app = FastAPI(title="ServisAI Agent Backend")
 
@@ -68,3 +69,4 @@ app.include_router(orchestration_router)
 app.include_router(feedback_router)
 app.include_router(booking_router)
 app.include_router(customer_router)
+app.include_router(auth_router)

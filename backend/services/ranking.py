@@ -2,7 +2,9 @@
 Balanced ranking score for relevant places (Google Places path).
 
 Relevance is a hard gate applied before this score (type safety net, evidence
-filter, LLM relevance filter). Among relevant places:
+filter, LLM relevance filter), and places are then grouped by relevance_tier()
+(type is the item > compatible type with the item in the name > other kept places);
+the score below orders places within a tier. Among relevant places:
 
     score = w_rating    * rating_score       (Bayesian-adjusted rating, 0..1)
           + w_proximity * proximity_score    (smooth decay on road distance, 0..1)
@@ -142,6 +144,25 @@ def relevance_score(p: dict, ev: dict | None) -> float:
     return 0.85 if (ev.get("name") or ev.get("summary")) else 0.7
 
 
+def relevance_tier(ev: dict | None) -> int:
+    """
+    Relevance gate applied before the balanced score (lower is better):
+    0 the place's Google type is the requested item itself,
+    1 a compatible type and the item in its name or description,
+    2 any other kept place (name only, or kept only by the relevance check).
+    The balanced score orders places within a tier only, so a better-rated or nearer
+    place never outranks a clearly more relevant one. No evidence given -> tier 0
+    (all places are treated alike).
+    """
+    if not ev:
+        return 0
+    if ev.get("strong"):
+        return 0
+    if ev.get("compatible") and (ev.get("name") or ev.get("summary")):
+        return 1
+    return 2
+
+
 def score_provider(p: dict, ev: dict | None = None, cfg: RankingConfig | None = None) -> dict:
     """One balanced score (0..1) plus its parts. Uses only facts already on the provider."""
     cfg = cfg or CONFIG
@@ -168,6 +189,7 @@ def score_provider(p: dict, ev: dict | None = None, cfg: RankingConfig | None = 
         "rating_score": round(rating_c, 3),
         "distance_score": round(distance_c, 3),
         "relevance_score": round(relevance_c, 2),
+        "relevance_tier": relevance_tier(ev),
         "open_score": round(open_c, 2),
         "adjusted_rating": round(adjusted, 2) if adjusted is not None else None,
         "poor_rating_penalty": round(penalty, 3),
@@ -175,9 +197,11 @@ def score_provider(p: dict, ev: dict | None = None, cfg: RankingConfig | None = 
 
 
 def sort_key(p: dict, scores: dict, cfg: RankingConfig | None = None):
-    """Highest score first; ties: nearer, then better adjusted rating, then name, then id."""
-    s = (scores.get(p.get("place_id")) or {}).get("score") or 0.0
+    """Relevance tier first, then highest score; ties: nearer, then better adjusted rating, then name, then id."""
+    entry = scores.get(p.get("place_id")) or {}
+    tier = entry.get("relevance_tier") or 0
+    s = entry.get("score") or 0.0
     km = _number(p.get("distance_km"))
     adjusted = bayesian_rating(p, cfg)
-    return (-s, km is None, km if km is not None else 0.0, -(adjusted or 0.0),
+    return (tier, -s, km is None, km if km is not None else 0.0, -(adjusted or 0.0),
             str(p.get("name") or ""), str(p.get("place_id") or ""))
