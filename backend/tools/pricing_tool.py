@@ -1,7 +1,22 @@
+# The default rates below are typical Pakistani visit rates in PKR. Quotes are
+# produced only for locations in these countries (ISO 3166-1 alpha-2).
+PRICING_COUNTRIES = {"PK"}
+PRICING_CURRENCY = "PKR"
+
+
+def pricing_supported(country_code: str | None) -> bool:
+    return isinstance(country_code, str) and country_code.upper() in PRICING_COUNTRIES
+
+
 def calculate_service_price(selected_provider: dict, intent: dict) -> dict:
-    base_rate = selected_provider.get("base_rate", 500)
-    distance_km = selected_provider.get("distance_km", 3)
-    per_km_rate = selected_provider.get("per_km_rate", 30)
+    # Live map listings carry no rate card, so the estimate uses typical local
+    # visit rates. The summary says so instead of presenting it as a quote.
+    rates_from_provider = selected_provider.get("base_rate") is not None
+    base_rate = selected_provider.get("base_rate") or 500
+    distance_km = selected_provider.get("distance_km")
+    if distance_km is None:
+        distance_km = 3
+    per_km_rate = selected_provider.get("per_km_rate") or 30
 
     urgency = intent.get("urgency", "scheduled")
     complexity = intent.get("job_complexity", "intermediate")
@@ -63,7 +78,7 @@ def calculate_service_price(selected_provider: dict, intent: dict) -> dict:
         "final_price": final_price,
         "min_estimate": min_estimate,
         "max_estimate": max_estimate,
-        "currency": "PKR",
+        "currency": PRICING_CURRENCY,
     }
 
     pricing_summary = (
@@ -77,14 +92,23 @@ def calculate_service_price(selected_provider: dict, intent: dict) -> dict:
     if budget_discount > 0:
         pricing_summary += f", and Rs {budget_discount} budget-sensitive discount."
 
+    if not rates_from_provider:
+        pricing_summary = (
+            pricing_summary.rstrip(".") + ". "
+            "This is an estimate based on typical local rates, not a quote from the provider."
+        )
+
+    breakdown["rates_basis"] = "provider_rate_card" if rates_from_provider else "typical_local_rates"
+
     return {
         "status": "price_calculated",
         "provider_name": selected_provider.get("name"),
         "price": final_price,
+        "currency": PRICING_CURRENCY,
         "price_range": {
             "min": min_estimate,
             "max": max_estimate,
-            "currency": "PKR",
+            "currency": PRICING_CURRENCY,
         },
         "breakdown": breakdown,
         "pricing_summary": pricing_summary,

@@ -1,0 +1,2807 @@
+{
+ "endpoint": "places:searchText",
+ "request": {
+  "textQuery": "ice cream",
+  "origin": [
+   33.4786425,
+   73.07889569999999
+  ]
+ },
+ "response": {
+  "places": [
+   {
+    "id": "ChIJ79mo_HXz3zgRa995Y4WRTOU",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0333 9367026",
+    "internationalPhoneNumber": "+92 333 9367026",
+    "formattedAddress": "no 218, Hub Commercial, Plaza, Phase 8, Phase 8 Safari Valley Commercial Block Bahria Town, Rawalpindi, 90201",
+    "location": {
+     "latitude": 33.4920143,
+     "longitude": 73.0989664
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=16522741135001116523&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 1,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 2:00 PM – 1:00 AM",
+      "Tuesday: 2:00 PM – 1:00 AM",
+      "Wednesday: 2:00 PM – 1:00 AM",
+      "Thursday: 2:00 PM – 1:00 AM",
+      "Friday: 2:00 PM – 1:00 AM",
+      "Saturday: 2:00 PM – 1:00 AM",
+      "Sunday: 2:00 PM – 1:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 46,
+    "displayName": {
+     "text": "Soft Scoop",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJC4DpRAHt3zgRXXaN-oXQy1o",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0311 1178475",
+    "internationalPhoneNumber": "+92 311 1178475",
+    "formattedAddress": "G3HX+PM5, Phase 7 Bahria Town Intellectual Village, Islamabad",
+    "location": {
+     "latitude": 33.5292621,
+     "longitude": 73.09923169999999
+    },
+    "rating": 4.3,
+    "googleMapsUri": "https://maps.google.com/?cid=6542552157538580061&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 3:00 AM",
+      "Tuesday: 12:00 PM – 3:00 AM",
+      "Wednesday: 12:00 PM – 3:00 AM",
+      "Thursday: 12:00 PM – 3:00 AM",
+      "Friday: 12:00 PM – 3:00 AM",
+      "Saturday: 12:00 PM – 3:00 AM",
+      "Sunday: 12:00 PM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 1541,
+    "displayName": {
+     "text": "Soft Swirl",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJ9QfhLwDt3zgRAWvOBJwA1Do",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(042) 111 114 426",
+    "internationalPhoneNumber": "+92 42 111 114 426",
+    "formattedAddress": "68 High Street, near Clock Tower, Phase 7 Bahria Town, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5283211,
+     "longitude": 73.09861049999999
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=4239013819358014209&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://www.hico.pk/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 4,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 4:00 AM",
+      "Tuesday: 11:00 AM – 4:00 AM",
+      "Wednesday: 11:00 AM – 4:00 AM",
+      "Thursday: 11:00 AM – 4:00 AM",
+      "Friday: 11:00 AM – 4:00 AM",
+      "Saturday: 11:00 AM – 4:00 AM",
+      "Sunday: 11:00 AM – 4:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T23:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 92,
+    "displayName": {
+     "text": "Hico Ice Cream Parlor - Bahria Town Phase 7 - Rawalpindi",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJnVD5XQCT3zgRCuc4Esev1vU",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0300 5517225",
+    "internationalPhoneNumber": "+92 300 5517225",
+    "formattedAddress": "G36F+8XP, Bahria Greens Phase 7 Bahria Town, Islamabad",
+    "location": {
+     "latitude": 33.5108345,
+     "longitude": 73.0749649
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=17714539453847496458&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 12:00 AM",
+      "Tuesday: 12:00 PM – 12:00 AM",
+      "Wednesday: 12:00 PM – 12:00 AM",
+      "Thursday: 12:00 PM – 12:00 AM",
+      "Friday: 12:00 PM – 12:00 AM",
+      "Saturday: 12:00 PM – 12:00 AM",
+      "Sunday: 12:00 PM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 45,
+    "displayName": {
+     "text": "The Ice Cream House",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJ5evbcgDt3zgRJFpsYw1NPu8",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0317 5377220",
+    "internationalPhoneNumber": "+92 317 5377220",
+    "formattedAddress": "58, Bahria Town Phase IV Phase 4 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.5465618,
+     "longitude": 73.12295209999999
+    },
+    "rating": 4,
+    "googleMapsUri": "https://maps.google.com/?cid=17239301143518796324&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 3:00 AM",
+      "Tuesday: 12:00 PM – 3:00 AM",
+      "Wednesday: 12:00 PM – 3:00 AM",
+      "Thursday: 12:00 PM – 3:00 AM",
+      "Friday: 12:00 PM – 3:00 AM",
+      "Saturday: 12:00 PM – 3:00 AM",
+      "Sunday: 12:00 PM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 521,
+    "displayName": {
+     "text": "Soft Swirl",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJZVsW9kHt3zgRzyErXG9NW3U",
+    "types": [
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0311 1777434",
+    "internationalPhoneNumber": "+92 311 1777434",
+    "formattedAddress": "24 Bahria Food St, Bahria Intellectual Village Bahria Town Intellectual Village, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.529961,
+     "longitude": 73.0992052
+    },
+    "rating": 4.2,
+    "googleMapsUri": "https://maps.google.com/?cid=8456437866001277391&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://sweetcreme.com.pk/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 2,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 2:00 AM",
+      "Tuesday: 11:00 AM – 2:00 AM",
+      "Wednesday: 11:00 AM – 2:00 AM",
+      "Thursday: 11:00 AM – 2:00 AM",
+      "Friday: 11:00 AM – 2:00 AM",
+      "Saturday: 11:00 AM – 2:00 AM",
+      "Sunday: 11:00 AM – 2:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T21:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 104,
+    "displayName": {
+     "text": "Sweet Creme - Bahria Phase 7, Rawalpindi",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Dessert shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "dessert_shop"
+   },
+   {
+    "id": "ChIJz11L0XKN3zgRR80Uqf9eBiY",
+    "types": [
+     "restaurant",
+     "juice_shop",
+     "fast_food_restaurant",
+     "ice_cream_shop",
+     "tea_store",
+     "coffee_shop",
+     "cafe",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0329 2999333",
+    "internationalPhoneNumber": "+92 329 2999333",
+    "formattedAddress": "M Block, Phase 8 Bahria Town, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.482594299999995,
+     "longitude": 73.080095
+    },
+    "rating": 4.7,
+    "googleMapsUri": "https://maps.google.com/?cid=2739981875447909703&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 2,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 2:00 AM",
+      "Tuesday: 11:00 AM – 2:00 AM",
+      "Wednesday: 11:00 AM – 2:00 AM",
+      "Thursday: 11:00 AM – 2:00 AM",
+      "Friday: 11:00 AM – 2:00 AM",
+      "Saturday: 11:00 AM – 2:00 AM",
+      "Sunday: 11:00 AM – 2:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T21:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_MODERATE",
+    "userRatingCount": 96,
+    "displayName": {
+     "text": "Chefi N Juicery",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "reservable": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "2000"
+     }
+    }
+   },
+   {
+    "id": "ChIJgQfCNADt3zgRAwEcfhD6ldQ",
+    "types": [
+     "ice_cream_shop",
+     "cafe",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0301 5136540",
+    "internationalPhoneNumber": "+92 301 5136540",
+    "formattedAddress": "Corniche Road, Phase IV Phase 4 Bahria Town, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.546614,
+     "longitude": 73.1238929
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=15318424656312795395&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 4,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 4,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 4,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 4,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 4,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 4,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 4,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 4:30 AM",
+      "Tuesday: 12:00 PM – 4:30 AM",
+      "Wednesday: 12:00 PM – 4:30 AM",
+      "Thursday: 12:00 PM – 4:30 AM",
+      "Friday: 12:00 PM – 4:30 AM",
+      "Saturday: 12:00 PM – 4:30 AM",
+      "Sunday: 12:00 PM – 4:30 AM"
+     ],
+     "nextCloseTime": "2026-12-22T23:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 36,
+    "displayName": {
+     "text": "Ice Cream Spot",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJDSxJKHDt3zgRqqNpIphGvl8",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 6120341",
+    "internationalPhoneNumber": "+92 51 6120341",
+    "formattedAddress": "Street 14, Shaheen Market, E-7 Lane A1, Sector F DHA1, opposite Shaheen Chowk, Sector F Bahria Town Phase 7, Islamabad, 44000",
+    "location": {
+     "latitude": 33.519936799999996,
+     "longitude": 73.0911481
+    },
+    "rating": 4.3,
+    "googleMapsUri": "https://maps.google.com/?cid=6899029298404500394&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 1,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 1:00 AM",
+      "Tuesday: 11:00 AM – 1:00 AM",
+      "Wednesday: 11:00 AM – 1:00 AM",
+      "Thursday: 11:00 AM – 1:00 AM",
+      "Friday: 11:00 AM – 1:00 AM",
+      "Saturday: 11:00 AM – 1:00 AM",
+      "Sunday: 11:00 AM – 1:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 78,
+    "displayName": {
+     "text": "Sugar Rush",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJOfIII0Tt3zgRpDBgAvGUF_0",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0339 4198664",
+    "internationalPhoneNumber": "+92 339 4198664",
+    "formattedAddress": "Ground Floor, Plaza No. 54, 55. Spring North Commercial, phase VII Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.5238715,
+     "longitude": 73.0959805
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=18237208978908000420&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 2:00 AM",
+      "Tuesday: 12:00 PM – 2:00 AM",
+      "Wednesday: 12:00 PM – 2:00 AM",
+      "Thursday: 12:00 PM – 2:00 AM",
+      "Friday: 12:00 PM – 2:00 AM",
+      "Saturday: 12:00 PM – 3:00 AM",
+      "Sunday: 12:00 PM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T21:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 29,
+    "displayName": {
+     "text": "Iceberg The Ice Cream Experts",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJ4WSra2Dt3zgRzmEz0drbIYE",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0334 5534657",
+    "internationalPhoneNumber": "+92 334 5534657",
+    "formattedAddress": "786c Main PWD Rd, Block C Sector C PWD Society, Rawalpindi",
+    "location": {
+     "latitude": 33.5683793,
+     "longitude": 73.1395101
+    },
+    "rating": 4.2,
+    "googleMapsUri": "https://maps.google.com/?cid=9304960037983314382&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 3:30 AM",
+      "Tuesday: 12:00 PM – 3:30 AM",
+      "Wednesday: 12:00 PM – 3:30 AM",
+      "Thursday: 12:00 PM – 3:30 AM",
+      "Friday: 12:00 PM – 3:30 AM",
+      "Saturday: 12:00 PM – 3:30 AM",
+      "Sunday: 12:00 PM – 3:30 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 581,
+    "displayName": {
+     "text": "Soft Swirl",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJxZSp2Ift3zgRcLNPAtSSKYQ",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0303 5857100",
+    "internationalPhoneNumber": "+92 303 5857100",
+    "formattedAddress": "Shop No. 1 & 2, Hamza Plaza C Block, Soan Gardens Block C Islamabad, 45751",
+    "location": {
+     "latitude": 33.5624398,
+     "longitude": 73.14788519999999
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=9523304326321124208&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://www.instagram.com/creamyutopia?igsh=b2poc2RwNnF1Y3Zt",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 2,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 1:00 PM – 1:00 AM",
+      "Tuesday: 1:00 PM – 1:00 AM",
+      "Wednesday: 1:00 PM – 1:00 AM",
+      "Thursday: 1:00 PM – 1:00 AM",
+      "Friday: 2:00 PM – 2:00 AM",
+      "Saturday: 2:00 PM – 2:00 AM",
+      "Sunday: 1:00 PM – 1:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 152,
+    "displayName": {
+     "text": "Creamy Utopia",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJOa2bfwDt3zgRQh0jh-7b428",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "G5G4+4G8, Lane 17, Sector C Sector A DHA Phase II, Islamabad",
+    "location": {
+     "latitude": 33.5255582,
+     "longitude": 73.15639639999999
+    },
+    "rating": 4.1,
+    "googleMapsUri": "https://maps.google.com/?cid=8062529575439244610&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 3:00 AM",
+      "Tuesday: 12:00 PM – 3:00 AM",
+      "Wednesday: 12:00 PM – 3:00 AM",
+      "Thursday: 12:00 PM – 3:00 AM",
+      "Friday: 12:00 PM – 3:00 AM",
+      "Saturday: 12:00 PM – 3:00 AM",
+      "Sunday: 12:00 PM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 424,
+    "displayName": {
+     "text": "Churn Station",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJuYRtyDOV3zgRB9Bk-xjAVdY",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0311 1178475",
+    "internationalPhoneNumber": "+92 311 1178475",
+    "formattedAddress": "H2WX+VX9, Food St, Saddar, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.59716900000001,
+     "longitude": 73.0499877
+    },
+    "rating": 4.3,
+    "googleMapsUri": "https://maps.google.com/?cid=15444461710666420231&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 3:00 AM",
+      "Tuesday: 12:00 PM – 3:00 AM",
+      "Wednesday: 12:00 PM – 3:00 AM",
+      "Thursday: 12:00 PM – 3:00 AM",
+      "Friday: 12:00 PM – 3:00 AM",
+      "Saturday: 12:00 PM – 3:00 AM",
+      "Sunday: 12:00 PM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 1022,
+    "displayName": {
+     "text": "Soft Swirl",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJK1pM3Wvz3zgRhBejxf8aVoY",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0302 7122227",
+    "internationalPhoneNumber": "+92 302 7122227",
+    "formattedAddress": "3rd Floor, ZETA Mall Islamabad, Main G.T. Rd, opposite GIGA Mall, Zaraj Housing Society Sector A Islamabad, 45730",
+    "location": {
+     "latitude": 33.51940160000001,
+     "longitude": 73.15848849999999
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=9679954134914242436&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://cooln2.blinkco.io/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 11:00 PM",
+      "Tuesday: 11:00 AM – 11:00 PM",
+      "Wednesday: 11:00 AM – 11:00 PM",
+      "Thursday: 11:00 AM – 11:00 PM",
+      "Friday: 11:00 AM – 12:00 PM",
+      "Saturday: 11:00 AM – 12:00 PM",
+      "Sunday: 11:00 AM – 11:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T18:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 68,
+    "displayName": {
+     "text": "Cool N2 Creamery & Café (Zeta Mall Islamabad)",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJJ8oBDADz3zgRsJqX2e496vQ",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "G32W+7RC, Bahria Safari Valley Rafi Block Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.500818599999995,
+     "longitude": 73.09723199999999
+    },
+    "rating": 2.9,
+    "googleMapsUri": "https://maps.google.com/?cid=17647986185866812080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 12:00 AM",
+      "Tuesday: 12:00 PM – 12:00 AM",
+      "Wednesday: 12:00 PM – 12:00 AM",
+      "Thursday: 12:00 PM – 12:00 AM",
+      "Friday: 12:00 PM – 3:00 AM",
+      "Saturday: 12:00 PM – 3:00 AM",
+      "Sunday: 12:00 PM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 92,
+    "displayName": {
+     "text": "Soft Swirl",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJD_2rVwCN3zgRNEouJg4_NP0",
+    "types": [
+     "fast_food_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0303 5603241",
+    "internationalPhoneNumber": "+92 303 5603241",
+    "formattedAddress": "sector m sector, m, Phase 8 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.4826038,
+     "longitude": 73.07983279999999
+    },
+    "rating": 4.1,
+    "googleMapsUri": "https://maps.google.com/?cid=18245277320387381812&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 15,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 15,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 15,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 15,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 15,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 15,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 15,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 3:00 PM – 3:00 AM",
+      "Tuesday: 3:00 PM – 3:00 AM",
+      "Wednesday: 3:00 PM – 3:00 AM",
+      "Thursday: 3:00 PM – 3:00 AM",
+      "Friday: 3:00 PM – 3:00 AM",
+      "Saturday: 3:00 PM – 3:00 AM",
+      "Sunday: 3:00 PM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 130,
+    "displayName": {
+     "text": "pinkies",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Fast food restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "fast_food_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJm8agzpyU3zgR-iAuliUlL8c",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 5516891",
+    "internationalPhoneNumber": "+92 51 5516891",
+    "formattedAddress": "54 Bank Rd, Saddar, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.595539099999996,
+     "longitude": 73.0526979
+    },
+    "rating": 4.3,
+    "googleMapsUri": "https://maps.google.com/?cid=14352731380816683258&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 1,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 1,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 1:30 AM",
+      "Tuesday: 11:00 AM – 1:30 AM",
+      "Wednesday: 11:00 AM – 1:30 AM",
+      "Thursday: 11:00 AM – 1:30 AM",
+      "Friday: 11:00 AM – 1:30 AM",
+      "Saturday: 11:00 AM – 1:30 AM",
+      "Sunday: 11:00 AM – 1:30 AM"
+     ],
+     "nextCloseTime": "2026-12-22T20:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 1053,
+    "displayName": {
+     "text": "Softo Ice Cream",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   },
+   {
+    "id": "ChIJ_0gUDbfy3zgRlbcHTdsCmlY",
+    "types": [
+     "juice_shop",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0314 5811043",
+    "internationalPhoneNumber": "+92 314 5811043",
+    "formattedAddress": "Plaza No.234، Hub Commercial، Bahria Safari Valley Safari Valley Commercial Block Bahria Safari Valley, راولپنڈی, 44000",
+    "location": {
+     "latitude": 33.4927622,
+     "longitude": 73.0979628
+    },
+    "rating": 3.9,
+    "googleMapsUri": "https://maps.google.com/?cid=6240303374588688277&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 13,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 4,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 10:00 AM – 4:00 AM",
+      "Tuesday: 10:00 AM – 4:00 AM",
+      "Wednesday: 10:00 AM – 4:00 AM",
+      "Thursday: 10:00 AM – 4:00 AM",
+      "Friday: 10:00 AM – 1:00 PM, 2:00 PM – 4:00 AM",
+      "Saturday: 10:00 AM – 4:00 AM",
+      "Sunday: 10:00 AM – 4:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T23:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_MODERATE",
+    "userRatingCount": 165,
+    "displayName": {
+     "text": "City Ice Land",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Juice shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "juice_shop",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "2000"
+     }
+    }
+   },
+   {
+    "id": "ChIJpWCZG9-V3zgRmpOdGMO9cY8",
+    "types": [
+     "ice_cream_shop",
+     "dessert_shop",
+     "confectionery",
+     "food_store",
+     "store",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0310 5800359",
+    "internationalPhoneNumber": "+92 310 5800359",
+    "formattedAddress": "Sir Syed chowk, Shah Bibi Rd, Sir Syed Colony, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.6041441,
+     "longitude": 73.07596610000002
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=10336251265421251482&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 2:00 PM – 12:00 AM",
+      "Tuesday: 2:00 PM – 12:00 AM",
+      "Wednesday: 2:00 PM – 12:00 AM",
+      "Thursday: 2:00 PM – 12:00 AM",
+      "Friday: 2:00 PM – 12:00 AM",
+      "Saturday: 2:00 PM – 12:00 AM",
+      "Sunday: 2:00 PM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 187,
+    "displayName": {
+     "text": "Tawa Ice cream rolls: live ice cream rolls",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Ice cream shop",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "ice_cream_shop"
+   }
+  ]
+ }
+}

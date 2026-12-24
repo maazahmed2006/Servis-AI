@@ -4,7 +4,7 @@ import 'pricing.dart';
 import 'booking.dart';
 import 'lifecycle_event.dart';
 import 'agent_trace.dart';
-import 'completion_evidence.dart';
+import 'recommendations.dart';
 
 class OrchestrationResponse {
   final String? status;
@@ -18,10 +18,21 @@ class OrchestrationResponse {
   final List<TopMatch>? topMatches;
   final String? matchingReason;
 
+  /// Google Places orderings. Null on older responses.
+  final Recommendations? recommendations;
+
   final Pricing? pricing;
   final Booking? booking;
   final Lifecycle? lifecycle;
   final List<AgentTrace>? agentTrace;
+
+  /// Top-level `clarification_reason`, when the backend sends it there.
+  final String? clarificationReason;
+
+  /// `clarification_reason` from the top level or from
+  /// `request_understanding`, whichever is present.
+  String? get effectiveClarificationReason =>
+      clarificationReason ?? requestUnderstanding?.clarificationReason;
 
   const OrchestrationResponse({
     this.status,
@@ -33,10 +44,12 @@ class OrchestrationResponse {
     this.selectedProvider,
     this.topMatches,
     this.matchingReason,
+    this.recommendations,
     this.pricing,
     this.booking,
     this.lifecycle,
     this.agentTrace,
+    this.clarificationReason,
   });
 
   factory OrchestrationResponse.fromJson(Map<String, dynamic> json) {
@@ -58,6 +71,11 @@ class OrchestrationResponse {
               .toList()
           : null,
       matchingReason: json['matching_reason'],
+      recommendations: json['recommendations'] is Map
+          ? Recommendations.fromJson(
+              Map<String, dynamic>.from(json['recommendations'] as Map),
+            )
+          : null,
       pricing:
           json['pricing'] != null ? Pricing.fromJson(json['pricing']) : null,
       booking:
@@ -69,6 +87,11 @@ class OrchestrationResponse {
           ? (json['agent_trace'] as List)
               .map((i) => AgentTrace.fromJson(i))
               .toList()
+          : null,
+      clarificationReason:
+          json['clarification_reason'] is String &&
+              (json['clarification_reason'] as String).trim().isNotEmpty
+          ? (json['clarification_reason'] as String).trim()
           : null,
     );
   }

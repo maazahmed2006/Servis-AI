@@ -74,8 +74,8 @@ class BookingAgent:
                 "estimated_eta_minutes": None,
                 "database_inserted": False,
                 "booking_summary": (
-                    "Booking could not be saved to Supabase. "
-                    "A local fallback booking was created and should be retried."
+                    "Your booking couldn't be saved right now. "
+                    "Please try again shortly."
                 )
             }
             return state

@@ -1,91 +1,56 @@
 import 'package:flutter/material.dart';
 
+import '../design/design.dart';
+
+/// Updates sent to the user about their booking (title + message).
+///
+/// [notifications] is the booking's notifications object; its
+/// `notifications` list holds the items. Provider-facing items are shown by
+/// ProviderFeedCard instead.
 class NotificationsCard extends StatelessWidget {
   final Map<String, dynamic> notifications;
   const NotificationsCard({super.key, required this.notifications});
 
+  List<Map> get _userItems {
+    final list = notifications['notifications'];
+    if (list is! List) return const [];
+    return list
+        .whereType<Map>()
+        .where((n) => n['recipient_type'] != 'provider')
+        .where((n) => n['title'] != null || n['message'] != null)
+        .toList();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final items = _userItems;
+    if (items.isEmpty) return const SizedBox.shrink();
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: isDark ? 0.2 : 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+    return AppCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      theme.colorScheme.primary,
-                      theme.colorScheme.primary.withValues(alpha: 0.8),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Icon(Icons.notifications_active, color: Colors.white, size: 18),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                'Notifications',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: theme.colorScheme.onSurface,
-                ),
-              ),
+              const IconTile(icon: Icons.notifications_none_rounded, size: 36),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text('Updates', style: text.titleSmall)),
             ],
           ),
-          const SizedBox(height: 12),
-          ...notifications.entries.map((e) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 4),
-                      child: Icon(Icons.circle, size: 6, color: theme.colorScheme.primary),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            e.key,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                          Text(
-                            '${e.value}',
-                            style: TextStyle(fontSize: 11, color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              )),
+          for (final n in items) ...[
+            const SizedBox(height: AppSpacing.md),
+            if (n['title'] != null)
+              Text('${n['title']}', style: text.labelLarge),
+            if (n['message'] != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                '${n['message']}',
+                style: text.bodyMedium!.copyWith(color: c.textSecondary),
+              ),
+            ],
+          ],
         ],
       ),
     );

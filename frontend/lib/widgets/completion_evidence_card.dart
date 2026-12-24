@@ -1,76 +1,80 @@
 import 'package:flutter/material.dart';
 
+import '../design/design.dart';
+
+/// Completion checklist for a booked job.
 class CompletionEvidenceCard extends StatelessWidget {
   final Map<String, dynamic> evidence;
   const CompletionEvidenceCard({super.key, required this.evidence});
 
+  static const Map<String, String> _labels = {
+    'provider_arrived': 'Provider arrived',
+    'service_completed': 'Service completed',
+    'customer_confirmed': 'You confirmed the work',
+    'issue_resolved': 'Issue resolved',
+    'payment_confirmed': 'Payment confirmed',
+  };
+
+  static String _label(String key) {
+    final known = _labels[key];
+    if (known != null) return known;
+    final words = key.replaceAll('_', ' ').trim();
+    return words.isEmpty ? key : words[0].toUpperCase() + words.substring(1);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final checklist = evidence['completion_checklist'];
+    final photoNeeded = evidence['photo_evidence_required'] == true;
+    if (checklist is! Map && !photoNeeded) return const SizedBox.shrink();
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: isDark ? 0.2 : 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+
+    return AppCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      theme.colorScheme.primary,
-                      theme.colorScheme.primary.withValues(alpha: 0.8),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Icon(Icons.fact_check, color: Colors.white, size: 18),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                'Completion Evidence',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: theme.colorScheme.onSurface,
-                ),
+              const IconTile(icon: Icons.fact_check_outlined, size: 36),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text('Completion checklist', style: text.titleSmall),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          ...evidence.entries.map((e) => Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+          const SizedBox(height: AppSpacing.md),
+          if (checklist is Map)
+            for (final entry in checklist.entries)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: 100,
-                      child: Text(e.key,
-                          style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurface.withValues(alpha: 0.6))),
+                    Icon(
+                      entry.value == true
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      size: 18,
+                      color: entry.value == true ? c.success : c.textSecondary,
                     ),
+                    const SizedBox(width: AppSpacing.xs),
                     Expanded(
-                      child: Text('${e.value}',
-                          style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurface)),
+                      child: Text(
+                        _label('${entry.key}'),
+                        style: text.bodyMedium,
+                      ),
                     ),
                   ],
                 ),
-              )),
+              ),
+          if (photoNeeded) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'A photo of the finished work is needed to close the job.',
+              style: text.bodySmall!.copyWith(color: c.textSecondary),
+            ),
+          ],
         ],
       ),
     );

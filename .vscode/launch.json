@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Phone on the same Wi-Fi as this PC. If the PC's IP changes,
+            // run `ipconfig` and update the address below.
+            "name": "Servis AI (phone, Wi-Fi)",
+            "preLaunchTask": "clear-android-depfile",
+            "type": "dart",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/frontend",
+            "program": "${workspaceFolder}/frontend/lib/main.dart",
+            "args": [
+                "--dart-define=API_BASE_URL=http://192.168.100.203:8000/api"
+            ]
+        },
+        {
+            // Phone connected to this PC's own mobile hotspot.
+            "name": "Servis AI (phone, PC hotspot)",
+            "preLaunchTask": "clear-android-depfile",
+            "type": "dart",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/frontend",
+            "program": "${workspaceFolder}/frontend/lib/main.dart",
+            "args": [
+                "--dart-define=API_BASE_URL=http://192.168.137.1:8000/api"
+            ]
+        },
+        {
+            "name": "Servis AI (Chrome)",
+            "type": "dart",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/frontend",
+            "program": "${workspaceFolder}/frontend/lib/main.dart",
+            "deviceId": "chrome",
+            "args": ["--web-port", "5000"]
+        }
+    ]
+}

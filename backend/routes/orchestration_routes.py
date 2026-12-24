@@ -20,6 +20,14 @@ def orchestrate(body: IntentRequest):
             "simulate_payment_failure": body.simulate_payment_failure,
             "simulate_provider_cancellation": body.simulate_provider_cancellation,
         },
+        # Read once by the orchestrator to resolve state["search_location"].
+        # The GPS point is never persisted (bookings store only intent text).
+        "location_request": {
+            "use_current_location": body.use_current_location,
+            "current_location": body.current_location.model_dump() if body.current_location else None,
+            "region_hint": body.region_hint,
+            "region_hint_source": body.region_hint_source,
+        },
     }
 
     final_state = service_pipeline.run_pre_booking(initial_state)

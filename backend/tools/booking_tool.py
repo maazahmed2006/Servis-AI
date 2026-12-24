@@ -8,6 +8,7 @@ from tools.scheduling_tool import schedule_booking
 from tools.notification_tool import simulate_notifications
 from tools.calendar_tool import simulate_calendar_event
 from tools.provider_optimization_tool import generate_provider_optimization_note
+from utils.phone import storage_phone
 
 
 def create_booking_record(
@@ -90,10 +91,9 @@ def create_booking_record(
             {}
         ).get("currency", "PKR"),
 
-        "provider_phone": selected_provider.get(
-            "phone",
-            "N/A"
-        ),
+        # E.164 recomputed server-side from phone_international / phone; the
+        # original value unchanged when it is not a valid number.
+        "provider_phone": storage_phone(selected_provider),
 
         "provider_rating": selected_provider.get("rating"),
 

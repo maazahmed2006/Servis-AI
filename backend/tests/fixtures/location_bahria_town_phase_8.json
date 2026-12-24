@@ -1,0 +1,27 @@
+{
+ "endpoint": "places:searchText",
+ "request": {
+  "textQuery": "Bahria Town Phase 8"
+ },
+ "response": {
+  "places": [
+   {
+    "id": "ChIJHw9ee8zy3zgR6wOTMpdNk6A",
+    "types": [
+     "sublocality_level_2",
+     "sublocality",
+     "political"
+    ],
+    "formattedAddress": "Phase 8 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.4786425,
+     "longitude": 73.07889569999999
+    },
+    "displayName": {
+     "text": "Phase 8",
+     "languageCode": "en"
+    }
+   }
+  ]
+ }
+}

@@ -56,7 +56,6 @@ google-crc32c==1.8.0
 google-genai==1.75.0
 google-resumable-media==2.9.0
 googleapis-common-protos==1.75.0
-googlemaps==4.10.0
 graphviz==0.21
 greenlet==3.5.0
 grpc-google-iam-v1==0.14.4
@@ -99,6 +98,7 @@ opentelemetry-resourcedetector-gcp==1.12.0a0
 opentelemetry-sdk==1.41.1
 opentelemetry-semantic-conventions==0.62b1
 packaging==26.2
+phonenumbers==9.0.46
 postgrest==2.30.0
 propcache==0.5.2
 proto-plus==1.28.0

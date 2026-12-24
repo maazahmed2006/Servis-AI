@@ -1,0 +1,978 @@
+{
+ "status": "results_ready",
+ "fallback_response": null,
+ "completion_evidence": null,
+ "cancellation_fallback": null,
+ "payment_fallback": null,
+ "request_understanding": {
+  "service_type": "Ice cream",
+  "issue_description": null,
+  "location": "Bahria Town Phase 8",
+  "datetime_preference": null,
+  "urgency": "unknown",
+  "language_detected": "english",
+  "confidence": 0.92,
+  "missing_fields": [],
+  "clarification_question": null,
+  "category": "food",
+  "search_item": "ice cream",
+  "resolved_location": {
+   "label": "Phase 8 Bahria Town, Rawalpindi",
+   "precision": "exact",
+   "note": null,
+   "lat": 33.4786425,
+   "lng": 73.07889569999999
+  }
+ },
+ "selected_provider": {
+  "name": "Chefi N Juicery",
+  "address": "M Block, Phase 8 Bahria Town, Rawalpindi, 46000",
+  "rating": 4.7,
+  "distance_km": 0.74,
+  "matching_score": 0.868,
+  "source": "google_places",
+  "rating_estimated": false,
+  "metrics_estimated": false,
+  "category_label": "Restaurant",
+  "match_reason": "Listed as a restaurant and also as an ice cream shop. Rated 4.7 from 96 reviews, 0.7 km by road (about 2 min drive), open now.",
+  "distance_type": "road",
+  "travel_time_min": 2,
+  "rating_verified": true,
+  "phone": "0329 2999333",
+  "place_id": "ChIJz11L0XKN3zgRR80Uqf9eBiY",
+  "rating_count": 96,
+  "phone_international": "+92 329 2999333",
+  "website": null,
+  "maps_url": "https://maps.google.com/?cid=2739981875447909703&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "menu_url": null,
+  "open_now": true,
+  "hours_today": "Tuesday: 11:00 AM – 2:00 AM",
+  "opening_hours": [
+   "Monday: 11:00 AM – 2:00 AM",
+   "Tuesday: 11:00 AM – 2:00 AM",
+   "Wednesday: 11:00 AM – 2:00 AM",
+   "Thursday: 11:00 AM – 2:00 AM",
+   "Friday: 11:00 AM – 2:00 AM",
+   "Saturday: 11:00 AM – 2:00 AM",
+   "Sunday: 11:00 AM – 2:00 AM"
+  ],
+  "price_level": "Moderate",
+  "price_range": "Rs 1,000-2,000",
+  "services": [
+   "Dine-in",
+   "Takeaway",
+   "Delivery",
+   "Reservations"
+  ],
+  "summary": null
+ },
+ "top_matches": [
+  {
+   "name": "Chefi N Juicery",
+   "rating": 4.7,
+   "distance_km": 0.74,
+   "matching_score": 0.868,
+   "address": "M Block, Phase 8 Bahria Town, Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.79,
+    "review_score": 0.66,
+    "distance_score": 0.95,
+    "open_score": 1.0,
+    "relevance_score": 0.9
+   },
+   "source": "google_places",
+   "category_label": "Restaurant",
+   "match_reason": "Listed as a restaurant and also as an ice cream shop. Rated 4.7 from 96 reviews, 0.7 km by road (about 2 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 2,
+   "rating_verified": true,
+   "phone": "0329 2999333",
+   "place_id": "ChIJz11L0XKN3zgRR80Uqf9eBiY",
+   "rating_count": 96,
+   "phone_international": "+92 329 2999333",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=2739981875447909703&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:00 AM – 2:00 AM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 2:00 AM",
+    "Tuesday: 11:00 AM – 2:00 AM",
+    "Wednesday: 11:00 AM – 2:00 AM",
+    "Thursday: 11:00 AM – 2:00 AM",
+    "Friday: 11:00 AM – 2:00 AM",
+    "Saturday: 11:00 AM – 2:00 AM",
+    "Sunday: 11:00 AM – 2:00 AM"
+   ],
+   "price_level": "Moderate",
+   "price_range": "Rs 1,000-2,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery",
+    "Reservations"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Soft Scoop",
+   "rating": 4.8,
+   "distance_km": 4.6,
+   "matching_score": 0.797,
+   "address": "no 218, Hub Commercial, Plaza, Phase 8, Phase 8 Safari Valley Commercial Block Bahria Town, Rawalpindi, 90201",
+   "matching_scores": {
+    "rating_score": 0.78,
+    "review_score": 0.56,
+    "distance_score": 0.69,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.8 from 46 reviews, 4.6 km by road (about 7 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 7,
+   "rating_verified": true,
+   "phone": "0333 9367026",
+   "place_id": "ChIJ79mo_HXz3zgRa995Y4WRTOU",
+   "rating_count": 46,
+   "phone_international": "+92 333 9367026",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=16522741135001116523&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 2:00 PM – 1:00 AM",
+   "opening_hours": [
+    "Monday: 2:00 PM – 1:00 AM",
+    "Tuesday: 2:00 PM – 1:00 AM",
+    "Wednesday: 2:00 PM – 1:00 AM",
+    "Thursday: 2:00 PM – 1:00 AM",
+    "Friday: 2:00 PM – 1:00 AM",
+    "Saturday: 2:00 PM – 1:00 AM",
+    "Sunday: 2:00 PM – 1:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "The Ice Cream House",
+   "rating": 4.6,
+   "distance_km": 4.79,
+   "matching_score": 0.772,
+   "address": "G36F+8XP, Bahria Greens Phase 7 Bahria Town, Islamabad",
+   "matching_scores": {
+    "rating_score": 0.71,
+    "review_score": 0.55,
+    "distance_score": 0.68,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.6 from 45 reviews, 4.8 km by road (about 6 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 6,
+   "rating_verified": true,
+   "phone": "0300 5517225",
+   "place_id": "ChIJnVD5XQCT3zgRCuc4Esev1vU",
+   "rating_count": 45,
+   "phone_international": "+92 300 5517225",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=17714539453847496458&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 12:00 PM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 12:00 PM – 12:00 AM",
+    "Tuesday: 12:00 PM – 12:00 AM",
+    "Wednesday: 12:00 PM – 12:00 AM",
+    "Thursday: 12:00 PM – 12:00 AM",
+    "Friday: 12:00 PM – 12:00 AM",
+    "Saturday: 12:00 PM – 12:00 AM",
+    "Sunday: 12:00 PM – 12:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Takeaway"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Soft Swirl",
+   "rating": 4.3,
+   "distance_km": 7.92,
+   "matching_score": 0.736,
+   "address": "G3HX+PM5, Phase 7 Bahria Town Intellectual Village, Islamabad",
+   "matching_scores": {
+    "rating_score": 0.65,
+    "review_score": 1.0,
+    "distance_score": 0.47,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.3 from 1,541 reviews, 7.9 km by road (about 9 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 9,
+   "rating_verified": true,
+   "phone": "0311 1178475",
+   "place_id": "ChIJC4DpRAHt3zgRXXaN-oXQy1o",
+   "rating_count": 1541,
+   "phone_international": "+92 311 1178475",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=6542552157538580061&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 12:00 PM – 3:00 AM",
+   "opening_hours": [
+    "Monday: 12:00 PM – 3:00 AM",
+    "Tuesday: 12:00 PM – 3:00 AM",
+    "Wednesday: 12:00 PM – 3:00 AM",
+    "Thursday: 12:00 PM – 3:00 AM",
+    "Friday: 12:00 PM – 3:00 AM",
+    "Saturday: 12:00 PM – 3:00 AM",
+    "Sunday: 12:00 PM – 3:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Hico Ice Cream Parlor - Bahria Town Phase 7 - Rawalpindi",
+   "rating": 4.6,
+   "distance_km": 8.04,
+   "matching_score": 0.729,
+   "address": "68 High Street, near Clock Tower, Phase 7 Bahria Town, Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.75,
+    "review_score": 0.66,
+    "distance_score": 0.46,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.6 from 92 reviews, 8 km by road (about 10 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 10,
+   "rating_verified": true,
+   "phone": "(042) 111 114 426",
+   "place_id": "ChIJ9QfhLwDt3zgRAWvOBJwA1Do",
+   "rating_count": 92,
+   "phone_international": "+92 42 111 114 426",
+   "website": "https://www.hico.pk/",
+   "maps_url": "https://maps.google.com/?cid=4239013819358014209&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:00 AM – 4:00 AM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 4:00 AM",
+    "Tuesday: 11:00 AM – 4:00 AM",
+    "Wednesday: 11:00 AM – 4:00 AM",
+    "Thursday: 11:00 AM – 4:00 AM",
+    "Friday: 11:00 AM – 4:00 AM",
+    "Saturday: 11:00 AM – 4:00 AM",
+    "Sunday: 11:00 AM – 4:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Takeaway"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Sugar Rush",
+   "rating": 4.3,
+   "distance_km": 6.69,
+   "matching_score": 0.715,
+   "address": "Street 14, Shaheen Market, E-7 Lane A1, Sector F DHA1, opposite Shaheen Chowk, Sector F Bahria Town Phase 7, Islamabad, 44000",
+   "matching_scores": {
+    "rating_score": 0.62,
+    "review_score": 0.63,
+    "distance_score": 0.55,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.3 from 78 reviews, 6.7 km by road (about 8 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 8,
+   "rating_verified": true,
+   "phone": "(051) 6120341",
+   "place_id": "ChIJDSxJKHDt3zgRqqNpIphGvl8",
+   "rating_count": 78,
+   "phone_international": "+92 51 6120341",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=6899029298404500394&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:00 AM – 1:00 AM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 1:00 AM",
+    "Tuesday: 11:00 AM – 1:00 AM",
+    "Wednesday: 11:00 AM – 1:00 AM",
+    "Thursday: 11:00 AM – 1:00 AM",
+    "Friday: 11:00 AM – 1:00 AM",
+    "Saturday: 11:00 AM – 1:00 AM",
+    "Sunday: 11:00 AM – 1:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Dine-in",
+    "Takeaway"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Iceberg The Ice Cream Experts",
+   "rating": 4.6,
+   "distance_km": 6.9,
+   "matching_score": 0.715,
+   "address": "Ground Floor, Plaza No. 54, 55. Spring North Commercial, phase VII Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.68,
+    "review_score": 0.49,
+    "distance_score": 0.54,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.6 from 29 reviews, 6.9 km by road (about 8 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 8,
+   "rating_verified": true,
+   "phone": "0339 4198664",
+   "place_id": "ChIJOfIII0Tt3zgRpDBgAvGUF_0",
+   "rating_count": 29,
+   "phone_international": "+92 339 4198664",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=18237208978908000420&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 12:00 PM – 2:00 AM",
+   "opening_hours": [
+    "Monday: 12:00 PM – 2:00 AM",
+    "Tuesday: 12:00 PM – 2:00 AM",
+    "Wednesday: 12:00 PM – 2:00 AM",
+    "Thursday: 12:00 PM – 2:00 AM",
+    "Friday: 12:00 PM – 2:00 AM",
+    "Saturday: 12:00 PM – 3:00 AM",
+    "Sunday: 12:00 PM – 3:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Creamy Utopia",
+   "rating": 4.8,
+   "distance_km": 19.91,
+   "matching_score": 0.629,
+   "address": "Shop No. 1 & 2, Hamza Plaza C Block, Soan Gardens Block C Islamabad, 45751",
+   "matching_scores": {
+    "rating_score": 0.85,
+    "review_score": 0.73,
+    "distance_score": 0.0,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.8 from 152 reviews, 19.9 km by road (about 23 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 23,
+   "rating_verified": true,
+   "phone": "0303 5857100",
+   "place_id": "ChIJxZSp2Ift3zgRcLNPAtSSKYQ",
+   "rating_count": 152,
+   "phone_international": "+92 303 5857100",
+   "website": "https://www.instagram.com/creamyutopia?igsh=b2poc2RwNnF1Y3Zt",
+   "maps_url": "https://maps.google.com/?cid=9523304326321124208&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 1:00 PM – 1:00 AM",
+   "opening_hours": [
+    "Monday: 1:00 PM – 1:00 AM",
+    "Tuesday: 1:00 PM – 1:00 AM",
+    "Wednesday: 1:00 PM – 1:00 AM",
+    "Thursday: 1:00 PM – 1:00 AM",
+    "Friday: 2:00 PM – 2:00 AM",
+    "Saturday: 2:00 PM – 2:00 AM",
+    "Sunday: 1:00 PM – 1:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Cool N2 Creamery & Café (Zeta Mall Islamabad)",
+   "rating": 4.9,
+   "distance_km": 18.41,
+   "matching_score": 0.616,
+   "address": "3rd Floor, ZETA Mall Islamabad, Main G.T. Rd, opposite GIGA Mall, Zaraj Housing Society Sector A Islamabad, 45730",
+   "matching_scores": {
+    "rating_score": 0.85,
+    "review_score": 0.61,
+    "distance_score": 0.0,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.9 from 68 reviews, 18.4 km by road (about 19 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 19,
+   "rating_verified": true,
+   "phone": "0302 7122227",
+   "place_id": "ChIJK1pM3Wvz3zgRhBejxf8aVoY",
+   "rating_count": 68,
+   "phone_international": "+92 302 7122227",
+   "website": "https://cooln2.blinkco.io/",
+   "maps_url": "https://maps.google.com/?cid=9679954134914242436&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:00 AM – 11:00 PM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 11:00 PM",
+    "Tuesday: 11:00 AM – 11:00 PM",
+    "Wednesday: 11:00 AM – 11:00 PM",
+    "Thursday: 11:00 AM – 11:00 PM",
+    "Friday: 11:00 AM – 12:00 PM",
+    "Saturday: 11:00 AM – 12:00 PM",
+    "Sunday: 11:00 AM – 11:00 PM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Tawa Ice cream rolls: live ice cream rolls",
+   "rating": 4.6,
+   "distance_km": 19.49,
+   "matching_score": 0.607,
+   "address": "Sir Syed chowk, Shah Bibi Rd, Sir Syed Colony, Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.77,
+    "review_score": 0.76,
+    "distance_score": 0.0,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Ice cream shop",
+   "match_reason": "Listed as an ice cream shop. Rated 4.6 from 187 reviews, 19.5 km by road (about 22 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 22,
+   "rating_verified": true,
+   "phone": "0310 5800359",
+   "place_id": "ChIJpWCZG9-V3zgRmpOdGMO9cY8",
+   "rating_count": 187,
+   "phone_international": "+92 310 5800359",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=10336251265421251482&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 2:00 PM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 2:00 PM – 12:00 AM",
+    "Tuesday: 2:00 PM – 12:00 AM",
+    "Wednesday: 2:00 PM – 12:00 AM",
+    "Thursday: 2:00 PM – 12:00 AM",
+    "Friday: 2:00 PM – 12:00 AM",
+    "Saturday: 2:00 PM – 12:00 AM",
+    "Sunday: 2:00 PM – 12:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  }
+ ],
+ "matching_reason": "Rated 4.7 from 96 reviews, only 0.7 km away and open now.",
+ "recommendations": {
+  "best_match_id": "ChIJz11L0XKN3zgRR80Uqf9eBiY",
+  "best_match_reason": "Rated 4.7 from 96 reviews, only 0.7 km away and open now.",
+  "order_best": [
+   "ChIJz11L0XKN3zgRR80Uqf9eBiY",
+   "ChIJ79mo_HXz3zgRa995Y4WRTOU",
+   "ChIJnVD5XQCT3zgRCuc4Esev1vU",
+   "ChIJC4DpRAHt3zgRXXaN-oXQy1o",
+   "ChIJ9QfhLwDt3zgRAWvOBJwA1Do",
+   "ChIJDSxJKHDt3zgRqqNpIphGvl8",
+   "ChIJOfIII0Tt3zgRpDBgAvGUF_0",
+   "ChIJxZSp2Ift3zgRcLNPAtSSKYQ",
+   "ChIJK1pM3Wvz3zgRhBejxf8aVoY",
+   "ChIJpWCZG9-V3zgRmpOdGMO9cY8"
+  ],
+  "order_distance": [
+   "ChIJz11L0XKN3zgRR80Uqf9eBiY",
+   "ChIJ79mo_HXz3zgRa995Y4WRTOU",
+   "ChIJnVD5XQCT3zgRCuc4Esev1vU",
+   "ChIJDSxJKHDt3zgRqqNpIphGvl8",
+   "ChIJOfIII0Tt3zgRpDBgAvGUF_0",
+   "ChIJC4DpRAHt3zgRXXaN-oXQy1o",
+   "ChIJ9QfhLwDt3zgRAWvOBJwA1Do",
+   "ChIJK1pM3Wvz3zgRhBejxf8aVoY",
+   "ChIJpWCZG9-V3zgRmpOdGMO9cY8",
+   "ChIJxZSp2Ift3zgRcLNPAtSSKYQ"
+  ],
+  "order_rating": [
+   "ChIJxZSp2Ift3zgRcLNPAtSSKYQ",
+   "ChIJK1pM3Wvz3zgRhBejxf8aVoY",
+   "ChIJz11L0XKN3zgRR80Uqf9eBiY",
+   "ChIJ79mo_HXz3zgRa995Y4WRTOU",
+   "ChIJpWCZG9-V3zgRmpOdGMO9cY8",
+   "ChIJ9QfhLwDt3zgRAWvOBJwA1Do",
+   "ChIJnVD5XQCT3zgRCuc4Esev1vU",
+   "ChIJOfIII0Tt3zgRpDBgAvGUF_0",
+   "ChIJC4DpRAHt3zgRXXaN-oXQy1o",
+   "ChIJDSxJKHDt3zgRqqNpIphGvl8"
+  ],
+  "attribution": "Google"
+ },
+ "pricing": null,
+ "booking": null,
+ "lifecycle": null,
+ "agent_trace": [
+  {
+   "step": "intent",
+   "tool_called": "openai/gpt-oss-120b",
+   "duration_ms": 1762,
+   "summary": null,
+   "input": {
+    "message": "I want ice cream in Bahria Town Phase 8"
+   },
+   "output": {
+    "category": "food",
+    "search_item": "ice cream",
+    "service_type": "Ice cream",
+    "issue_description": null,
+    "location": "Bahria Town Phase 8",
+    "city": null,
+    "datetime_preference": null,
+    "urgency": "unknown",
+    "budget_sensitivity": "unknown",
+    "job_complexity": "unknown",
+    "constraints": [],
+    "user_preferences": [],
+    "language_detected": "english",
+    "missing_fields": [],
+    "confidence": 0.92,
+    "clarification_question": null
+   }
+  },
+  {
+   "step": "discovery",
+   "tool_called": "google_places_text_search + osrm_route_table",
+   "duration_ms": 821,
+   "summary": "providers_found",
+   "input": {
+    "service_type": "Ice cream",
+    "search_item": "ice cream",
+    "category": "food",
+    "location": "Bahria Town Phase 8",
+    "city": null
+   },
+   "output": {
+    "status": "providers_found",
+    "providers_count": 20,
+    "source": "google_places",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "request_category": "food",
+    "item_spec": {
+     "key": "ice_cream",
+     "label": "Ice cream",
+     "plural": "ice cream places"
+    },
+    "resolved_location": {
+     "label": "Phase 8 Bahria Town, Rawalpindi",
+     "precision": "exact",
+     "note": null,
+     "lat": 33.4786425,
+     "lng": 73.07889569999999,
+     "matched_part": "Bahria Town Phase 8",
+     "missing_parts": [],
+     "query": "Bahria Town Phase 8",
+     "place_id": "ChIJHw9ee8zy3zgR6wOTMpdNk6A"
+    },
+    "search": {
+     "stats": {
+      "google_requests": 0,
+      "cache_hits": [
+       "location:bahria town phase 8",
+       "search:ice cream|33.479|73.079"
+      ]
+     },
+     "text_query": "ice cream",
+     "radius_m": 10000,
+     "places_returned": 20,
+     "skipped_closed": [],
+     "skipped_far": [],
+     "routing": "road"
+    },
+    "providers": [
+     {
+      "name": "Soft Scoop",
+      "distance_km": 4.6,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Soft Swirl",
+      "distance_km": 7.92,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Hico Ice Cream Parlor - Bahria Town Phase 7 - Rawalpindi",
+      "distance_km": 8.04,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "The Ice Cream House",
+      "distance_km": 4.79,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Soft Swirl",
+      "distance_km": 14.0,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Sweet Creme - Bahria Phase 7, Rawalpindi",
+      "distance_km": 7.65,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Chefi N Juicery",
+      "distance_km": 0.74,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Ice Cream Spot",
+      "distance_km": 14.06,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Sugar Rush",
+      "distance_km": 6.69,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Iceberg The Ice Cream Experts",
+      "distance_km": 6.9,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Soft Swirl",
+      "distance_km": 18.5,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Creamy Utopia",
+      "distance_km": 19.91,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Churn Station",
+      "distance_km": 17.83,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Soft Swirl",
+      "distance_km": 18.43,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Cool N2 Creamery & Café (Zeta Mall Islamabad)",
+      "distance_km": 18.41,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Soft Swirl",
+      "distance_km": 5.46,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "pinkies",
+      "distance_km": 0.77,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Softo Ice Cream",
+      "distance_km": 18.47,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "City Ice Land",
+      "distance_km": 4.42,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Tawa Ice cream rolls: live ice cream rolls",
+      "distance_km": 19.49,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "matching",
+   "tool_called": "recommendation_agent (openai/gpt-oss-120b) + type_safety_net + bayesian_rating_order",
+   "duration_ms": 1042,
+   "summary": "Rated 4.7 from 96 reviews, only 0.7 km away and open now.",
+   "input": {
+    "providers_count": 20
+   },
+   "output": {
+    "status": "provider_selected",
+    "selected_provider": "Chefi N Juicery",
+    "matching_score": 0.868,
+    "decision_factors": [
+     "relevance",
+     "rating",
+     "review_count",
+     "distance",
+     "open_now"
+    ],
+    "summary": "Rated 4.7 from 96 reviews, only 0.7 km away and open now.",
+    "recommendation": {
+     "method": "llm",
+     "model": "openai/gpt-oss-120b",
+     "llm_error": null,
+     "reason_source": "llm",
+     "best_override": null,
+     "candidates": 20,
+     "relevant": 17,
+     "rejected": [
+      {
+       "id": "ChIJD_2rVwCN3zgRNEouJg4_NP0",
+       "name": "pinkies",
+       "reason": "type fast_food_restaurant does not fit"
+      },
+      {
+       "id": "ChIJZVsW9kHt3zgRzyErXG9NW3U",
+       "name": "Sweet Creme - Bahria Phase 7, Rawalpindi",
+       "reason": "Dessert shop without explicit ice cream offering."
+      },
+      {
+       "id": "ChIJ_0gUDbfy3zgRlbcHTdsCmlY",
+       "name": "City Ice Land",
+       "reason": "Primary type is juice shop, not ice cream."
+      }
+     ],
+     "duration_ms": 1036,
+     "menu_links": {
+      "sites_checked": 2,
+      "menus_found": 0
+     }
+    },
+    "orders": {
+     "order_best": [
+      "Chefi N Juicery",
+      "Soft Scoop",
+      "The Ice Cream House",
+      "Soft Swirl",
+      "Hico Ice Cream Parlor - Bahria Town Phase 7 - Rawalpindi",
+      "Sugar Rush",
+      "Iceberg The Ice Cream Experts",
+      "Creamy Utopia",
+      "Cool N2 Creamery & Café (Zeta Mall Islamabad)",
+      "Tawa Ice cream rolls: live ice cream rolls"
+     ],
+     "order_distance": [
+      "Chefi N Juicery",
+      "Soft Scoop",
+      "The Ice Cream House",
+      "Sugar Rush",
+      "Iceberg The Ice Cream Experts",
+      "Soft Swirl",
+      "Hico Ice Cream Parlor - Bahria Town Phase 7 - Rawalpindi",
+      "Cool N2 Creamery & Café (Zeta Mall Islamabad)",
+      "Tawa Ice cream rolls: live ice cream rolls",
+      "Creamy Utopia"
+     ],
+     "order_rating": [
+      "Creamy Utopia",
+      "Cool N2 Creamery & Café (Zeta Mall Islamabad)",
+      "Chefi N Juicery",
+      "Soft Scoop",
+      "Tawa Ice cream rolls: live ice cream rolls",
+      "Hico Ice Cream Parlor - Bahria Town Phase 7 - Rawalpindi",
+      "The Ice Cream House",
+      "Iceberg The Ice Cream Experts",
+      "Soft Swirl",
+      "Sugar Rush"
+     ]
+    }
+   }
+  },
+  {
+   "step": "pricing",
+   "tool_called": null,
+   "duration_ms": 1,
+   "summary": "Pricing and booking apply to home services only.",
+   "input": {
+    "request_category": "food"
+   },
+   "output": {
+    "status": "skipped",
+    "summary": "Pricing and booking apply to home services only."
+   }
+  }
+ ]
+}

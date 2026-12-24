@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/orchestration_response.dart';
 import '../services/api_service.dart';
+import '../services/dialing_region.dart';
+import '../services/location_service.dart';
 
 final apiServiceProvider = Provider((ref) => ApiService());
 
@@ -36,9 +39,29 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
   // Store simulation flags so they survive across Phase 1 → Phase 2
   Map<String, dynamic> _simulationFlags = {};
 
+  /// The last request text, so a clarification can resend it unchanged.
+  String? _lastMessage;
+  String? get lastMessage => _lastMessage;
+
   @override
   OrchestrationState build() => const OrchestrationState();
 
+  /// Coarse country hint from SIM / network / locale. Null when unknown or
+  /// slow; never delays the search by more than 2 s.
+  Future<({String code, String source})?> _regionHint() async {
+    try {
+      final region = await ref
+          .read(dialingRegionProvider.future)
+          .timeout(const Duration(seconds: 2));
+      return region.hint;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// [currentLocation] is set only when the user ticked "Use my current
+  /// location" and a position was obtained; it is sent with
+  /// `use_current_location: true`. Otherwise no coordinates are sent.
   Future<void> sendRequest(
     String message, {
     bool simulateMapsFailure = false,
@@ -46,7 +69,9 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
     bool simulateBookingFailure = false,
     bool simulatePaymentFailure = false,
     bool simulateProviderCancellation = false,
+    DevicePosition? currentLocation,
   }) async {
+    _lastMessage = message;
     // Persist flags for Phase 2 forwarding
     _simulationFlags = {
       'simulate_maps_failure': simulateMapsFailure,
@@ -60,6 +85,7 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
 
     try {
       final api = ref.read(apiServiceProvider);
+      final hint = await _regionHint();
       final response = await api.orchestrate(
         message,
         simulateMapsFailure: simulateMapsFailure,
@@ -67,9 +93,14 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
         simulateBookingFailure: simulateBookingFailure,
         simulatePaymentFailure: simulatePaymentFailure,
         simulateProviderCancellation: simulateProviderCancellation,
+        currentLocation: currentLocation,
+        regionHint: hint?.code,
+        regionHintSource: hint?.source,
       );
       state = OrchestrationState(response: response, isLoading: false);
-    } catch (e) {
+    } catch (e, st) {
+      // Detail stays in debug logs; the UI shows a friendly message.
+      debugPrint('orchestrate failed: $e\n$st');
       state = OrchestrationState(
         isLoading: false,
         error: e.toString(),
@@ -163,7 +194,8 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
       );
 
       state = OrchestrationState(response: merged, isBooking: false);
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('confirmBooking failed: $e\n$st');
       state = state.copyWith(
         isBooking: false,
         error: e.toString(),
@@ -174,6 +206,23 @@ class OrchestrationNotifier extends Notifier<OrchestrationState> {
   void reset() {
     _simulationFlags = {};
     state = const OrchestrationState();
+  }
+
+  /// Sends [lastMessage] again with the same simulation flags, e.g. after a
+  /// "location_missing" clarification, now with [currentLocation].
+  Future<void> resend({DevicePosition? currentLocation}) async {
+    final message = _lastMessage;
+    if (message == null) return;
+    bool flag(String key) => _simulationFlags[key] == true;
+    await sendRequest(
+      message,
+      simulateMapsFailure: flag('simulate_maps_failure'),
+      simulateNoProviders: flag('simulate_no_providers'),
+      simulateBookingFailure: flag('simulate_booking_failure'),
+      simulatePaymentFailure: flag('simulate_payment_failure'),
+      simulateProviderCancellation: flag('simulate_provider_cancellation'),
+      currentLocation: currentLocation,
+    );
   }
 }
 

@@ -1,0 +1,190 @@
+{
+ "endpoint": "places:searchText",
+ "request": {
+  "textQuery": "Bahria Town Phase 8, Punjab Villas 5"
+ },
+ "response": {
+  "places": [
+   {
+    "id": "ChIJb5r_5s3y3zgRnnTB3OmIgEA",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Sector J Bahria Town, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.4790916,
+     "longitude": 73.0931015
+    },
+    "displayName": {
+     "text": "Cozy Villa's - Two-Bedroom Villa",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJ87Vl8bry3zgRUPDSKD1wxGU",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Bahria Safari Valley Abu Bakar Block Bahria Safari Valley, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.498569499999995,
+     "longitude": 73.1014328
+    },
+    "displayName": {
+     "text": "Two Bedrooms Fully luxurious Entire Vacation villa - Private Villa",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJ9ZBTfL7y3zgRntWuYYEFf5Y",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Bahria Safari Valley Bahria Town Awami Villas 2, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.4959145,
+     "longitude": 73.1086045
+    },
+    "displayName": {
+     "text": "Qb's Elegant House Valley View Wifi, Car Park, Netflix",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJ11_c483y3zgRlGWqKOYrnAk",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Sector J Bahria Town, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.478939,
+     "longitude": 73.0933915
+    },
+    "displayName": {
+     "text": "Cozy ground floor villa - Two-Bedroom Villa",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJ22n_5s3y3zgRAr00HIVS1So",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Sector J Bahria Town, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.479084,
+     "longitude": 73.0931015
+    },
+    "displayName": {
+     "text": "Cozy Villa's",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJp9IPD5by3zgRe_y0iP98ozU",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Bahria Safari Valley Khalid Block Bahria Town, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.4973755,
+     "longitude": 73.1122207
+    },
+    "displayName": {
+     "text": "4BR Luxury Villa with Private Garden",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJx-EbYzGN3zgRs_rV_oLyjsA",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Phase 8 Bahria Town, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.479812599999995,
+     "longitude": 73.08163449999999
+    },
+    "displayName": {
+     "text": "Trump House",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJy3YvqMfy3zgRoPQQQ63h6ao",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Bahria Safari Valley Umar Block Bahria Safari Valley, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.4879303,
+     "longitude": 73.1024704
+    },
+    "displayName": {
+     "text": "Marth Residence",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJ_1h8ncXy3zgRdX2ZLDnr06w",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Sector F Phase 8 Bahria Town, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.4816704,
+     "longitude": 73.100441
+    },
+    "displayName": {
+     "text": "Luxury 2 bedroom house with lounge dinning area and kitchen - Two-Bedroom Villa",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   },
+   {
+    "id": "ChIJBdzlXrry3zgR84paTshOT1I",
+    "types": [
+     "lodging",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Bahria Safari Valley Abu Bakar Block Bahria Safari Valley, Rawalpindi, Pakistan",
+    "location": {
+     "latitude": 33.497890399999996,
+     "longitude": 73.10128019999999
+    },
+    "displayName": {
+     "text": "2-bed Fully Luxurious entire villa.",
+     "languageCode": "en"
+    },
+    "primaryType": "lodging"
+   }
+  ]
+ }
+}

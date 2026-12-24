@@ -1,11 +1,13 @@
-import 'package:chatbotui/themepage.dart';
+import 'package:chatbotui/design/design.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:chatbotui/screens/request_screen.dart';
 
 class UsernameScreen extends StatefulWidget {
-  const UsernameScreen({super.key});
+  const UsernameScreen({super.key, required this.onSaved});
+
+  /// Called after the username is stored. AuthGate then shows the request
+  /// screen, so sign-out keeps working from there.
+  final ValueChanged<String> onSaved;
 
   @override
   State<UsernameScreen> createState() => _UsernameScreenState();
@@ -32,16 +34,18 @@ class _UsernameScreenState extends State<UsernameScreen> {
         'id': user.id,
         'username': username,
       });
-      // Navigate to chatbot home
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const RequestScreen()),
-        );
-      }
+      if (mounted) widget.onSaved(username);
+    } on PostgrestException catch (e) {
+      if (!mounted) return;
+      final msg = e.code == '42501'
+          ? 'Permission denied on the "profiles" table. Run the GRANT '
+                'statements in backend/db/schema.sql.'
+          : 'Could not save username: ${e.message}';
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
+        SnackBar(content: Text('Could not save username: $e')),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -49,56 +53,105 @@ class _UsernameScreenState extends State<UsernameScreen> {
   }
 
   @override
+  void dispose() {
+    _usernameController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
 
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'What should we call you?',
-                style: GoogleFonts.archivoBlack(
-                  fontSize: 28,
-                  color: theme.colorScheme.onSurface,
+        child: Column(
+          children: [
+            const ContentWidth(
+              maxWidth: 1200,
+              child: SizedBox(
+                height: 64,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: BrandMark(),
                 ),
-                textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 16),
-              Text(
-                'This name will be used by our AI to address you.',
-                style: GoogleFonts.dmSans(
-                  fontSize: 16,
-                  color: theme.colorScheme.primary,
+            ),
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  child: ContentWidth(
+                    maxWidth: 480,
+                    child: AppCard(
+                      elevated: true,
+                      padding: EdgeInsets.all(
+                        Responsive.value(
+                          context,
+                          mobile: AppSpacing.lg - AppSpacing.xxs,
+                          tablet: AppSpacing.xl,
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Align(
+                            alignment: Alignment.centerLeft,
+                            child: IconTile(icon: Icons.person_outline_rounded),
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              'What should we call you?',
+                              style: Responsive.isMobile(context)
+                                  ? text.headlineMedium
+                                  : text.headlineLarge,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            'This name will be used by our AI to address you.',
+                            style: text.bodyLarge!.copyWith(
+                              color: c.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          TextField(
+                            controller: _usernameController,
+                            autofocus: true,
+                            autofillHints: const [AutofillHints.nickname],
+                            decoration: const InputDecoration(
+                              hintText: 'e.g., Alex, Sarah, TechGuru',
+                              labelText: 'Your username',
+                              prefixIcon: Icon(Icons.badge_outlined),
+                            ),
+                            textInputAction: TextInputAction.done,
+                            onSubmitted: (_) => _saveUsername(),
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          PillButton(
+                            label: _isLoading
+                                ? 'Saving…'
+                                : 'Continue to Chat',
+                            trailingIcon: _isLoading
+                                ? null
+                                : Icons.arrow_forward_rounded,
+                            expand: true,
+                            onPressed: _isLoading ? null : _saveUsername,
+                          ),
+                          if (_isLoading) ...[
+                            const SizedBox(height: AppSpacing.sm),
+                            const LinearProgressIndicator(),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 48),
-              TextField(
-                controller: _usernameController,
-                decoration: const InputDecoration(
-                  hintText: 'e.g., Alex, Sarah, TechGuru',
-                  labelText: 'Your username',
-                ),
-                style: GoogleFonts.dmSans(),
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _saveUsername(),
-              ),
-              const SizedBox(height: 32),
-              ElevatedButton(
-                onPressed: _isLoading ? null : _saveUsername,
-                child: _isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : Text('Continue to Chat', style: GoogleFonts.dmSans()),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

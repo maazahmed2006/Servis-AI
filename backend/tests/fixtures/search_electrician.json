@@ -1,0 +1,1335 @@
+{
+ "endpoint": "places:searchText",
+ "request": {
+  "textQuery": "electrician",
+  "origin": [
+   33.4786425,
+   73.07889569999999
+  ]
+ },
+ "response": {
+  "places": [
+   {
+    "id": "ChIJhbsqtdnt3zgRu_g_xRc7E5Y",
+    "types": [
+     "electrician",
+     "plumber",
+     "building_materials_store",
+     "supplier",
+     "home_goods_store",
+     "manufacturer",
+     "store",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0333 6182150",
+    "internationalPhoneNumber": "+92 333 6182150",
+    "formattedAddress": "Shop#G2, Triple One A Plaza, Road, 33.563237 73.133833, near Bahria Phase 6, Block A Police Foundation, Rawalpindi, 46620",
+    "location": {
+     "latitude": 33.56322370000001,
+     "longitude": 73.1338365
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=10814052103526283451&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://saifelectrician.com.pk/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 5,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: 2:00 – 10:00 PM",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ],
+     "nextCloseTime": "2026-12-24T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 107,
+    "displayName": {
+     "text": "Saif Electrician",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJxawoQmeN3zgR3Hyx3BTNrQI",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0334 5870965",
+    "internationalPhoneNumber": "+92 334 5870965",
+    "formattedAddress": "Bahria town phase 8 Bahria, town, 8 Phase, Phase 8 Bahria Town, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.4786425,
+     "longitude": 73.07889569999999
+    },
+    "googleMapsUri": "https://maps.google.com/?cid=193035848532458716&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "displayName": {
+     "text": "Decent electricion",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJI-aIounz3zgR5i2ElGnVNwY",
+    "types": [
+     "electrician",
+     "plumber",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0325 6203080",
+    "internationalPhoneNumber": "+92 325 6203080",
+    "formattedAddress": "Bahria town phase 8 Phase 8, Bahria Safari Valley Sector E Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5016244,
+     "longitude": 73.10925980000002
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=448061337386626534&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: 12:00 AM – 11:00 PM",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ],
+     "nextCloseTime": "2026-12-24T18:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 18,
+    "displayName": {
+     "text": "Bahria electrician and plumber",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJSRLaWADz3zgRJGzs8leU37g",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0345 5403018",
+    "internationalPhoneNumber": "+92 345 5403018",
+    "formattedAddress": "8 Street 33, Phase Rafi Block Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.5052569,
+     "longitude": 73.1016262
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=13321529328243862564&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 20,
+    "displayName": {
+     "text": "Dani Electrician",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJM5K6xjXt3zgRJ6O6uFIcuFE",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0302 5712302",
+    "internationalPhoneNumber": "+92 302 5712302",
+    "formattedAddress": "Texi Stand Stara market near tehzeb baker phace 7 Rawalpindi Islamabad A, Islamabad, 44000",
+    "location": {
+     "latitude": 33.5414318,
+     "longitude": 73.11102939999999
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=5888487654399058727&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://www.facebook.com/profile.php?id=100064174268795",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 130,
+    "displayName": {
+     "text": "MES'S Electric Services Expert Electrician & Solar Installer",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJs53inRDt3zgRlesDZ72LSdE",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0334 5273150",
+    "internationalPhoneNumber": "+92 334 5273150",
+    "formattedAddress": "GT road swan camp Bahria, &, town, DHA, Islamabad",
+    "location": {
+     "latitude": 33.5385789,
+     "longitude": 73.1206071
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=15080738472820206485&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 22,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 8:00 AM – 10:00 PM",
+      "Tuesday: 8:00 AM – 10:00 PM",
+      "Wednesday: 8:00 AM – 10:00 PM",
+      "Thursday: 8:00 AM – 10:00 PM",
+      "Friday: 8:00 AM – 10:00 PM",
+      "Saturday: 8:00 AM – 10:00 PM",
+      "Sunday: 8:00 AM – 10:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T17:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 67,
+    "displayName": {
+     "text": "Uk brothers electrician",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJ0-hUcgCN3zgR0rII9O56C1Y",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0329 5078488",
+    "internationalPhoneNumber": "+92 329 5078488",
+    "formattedAddress": "Awami Villas 3, exit, Phase 8 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.4629294,
+     "longitude": 73.0589747
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=6200184478720635602&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://wa.me/03105425380",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 2,
+    "displayName": {
+     "text": "Zeeshan electric repairing and plumbing works electrician",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJ7SYa1Fjt3zgR_HKivJtNTn0",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0316 0527665",
+    "internationalPhoneNumber": "+92 316 0527665",
+    "formattedAddress": "Ground Floor, Shop No. 10, Al-Haramain Plaza, GT Rd, near National CNG, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5460324,
+     "longitude": 73.1042973
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=9029239634204455676&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 33,
+    "displayName": {
+     "text": "Waseem Electrician Services at Home Bahria Town",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJpwuxNbXt3zgRh8VZQ1DPJ64",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0305 8257908",
+    "internationalPhoneNumber": "+92 305 8257908",
+    "formattedAddress": "Floor, Shop No. 3, Al-Haramain Plaza, GT Rd, near National CNG, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5464395,
+     "longitude": 73.1044683
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=12549226830325466503&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_MODERATE",
+    "userRatingCount": 48,
+    "displayName": {
+     "text": "Sunny Electrician",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "2000"
+     }
+    }
+   },
+   {
+    "id": "ChIJEzsNOcaN3zgRyy23tl5_s7c",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0340 5425546",
+    "internationalPhoneNumber": "+92 340 5425546",
+    "formattedAddress": "Overseas 5 market, 5 Overseas, near Dua chowk, Bahria Greens Sector 5 Bahria Greens, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5029963,
+     "longitude": 73.0708685
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=13237063774541131211&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 8,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 20,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 8:00 AM – 8:00 PM",
+      "Tuesday: 8:00 AM – 8:00 PM",
+      "Wednesday: 8:00 AM – 8:00 PM",
+      "Thursday: 8:00 AM – 8:00 PM",
+      "Friday: 8:00 AM – 8:00 PM",
+      "Saturday: 8:00 AM – 8:00 PM",
+      "Sunday: 8:00 AM – 8:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T15:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 15,
+    "displayName": {
+     "text": "Electrition Usama",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJX3D2YgDt3zgRnA61rUEJPR4",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0319 9471877",
+    "internationalPhoneNumber": "+92 319 9471877",
+    "formattedAddress": "baisment floorPolice Foundation, Shop no 10, Block E Police Foundation, Islamabad",
+    "location": {
+     "latitude": 33.56232,
+     "longitude": 73.1345443
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=2178907972409036444&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://aryanelectricplumber.netlify.app/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 65,
+    "displayName": {
+     "text": "Hassan Electrician",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJncpsWM7t3zgREjw5L-VCpvs",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0344 9396991",
+    "internationalPhoneNumber": "+92 344 9396991",
+    "formattedAddress": "Street 1, Block E, Soan Gardens Block E Islamabad",
+    "location": {
+     "latitude": 33.5681612,
+     "longitude": 73.1564058
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=18133254501761104914&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 75,
+    "displayName": {
+     "text": "Ismail Electrician services",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJd2RmIM_t3zgRHlx7khz2E1Y",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0330 1634029",
+    "internationalPhoneNumber": "+92 330 1634029",
+    "formattedAddress": "Alhaaj market, near giga mall, Islamabad, 44000",
+    "location": {
+     "latitude": 33.5214369,
+     "longitude": 73.1505464
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=6202571714396380190&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_EXPENSIVE",
+    "userRatingCount": 57,
+    "displayName": {
+     "text": "Talha Electrician",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "6000"
+     }
+    }
+   },
+   {
+    "id": "ChIJJ1pjN5Ht3zgRvNML0FbsYLM",
+    "types": [
+     "electrician",
+     "plumber",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0300 8940907",
+    "internationalPhoneNumber": "+92 300 8940907",
+    "formattedAddress": "136 Adda, Police, Awaico height, Block E foundation, Islamabad, 45400",
+    "location": {
+     "latitude": 33.5624801,
+     "longitude": 73.136589
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=12925590788155102140&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_MODERATE",
+    "userRatingCount": 39,
+    "displayName": {
+     "text": "Yasir Electrician Ac technician plumbing work",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "3000"
+     }
+    }
+   },
+   {
+    "id": "ChIJU8Q9i1bt3zgRNPzsTO0ZsHM",
+    "types": [
+     "electrician",
+     "general_contractor",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0333 7707601",
+    "internationalPhoneNumber": "+92 333 7707601",
+    "formattedAddress": "Main PWD Rd, D Sector C PWD Society, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5704913,
+     "longitude": 73.1429084
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=8336191417251331124&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://g.page/r/CTT87EztGbBzECE/review",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_EXPENSIVE",
+    "userRatingCount": 110,
+    "displayName": {
+     "text": "Abid Multi Solution",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "2000"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "8000"
+     }
+    }
+   },
+   {
+    "id": "ChIJK9HFjlOV3zgRXCxHQBD8GDE",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0332 0597866",
+    "internationalPhoneNumber": "+92 332 0597866",
+    "formattedAddress": "chowk, Dhoke Chaudhrian Rd, Dhoke Chaudrian, Rawalpindi, 44000",
+    "location": {
+     "latitude": 33.5923758,
+     "longitude": 73.02910609999999
+    },
+    "rating": 4.7,
+    "googleMapsUri": "https://maps.google.com/?cid=3537854654027607132&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 206,
+    "displayName": {
+     "text": "MM.Zafar Electrical and plumbing works",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJZ9ICud2N3zgRMWsw9a17MlQ",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0329 5078488",
+    "internationalPhoneNumber": "+92 329 5078488",
+    "formattedAddress": "Phase 8 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.453708299999995,
+     "longitude": 73.06186660000002
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=6067047635094629169&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 2,
+    "displayName": {
+     "text": "Electric repair shop Electrician work",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   },
+   {
+    "id": "ChIJO9kaFN7t3zgRAqHJJ9Qb4OE",
+    "types": [
+     "electrician",
+     "plumber",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0316 5692276",
+    "internationalPhoneNumber": "+92 316 5692276",
+    "formattedAddress": "Shop 2 Bajwa Plaza, 2, Quaid Ave, phase Phase 2 Gulrez Housing Scheme, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5598247,
+     "longitude": 73.1071721
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=16276039651331514626&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_MODERATE",
+    "userRatingCount": 57,
+    "displayName": {
+     "text": "Bilal Electric Sanitary Store and Repairing center in Gulraiz Rawalpindi",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "4000"
+     }
+    }
+   },
+   {
+    "id": "ChIJ161_5vbt3zgRQhCvj5VrCxA",
+    "types": [
+     "electrician",
+     "plumber",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0341 7070837",
+    "internationalPhoneNumber": "+92 341 7070837",
+    "formattedAddress": "Main markaz, Double Road, near Butter Break Bakery, Soan Gardens Block B Islamabad, 44000",
+    "location": {
+     "latitude": 33.564949399999996,
+     "longitude": 73.1518432
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=1156136019455578178&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_MODERATE",
+    "userRatingCount": 150,
+    "displayName": {
+     "text": "Waqas Electric & Cooling Center",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "2000"
+     }
+    }
+   },
+   {
+    "id": "ChIJ-926DG6RJw4RsBZu6N0K9wQ",
+    "types": [
+     "electrician",
+     "service",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0311 1514703",
+    "internationalPhoneNumber": "+92 311 1514703",
+    "formattedAddress": "Sector F DHA Phase 1, Islamabad, 44000",
+    "location": {
+     "latitude": 33.5217086,
+     "longitude": 73.09554899999999
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=357766643602822832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://wa.me/923111514703",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 19,
+    "displayName": {
+     "text": "M FAIZAN ELECTRIC SERVICE",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Electrician",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "electrician"
+   }
+  ]
+ }
+}

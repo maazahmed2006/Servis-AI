@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+
+import '../design/design.dart';
 import '../models/booking.dart';
 import '../screens/reschedule_screen.dart';
 
@@ -9,7 +10,7 @@ class BookingCard extends StatelessWidget {
   const BookingCard({super.key, required this.booking});
 
   String _formatTimeSlot(String? iso) {
-    if (iso == null || iso.isEmpty) return '—';
+    if (iso == null || iso.isEmpty) return '-';
     try {
       final dt = DateTime.parse(iso).toLocal();
       return DateFormat('hh:mm a').format(dt);
@@ -32,380 +33,219 @@ class BookingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final status = booking.status?.toLowerCase();
+    final scheduling = booking.scheduling;
+    final alternates = scheduling?['alternate_slots'];
+    final hasConflict =
+        scheduling?['scheduling_status'] == 'conflict_detected' &&
+        alternates is List;
 
-    final accentColor = _cardAccentColor(booking.status);
-
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            accentColor.withValues(alpha: isDark ? 0.15 : 0.06),
-            theme.colorScheme.primary.withValues(alpha: isDark ? 0.05 : 0.05),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: accentColor.withValues(alpha: isDark ? 0.4 : 0.25)),
-        boxShadow: [
-          BoxShadow(
-            color: accentColor.withValues(alpha: isDark ? 0.1 : 0.08),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
+    return AppCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Header section
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: _headerBgColor(booking.status, isDark),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(18),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              IconTile(icon: _headerIcon(status), size: 36),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_headerTitle(status), style: text.titleMedium),
+                    if (booking.bookingId != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        'Booking ID: ${booking.bookingId}',
+                        style: text.bodySmall!.copyWith(color: c.textSecondary),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (status != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: StatusPill(
+                label: _statusLabel(status),
+                tone: _tone(status),
               ),
             ),
-            child: Row(
+          ],
+          if (booking.etaMinutes != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            Row(
               children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: _headerGradient(booking.status),
-                    ),
-                    borderRadius: BorderRadius.circular(11),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _headerGradient(booking.status).first.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    _headerIcon(booking.status),
-                    color: Colors.white,
-                    size: 20,
-                  ),
-                ),
-                const SizedBox(width: 12),
+                Icon(Icons.schedule_rounded, size: 16, color: c.textSecondary),
+                const SizedBox(width: AppSpacing.xs),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _headerTitle(booking.status),
-                        style: GoogleFonts.dmSans(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: theme.colorScheme.onSurface,
-                        ),
-                      ),
-                      if (booking.bookingId != null)
-                        Text(
-                          'ID: ${booking.bookingId}',
-                          style: GoogleFonts.dmSans(
-                            fontSize: 11,
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                    ],
+                  child: Text(
+                    'Arrives in about ${booking.etaMinutes} min',
+                    style: text.bodyMedium!.copyWith(color: c.textPrimary),
                   ),
                 ),
-                if (booking.status != null)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _statusColor(
-                        booking.status!,
-                        isDark,
-                      ).withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: _statusColor(
-                          booking.status!,
-                          isDark,
-                        ).withValues(alpha: 0.3),
-                      ),
-                    ),
-                    child: Text(
-                      booking.status!,
-                      style: GoogleFonts.dmSans(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: _statusColor(booking.status!, isDark),
-                      ),
-                    ),
-                  ),
               ],
             ),
-          ),
-
-          // Details section
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          ],
+          if (booking.summary != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              booking.summary!,
+              style: text.bodyMedium!.copyWith(color: c.textSecondary),
+            ),
+          ],
+          if (scheduling != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              decoration: BoxDecoration(
+                color: c.surface,
+                borderRadius: AppRadii.smAll,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _infoRow(
+                    context,
+                    Icons.access_time_rounded,
+                    'Time',
+                    _formatTimeSlot(scheduling['assigned_slot']?.toString()),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  _infoRow(
+                    context,
+                    Icons.calendar_today_rounded,
+                    'Date',
+                    _formatDate(booking.createdAt),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          if (hasConflict) ...[
+            const SizedBox(height: AppSpacing.md),
+            Text('Other available times', style: text.titleSmall),
+            const SizedBox(height: AppSpacing.xs),
+            Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
               children: [
-                // ETA chip
-                if (booking.etaMinutes != null)
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.blue.withValues(alpha: isDark ? 0.15 : 0.08),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: Colors.blue.withValues(alpha: isDark ? 0.3 : 0.15),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.access_time_filled_rounded,
-                          size: 14,
-                          color: isDark ? Colors.blue[300] : Colors.blue[600],
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          'ETA: ${booking.etaMinutes} minutes',
-                          style: GoogleFonts.dmSans(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: isDark ? Colors.blue[300] : Colors.blue[700],
-                          ),
-                        ),
-                      ],
+                for (final slot in alternates)
+                  Chip(
+                    label: Text(
+                      '${_formatDate(slot.toString())} at '
+                      '${_formatTimeSlot(slot.toString())}',
                     ),
                   ),
-
-                // Summary text
-                if (booking.summary != null) ...[
-                  Text(
-                    booking.summary!,
-                    style: GoogleFonts.dmSans(
-                      fontSize: 13,
-                      color: theme.colorScheme.onSurface,
-                      height: 1.5,
-                    ),
-                    softWrap: true,
-                  ),
-                  const SizedBox(height: 12),
-                ],
-
-                // Scheduling info
-                if (booking.scheduling != null) ...[
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surface.withValues(alpha: isDark ? 0.3 : 0.7),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Schedule',
-                          style: GoogleFonts.dmSans(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: theme.colorScheme.primary,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        _infoRow(
-                          context,
-                          Icons.access_time_rounded,
-                          'Time Slot',
-                          _formatTimeSlot(booking.scheduling!['assigned_slot']?.toString()),
-                        ),
-                        const SizedBox(height: 6),
-                        _infoRow(
-                          context,
-                          Icons.calendar_today_rounded,
-                          'Date',
-                          _formatDate(booking.createdAt),
-                        ),
-                        if (booking.scheduling!['scheduling_status'] == 'conflict_detected' && booking.scheduling!['alternate_slots'] != null) ...[
-                          const SizedBox(height: 16),
-                          Text(
-                            'Suggested Alternate Slots',
-                            style: GoogleFonts.dmSans(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: theme.colorScheme.error,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: (booking.scheduling!['alternate_slots'] as List).map((slot) {
-                              return Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.error.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: theme.colorScheme.error.withValues(alpha: 0.3)),
-                                ),
-                                child: Text(
-                                  '${_formatDate(slot.toString())} at ${_formatTimeSlot(slot.toString())}',
-                                  style: GoogleFonts.dmSans(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w500,
-                                    color: theme.colorScheme.error,
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                          const SizedBox(height: 16),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => const RescheduleScreen()));
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: theme.colorScheme.error,
-                                foregroundColor: theme.colorScheme.onError,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                padding: const EdgeInsets.symmetric(vertical: 12),
-                                elevation: 0,
-                              ),
-                              child: Text('Reschedule Booking', style: GoogleFonts.dmSans(fontSize: 13, fontWeight: FontWeight.w600)),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
               ],
             ),
-          ),
+            const SizedBox(height: AppSpacing.md),
+            PillButton(
+              label: 'Reschedule',
+              expand: true,
+              trailingIcon: Icons.event_repeat_rounded,
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RescheduleScreen(),
+                  ),
+                );
+              },
+            ),
+          ],
         ],
       ),
     );
   }
 
-  Color _statusColor(String status, bool isDark) {
-    switch (status.toLowerCase()) {
+  StatusTone _tone(String status) {
+    switch (status) {
       case 'confirmed':
-        return isDark ? Colors.green[400]! : const Color(0xFF16A34A);
+        return StatusTone.success;
       case 'pending':
       case 'pending_reschedule':
-        return isDark ? Colors.orange[300]! : Colors.orange;
       case 'pending_sync':
-        return isDark ? Colors.amber[300]! : Colors.amber[700]!;
+        return StatusTone.warning;
       case 'cancelled':
-        return isDark ? Colors.red[300]! : Colors.red;
+        return StatusTone.error;
       default:
-        return isDark ? Colors.purple[300]! : Colors.purple;
+        return StatusTone.neutral;
     }
   }
 
-  Color _cardAccentColor(String? status) {
-    switch (status?.toLowerCase()) {
+  String _statusLabel(String status) {
+    switch (status) {
       case 'confirmed':
-        return Colors.green;
-      case 'pending_reschedule':
-        return Colors.orange;
+        return 'Confirmed';
+      case 'pending':
       case 'pending_sync':
-        return Colors.amber;
-      default:
-        return Colors.green;
-    }
-  }
-
-  Color _headerBgColor(String? status, bool isDark) {
-    final accent = _cardAccentColor(status);
-    return accent.withValues(alpha: isDark ? 0.1 : 0.05);
-  }
-
-  List<Color> _headerGradient(String? status) {
-    switch (status?.toLowerCase()) {
-      case 'confirmed':
-        return [const Color(0xFF16A34A), const Color(0xFF22C55E)];
+        return 'Pending';
       case 'pending_reschedule':
-        return [Colors.orange[700]!, Colors.orange[400]!];
-      case 'pending_sync':
-        return [Colors.amber[700]!, Colors.amber[500]!];
+        return 'Needs a new time';
+      case 'cancelled':
+        return 'Cancelled';
       default:
-        return [const Color(0xFF16A34A), const Color(0xFF22C55E)];
+        final words = status.replaceAll('_', ' ').trim();
+        return words.isEmpty
+            ? 'Booked'
+            : words[0].toUpperCase() + words.substring(1);
     }
   }
 
   IconData _headerIcon(String? status) {
-    switch (status?.toLowerCase()) {
-      case 'confirmed':
-        return Icons.check_circle_rounded;
+    switch (status) {
       case 'pending_reschedule':
-        return Icons.schedule_rounded;
+        return Icons.event_busy_rounded;
       case 'pending_sync':
-        return Icons.cloud_off_rounded;
+        return Icons.hourglass_top_rounded;
       default:
-        return Icons.check_circle_rounded;
+        return Icons.event_available_rounded;
     }
   }
 
   String _headerTitle(String? status) {
-    switch (status?.toLowerCase()) {
+    switch (status) {
       case 'confirmed':
-        return 'Booking Confirmed';
+        return 'Booking confirmed';
       case 'pending_reschedule':
-        return 'Scheduling Conflict';
+        return 'That time is not available';
       case 'pending_sync':
-        return 'Booking Pending — Local Fallback';
+        return 'Booking received';
       default:
         return 'Booking';
     }
   }
 
-  Widget _infoRow(BuildContext context, IconData icon, String label, String value) {
-    final theme = Theme.of(context);
+  Widget _infoRow(
+    BuildContext context,
+    IconData icon,
+    String label,
+    String value,
+  ) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 14, color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
-        const SizedBox(width: 8),
+        Icon(icon, size: 16, color: c.textMuted),
+        const SizedBox(width: AppSpacing.xs),
         SizedBox(
-          width: 70,
+          width: 56,
           child: Text(
             label,
-            style: GoogleFonts.dmSans(
-                fontSize: 12, color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
+            style: text.bodyMedium!.copyWith(color: c.textMuted),
           ),
         ),
-        Expanded(
-          child: Text(
-            value,
-            style: GoogleFonts.dmSans(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: theme.colorScheme.onSurface,
-            ),
-            softWrap: true,
-            overflow: TextOverflow.visible,
-          ),
-        ),
+        Expanded(child: Text(value, style: text.labelLarge)),
       ],
     );
   }

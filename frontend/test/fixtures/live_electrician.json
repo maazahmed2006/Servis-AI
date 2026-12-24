@@ -1,0 +1,963 @@
+{
+ "status": "awaiting_booking_confirmation",
+ "fallback_response": null,
+ "completion_evidence": null,
+ "cancellation_fallback": null,
+ "payment_fallback": null,
+ "request_understanding": {
+  "service_type": "Electrician",
+  "issue_description": "need an electrician",
+  "location": "Bahria Town Phase 8",
+  "datetime_preference": null,
+  "urgency": "unknown",
+  "language_detected": "english",
+  "confidence": 0.95,
+  "missing_fields": [],
+  "clarification_question": null,
+  "category": "home_service",
+  "search_item": "electrician",
+  "resolved_location": {
+   "label": "Phase 8 Bahria Town, Rawalpindi",
+   "precision": "exact",
+   "note": null,
+   "lat": 33.4786425,
+   "lng": 73.07889569999999
+  }
+ },
+ "selected_provider": {
+  "name": "MES'S Electric Services Expert Electrician & Solar Installer",
+  "address": "Texi Stand Stara market near tehzeb baker phace 7 Rawalpindi Islamabad A, Islamabad, 44000",
+  "rating": 4.9,
+  "distance_km": 11.17,
+  "matching_score": 0.714,
+  "source": "google_places",
+  "rating_estimated": false,
+  "metrics_estimated": false,
+  "category_label": "Electrician",
+  "match_reason": "Listed as an electrician. Rated 4.9 from 130 reviews, 11.2 km by road (about 14 min drive), open now.",
+  "distance_type": "road",
+  "travel_time_min": 14,
+  "rating_verified": true,
+  "phone": "0302 5712302",
+  "place_id": "ChIJM5K6xjXt3zgRJ6O6uFIcuFE",
+  "rating_count": 130,
+  "phone_international": "+92 302 5712302",
+  "website": "https://www.facebook.com/profile.php?id=100064174268795",
+  "maps_url": "https://maps.google.com/?cid=5888487654399058727&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "menu_url": null,
+  "open_now": true,
+  "hours_today": "Tuesday: Open 24 hours",
+  "opening_hours": [
+   "Monday: Open 24 hours",
+   "Tuesday: Open 24 hours",
+   "Wednesday: Open 24 hours",
+   "Thursday: Open 24 hours",
+   "Friday: Open 24 hours",
+   "Saturday: Open 24 hours",
+   "Sunday: Open 24 hours"
+  ],
+  "price_level": null,
+  "price_range": null,
+  "services": [],
+  "summary": null
+ },
+ "top_matches": [
+  {
+   "name": "MES'S Electric Services Expert Electrician & Solar Installer",
+   "rating": 4.9,
+   "distance_km": 11.17,
+   "matching_score": 0.714,
+   "address": "Texi Stand Stara market near tehzeb baker phace 7 Rawalpindi Islamabad A, Islamabad, 44000",
+   "matching_scores": {
+    "rating_score": 0.89,
+    "review_score": 0.71,
+    "distance_score": 0.26,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 4.9 from 130 reviews, 11.2 km by road (about 14 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 14,
+   "rating_verified": true,
+   "phone": "0302 5712302",
+   "place_id": "ChIJM5K6xjXt3zgRJ6O6uFIcuFE",
+   "rating_count": 130,
+   "phone_international": "+92 302 5712302",
+   "website": "https://www.facebook.com/profile.php?id=100064174268795",
+   "maps_url": "https://maps.google.com/?cid=5888487654399058727&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Electrition Usama",
+   "rating": 4.8,
+   "distance_km": 3.54,
+   "matching_score": 0.771,
+   "address": "Overseas 5 market, 5 Overseas, near Dua chowk, Bahria Greens Sector 5 Bahria Greens, Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.67,
+    "review_score": 0.4,
+    "distance_score": 0.76,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 4.8 from 15 reviews, 3.5 km by road (about 5 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 5,
+   "rating_verified": true,
+   "phone": "0340 5425546",
+   "place_id": "ChIJEzsNOcaN3zgRyy23tl5_s7c",
+   "rating_count": 15,
+   "phone_international": "+92 340 5425546",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=13237063774541131211&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 8:00 AM – 8:00 PM",
+   "opening_hours": [
+    "Monday: 8:00 AM – 8:00 PM",
+    "Tuesday: 8:00 AM – 8:00 PM",
+    "Wednesday: 8:00 AM – 8:00 PM",
+    "Thursday: 8:00 AM – 8:00 PM",
+    "Friday: 8:00 AM – 8:00 PM",
+    "Saturday: 8:00 AM – 8:00 PM",
+    "Sunday: 8:00 AM – 8:00 PM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Bahria electrician and plumber",
+   "rating": 5.0,
+   "distance_km": 6.24,
+   "matching_score": 0.739,
+   "address": "Bahria town phase 8 Phase 8, Bahria Safari Valley Sector E Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.74,
+    "review_score": 0.43,
+    "distance_score": 0.58,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 5.0 from 18 reviews, 6.2 km by road (about 9 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 9,
+   "rating_verified": true,
+   "phone": "0325 6203080",
+   "place_id": "ChIJI-aIounz3zgR5i2ElGnVNwY",
+   "rating_count": 18,
+   "phone_international": "+92 325 6203080",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=448061337386626534&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: 12:00 AM – 11:00 PM",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Dani Electrician",
+   "rating": 4.9,
+   "distance_km": 6.25,
+   "matching_score": 0.737,
+   "address": "8 Street 33, Phase Rafi Block Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.73,
+    "review_score": 0.44,
+    "distance_score": 0.58,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 4.9 from 20 reviews, 6.2 km by road (about 9 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 9,
+   "rating_verified": true,
+   "phone": "0345 5403018",
+   "place_id": "ChIJSRLaWADz3zgRJGzs8leU37g",
+   "rating_count": 20,
+   "phone_international": "+92 345 5403018",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=13321529328243862564&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Uk brothers electrician",
+   "rating": 5.0,
+   "distance_km": 10.97,
+   "matching_score": 0.707,
+   "address": "GT road swan camp Bahria, &, town, DHA, Islamabad",
+   "matching_scores": {
+    "rating_score": 0.89,
+    "review_score": 0.61,
+    "distance_score": 0.27,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 5.0 from 67 reviews, 11 km by road (about 14 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 14,
+   "rating_verified": true,
+   "phone": "0334 5273150",
+   "place_id": "ChIJs53inRDt3zgRlesDZ72LSdE",
+   "rating_count": 67,
+   "phone_international": "+92 334 5273150",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=15080738472820206485&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 8:00 AM – 10:00 PM",
+   "opening_hours": [
+    "Monday: 8:00 AM – 10:00 PM",
+    "Tuesday: 8:00 AM – 10:00 PM",
+    "Wednesday: 8:00 AM – 10:00 PM",
+    "Thursday: 8:00 AM – 10:00 PM",
+    "Friday: 8:00 AM – 10:00 PM",
+    "Saturday: 8:00 AM – 10:00 PM",
+    "Sunday: 8:00 AM – 10:00 PM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "M FAIZAN ELECTRIC SERVICE",
+   "rating": 4.8,
+   "distance_km": 7.29,
+   "matching_score": 0.706,
+   "address": "Sector F DHA Phase 1, Islamabad, 44000",
+   "matching_scores": {
+    "rating_score": 0.69,
+    "review_score": 0.43,
+    "distance_score": 0.51,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 4.8 from 19 reviews, 7.3 km by road (about 9 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 9,
+   "rating_verified": true,
+   "phone": "0311 1514703",
+   "place_id": "ChIJ-926DG6RJw4RsBZu6N0K9wQ",
+   "rating_count": 19,
+   "phone_international": "+92 311 1514703",
+   "website": "https://wa.me/923111514703",
+   "maps_url": "https://maps.google.com/?cid=357766643602822832&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Zeeshan electric repairing and plumbing works electrician",
+   "rating": 5.0,
+   "distance_km": 3.92,
+   "matching_score": 0.701,
+   "address": "Awami Villas 3, exit, Phase 8 Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.55,
+    "review_score": 0.16,
+    "distance_score": 0.74,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 5.0 from 2 reviews, 3.9 km by road (about 8 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 8,
+   "rating_verified": true,
+   "phone": "0329 5078488",
+   "place_id": "ChIJ0-hUcgCN3zgR0rII9O56C1Y",
+   "rating_count": 2,
+   "phone_international": "+92 329 5078488",
+   "website": "https://wa.me/03105425380",
+   "maps_url": "https://maps.google.com/?cid=6200184478720635602&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Decent electricion",
+   "rating": null,
+   "distance_km": 0.0,
+   "matching_score": 0.675,
+   "address": "Bahria town phase 8 Bahria, town, 8 Phase, Phase 8 Bahria Town, Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.25,
+    "review_score": 0.0,
+    "distance_score": 1.0,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. No ratings yet, less than 0.1 km by road (about 1 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 1,
+   "rating_verified": false,
+   "phone": "0334 5870965",
+   "place_id": "ChIJxawoQmeN3zgR3Hyx3BTNrQI",
+   "rating_count": null,
+   "phone_international": "+92 334 5870965",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=193035848532458716&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Sunny Electrician",
+   "rating": 4.9,
+   "distance_km": 11.44,
+   "matching_score": 0.673,
+   "address": "Floor, Shop No. 3, Al-Haramain Plaza, GT Rd, near National CNG, Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.82,
+    "review_score": 0.56,
+    "distance_score": 0.24,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 4.9 from 48 reviews, 11.4 km by road (about 13 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 13,
+   "rating_verified": true,
+   "phone": "0305 8257908",
+   "place_id": "ChIJpwuxNbXt3zgRh8VZQ1DPJ64",
+   "rating_count": 48,
+   "phone_international": "+92 305 8257908",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=12549226830325466503&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": "Moderate",
+   "price_range": "Rs 1-2,000",
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Electric repair shop Electrician work",
+   "rating": 5.0,
+   "distance_km": 5.42,
+   "matching_score": 0.671,
+   "address": "Phase 8 Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.55,
+    "review_score": 0.16,
+    "distance_score": 0.64,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Electrician",
+   "match_reason": "Listed as an electrician. Rated 5.0 from 2 reviews, 5.4 km by road (about 10 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 10,
+   "rating_verified": true,
+   "phone": "0329 5078488",
+   "place_id": "ChIJZ9ICud2N3zgRMWsw9a17MlQ",
+   "rating_count": 2,
+   "phone_international": "+92 329 5078488",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=6067047635094629169&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  }
+ ],
+ "matching_reason": "Rated 4.9 from 130 reviews, 11.2 km by road and open now.",
+ "recommendations": {
+  "best_match_id": "ChIJM5K6xjXt3zgRJ6O6uFIcuFE",
+  "best_match_reason": "Rated 4.9 from 130 reviews, 11.2 km by road and open now.",
+  "order_best": [
+   "ChIJM5K6xjXt3zgRJ6O6uFIcuFE",
+   "ChIJEzsNOcaN3zgRyy23tl5_s7c",
+   "ChIJI-aIounz3zgR5i2ElGnVNwY",
+   "ChIJSRLaWADz3zgRJGzs8leU37g",
+   "ChIJs53inRDt3zgRlesDZ72LSdE",
+   "ChIJ-926DG6RJw4RsBZu6N0K9wQ",
+   "ChIJ0-hUcgCN3zgR0rII9O56C1Y",
+   "ChIJxawoQmeN3zgR3Hyx3BTNrQI",
+   "ChIJpwuxNbXt3zgRh8VZQ1DPJ64",
+   "ChIJZ9ICud2N3zgRMWsw9a17MlQ"
+  ],
+  "order_distance": [
+   "ChIJxawoQmeN3zgR3Hyx3BTNrQI",
+   "ChIJEzsNOcaN3zgRyy23tl5_s7c",
+   "ChIJ0-hUcgCN3zgR0rII9O56C1Y",
+   "ChIJZ9ICud2N3zgRMWsw9a17MlQ",
+   "ChIJI-aIounz3zgR5i2ElGnVNwY",
+   "ChIJSRLaWADz3zgRJGzs8leU37g",
+   "ChIJ-926DG6RJw4RsBZu6N0K9wQ",
+   "ChIJs53inRDt3zgRlesDZ72LSdE",
+   "ChIJM5K6xjXt3zgRJ6O6uFIcuFE",
+   "ChIJpwuxNbXt3zgRh8VZQ1DPJ64"
+  ],
+  "order_rating": [
+   "ChIJM5K6xjXt3zgRJ6O6uFIcuFE",
+   "ChIJs53inRDt3zgRlesDZ72LSdE",
+   "ChIJpwuxNbXt3zgRh8VZQ1DPJ64",
+   "ChIJI-aIounz3zgR5i2ElGnVNwY",
+   "ChIJSRLaWADz3zgRJGzs8leU37g",
+   "ChIJ-926DG6RJw4RsBZu6N0K9wQ",
+   "ChIJEzsNOcaN3zgRyy23tl5_s7c",
+   "ChIJ0-hUcgCN3zgR0rII9O56C1Y",
+   "ChIJZ9ICud2N3zgRMWsw9a17MlQ",
+   "ChIJxawoQmeN3zgR3Hyx3BTNrQI"
+  ],
+  "attribution": "Google"
+ },
+ "pricing": {
+  "price": 835,
+  "currency": "PKR",
+  "range": {
+   "min": 752,
+   "max": 960,
+   "currency": "PKR"
+  },
+  "summary": "Estimated price is Rs 835. This includes Rs 500 base visit fee, Rs 335 travel fee for 11.17 km, 1.0x urgency multiplier, 1.0x complexity multiplier. This is an estimate based on typical local rates, not a quote from the provider.",
+  "breakdown": {
+   "base_rate": 500,
+   "distance_km": 11.17,
+   "per_km_rate": 30,
+   "travel_fee": 335,
+   "urgency": "unknown",
+   "urgency_multiplier": 1.0,
+   "job_complexity": "unknown",
+   "complexity_multiplier": 1.0,
+   "budget_sensitivity": "unknown",
+   "budget_discount": 0,
+   "negotiation_allowed": false,
+   "subtotal_before_multiplier": 835,
+   "subtotal_after_multiplier": 835,
+   "final_price": 835,
+   "min_estimate": 752,
+   "max_estimate": 960,
+   "currency": "PKR",
+   "rates_basis": "typical_local_rates"
+  }
+ },
+ "booking": null,
+ "lifecycle": null,
+ "agent_trace": [
+  {
+   "step": "intent",
+   "tool_called": "openai/gpt-oss-120b",
+   "duration_ms": 16086,
+   "summary": null,
+   "input": {
+    "message": "I need an electrician in Bahria Town Phase 8"
+   },
+   "output": {
+    "category": "home_service",
+    "search_item": "electrician",
+    "service_type": "Electrician",
+    "issue_description": "need an electrician",
+    "location": "Bahria Town Phase 8",
+    "city": null,
+    "datetime_preference": null,
+    "urgency": "unknown",
+    "budget_sensitivity": "unknown",
+    "job_complexity": "unknown",
+    "constraints": [],
+    "user_preferences": [],
+    "language_detected": "english",
+    "missing_fields": [],
+    "confidence": 0.95,
+    "clarification_question": null
+   }
+  },
+  {
+   "step": "discovery",
+   "tool_called": "google_places_text_search + osrm_route_table",
+   "duration_ms": 811,
+   "summary": "providers_found",
+   "input": {
+    "service_type": "Electrician",
+    "search_item": "electrician",
+    "category": "home_service",
+    "location": "Bahria Town Phase 8",
+    "city": null
+   },
+   "output": {
+    "status": "providers_found",
+    "providers_count": 20,
+    "source": "google_places",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "request_category": "home_service",
+    "item_spec": {
+     "key": "electrician",
+     "label": "Electrician",
+     "plural": "electricians"
+    },
+    "resolved_location": {
+     "label": "Phase 8 Bahria Town, Rawalpindi",
+     "precision": "exact",
+     "note": null,
+     "lat": 33.4786425,
+     "lng": 73.07889569999999,
+     "matched_part": "Bahria Town Phase 8",
+     "missing_parts": [],
+     "query": "Bahria Town Phase 8",
+     "place_id": "ChIJHw9ee8zy3zgR6wOTMpdNk6A"
+    },
+    "search": {
+     "stats": {
+      "google_requests": 0,
+      "cache_hits": [
+       "location:bahria town phase 8",
+       "search:electrician|33.479|73.079"
+      ]
+     },
+     "text_query": "electrician",
+     "radius_m": 10000,
+     "places_returned": 20,
+     "skipped_closed": [],
+     "skipped_far": [],
+     "routing": "road"
+    },
+    "providers": [
+     {
+      "name": "Saif Electrician",
+      "distance_km": 17.42,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Decent electricion",
+      "distance_km": 0.0,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Bahria electrician and plumber",
+      "distance_km": 6.24,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Dani Electrician",
+      "distance_km": 6.25,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "MES'S Electric Services Expert Electrician & Solar Installer",
+      "distance_km": 11.17,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Uk brothers electrician",
+      "distance_km": 10.97,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Zeeshan electric repairing and plumbing works electrician",
+      "distance_km": 3.92,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Waseem Electrician Services at Home Bahria Town",
+      "distance_km": 11.46,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Sunny Electrician",
+      "distance_km": 11.44,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Electrition Usama",
+      "distance_km": 3.54,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Hassan Electrician",
+      "distance_km": 17.36,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Ismail Electrician services",
+      "distance_km": 22.75,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Talha Electrician",
+      "distance_km": 17.12,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Yasir Electrician Ac technician plumbing work",
+      "distance_km": 17.48,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Abid Multi Solution",
+      "distance_km": 18.64,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "MM.Zafar Electrical and plumbing works",
+      "distance_km": 20.88,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Electric repair shop Electrician work",
+      "distance_km": 5.42,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Bilal Electric Sanitary Store and Repairing center in Gulraiz Rawalpindi",
+      "distance_km": 14.58,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Waqas Electric & Cooling Center",
+      "distance_km": 20.37,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "M FAIZAN ELECTRIC SERVICE",
+      "distance_km": 7.29,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "matching",
+   "tool_called": "recommendation_agent (openai/gpt-oss-120b) + type_safety_net + bayesian_rating_order",
+   "duration_ms": 27060,
+   "summary": "Rated 4.9 from 130 reviews, 11.2 km by road and open now.",
+   "input": {
+    "providers_count": 20
+   },
+   "output": {
+    "status": "provider_selected",
+    "selected_provider": "MES'S Electric Services Expert Electrician & Solar Installer",
+    "matching_score": 0.714,
+    "decision_factors": [
+     "relevance",
+     "rating",
+     "review_count",
+     "distance",
+     "open_now"
+    ],
+    "summary": "Rated 4.9 from 130 reviews, 11.2 km by road and open now.",
+    "recommendation": {
+     "method": "llm",
+     "model": "openai/gpt-oss-120b",
+     "llm_error": null,
+     "reason_source": "llm",
+     "best_override": null,
+     "candidates": 20,
+     "relevant": 20,
+     "rejected": [],
+     "duration_ms": 27060
+    },
+    "orders": {
+     "order_best": [
+      "MES'S Electric Services Expert Electrician & Solar Installer",
+      "Electrition Usama",
+      "Bahria electrician and plumber",
+      "Dani Electrician",
+      "Uk brothers electrician",
+      "M FAIZAN ELECTRIC SERVICE",
+      "Zeeshan electric repairing and plumbing works electrician",
+      "Decent electricion",
+      "Sunny Electrician",
+      "Electric repair shop Electrician work"
+     ],
+     "order_distance": [
+      "Decent electricion",
+      "Electrition Usama",
+      "Zeeshan electric repairing and plumbing works electrician",
+      "Electric repair shop Electrician work",
+      "Bahria electrician and plumber",
+      "Dani Electrician",
+      "M FAIZAN ELECTRIC SERVICE",
+      "Uk brothers electrician",
+      "MES'S Electric Services Expert Electrician & Solar Installer",
+      "Sunny Electrician"
+     ],
+     "order_rating": [
+      "MES'S Electric Services Expert Electrician & Solar Installer",
+      "Uk brothers electrician",
+      "Sunny Electrician",
+      "Bahria electrician and plumber",
+      "Dani Electrician",
+      "M FAIZAN ELECTRIC SERVICE",
+      "Electrition Usama",
+      "Zeeshan electric repairing and plumbing works electrician",
+      "Electric repair shop Electrician work",
+      "Decent electricion"
+     ]
+    }
+   }
+  },
+  {
+   "step": "pricing",
+   "tool_called": "adk_pricing_agent + calculate_service_price_tool",
+   "duration_ms": 1,
+   "summary": "Estimated price is Rs 835. This includes Rs 500 base visit fee, Rs 335 travel fee for 11.17 km, 1.0x urgency multiplier, 1.0x complexity multiplier. This is an estimate based on typical local rates, not a quote from the provider.",
+   "input": {
+    "provider": "MES'S Electric Services Expert Electrician & Solar Installer"
+   },
+   "output": {
+    "status": "price_calculated",
+    "provider_name": "MES'S Electric Services Expert Electrician & Solar Installer",
+    "price": 835,
+    "price_range": {
+     "min": 752,
+     "max": 960,
+     "currency": "PKR"
+    },
+    "decision_factors": [
+     "provider_base_rate",
+     "distance",
+     "travel_fee",
+     "urgency",
+     "job_complexity",
+     "budget_sensitivity",
+     "negotiation_allowed"
+    ],
+    "summary": "Estimated price is Rs 835. This includes Rs 500 base visit fee, Rs 335 travel fee for 11.17 km, 1.0x urgency multiplier, 1.0x complexity multiplier. This is an estimate based on typical local rates, not a quote from the provider."
+   }
+  }
+ ]
+}

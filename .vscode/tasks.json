@@ -1,0 +1,23 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // Workaround: Flutter's Android build breaks on the second run
+            // when the project path contains a space ("Hamza 2"). It reads
+            // its own dependency list back as C:\Users\Hamza\ 2\..., which
+            // collides with the file C:\Users\Hamza. Deleting the list before
+            // each run avoids it. Not needed if the project is moved to a
+            // path without spaces.
+            "label": "clear-android-depfile",
+            "type": "process",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-Command",
+                "Remove-Item -LiteralPath '${workspaceFolder}\\frontend\\build\\app\\intermediates\\flutter\\debug\\flutter_build.d' -ErrorAction SilentlyContinue"
+            ],
+            "presentation": { "reveal": "silent" },
+            "problemMatcher": []
+        }
+    ]
+}

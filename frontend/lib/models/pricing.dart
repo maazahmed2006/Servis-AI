@@ -1,5 +1,8 @@
 class Pricing {
   final num? price;
+
+  /// ISO 4217 code from the response, e.g. "PKR". Null when not sent; the
+  /// app never assumes one.
   final String? currency;
   final Map<String, dynamic>? range;
   final String? summary;
@@ -16,7 +19,10 @@ class Pricing {
   factory Pricing.fromJson(Map<String, dynamic> json) {
     return Pricing(
       price: json['price'],
-      currency: json['currency'],
+      currency: json['currency'] is String &&
+              (json['currency'] as String).trim().isNotEmpty
+          ? (json['currency'] as String).trim()
+          : null,
       range: json['range'],
       summary: json['summary'],
       breakdown: json['breakdown'],

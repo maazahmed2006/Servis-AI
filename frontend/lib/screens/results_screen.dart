@@ -1,19 +1,166 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
+
+import '../design/design.dart';
+import '../models/orchestration_response.dart';
+import '../models/provider.dart';
+import '../providers/location_provider.dart';
 import '../providers/orchestration_provider.dart';
-import '../themepage.dart';
+import '../widgets/agent_stages.dart';
+import '../widgets/booking_card.dart';
+import '../widgets/completion_evidence_card.dart';
+import '../widgets/current_location.dart';
+import '../widgets/lifecycle_timeline.dart';
+import '../widgets/notifications_card.dart';
+import '../widgets/pricing_card.dart';
+import '../widgets/provider_feed_card.dart';
 import '../widgets/request_understanding_card.dart';
 import '../widgets/selected_provider_card.dart';
 import '../widgets/top_matches_list.dart';
-import '../widgets/pricing_card.dart';
-import '../widgets/booking_card.dart';
-import '../widgets/lifecycle_timeline.dart';
-import '../widgets/notifications_card.dart';
-import '../widgets/completion_evidence_card.dart';
-import '../widgets/provider_feed_card.dart';
-import 'agent_trace_screen.dart';
 import 'feedback_screen.dart';
+
+/// Value the results screen pops with. [focusPrompt] asks the request
+/// screen to focus the prompt so the user can type a location.
+enum ResultsExit { focusPrompt }
+
+/// Top pick plus the remaining results, in rank order, without duplicates.
+class RankedResults {
+  const RankedResults(this.topPick, this.others);
+
+  final ProviderListing? topPick;
+  final List<ProviderListing> others;
+
+  bool get isEmpty => topPick == null;
+  int get count => topPick == null ? 0 : 1 + others.length;
+
+  /// `top_matches` lists every result and its first item is the selected
+  /// provider, so the selected provider is removed from the list once.
+  factory RankedResults.from(OrchestrationResponse d) {
+    final matches = <ProviderListing>[...?d.topMatches];
+    final ProviderListing? top =
+        d.selectedProvider ?? (matches.isEmpty ? null : matches.first);
+    if (top == null) return const RankedResults(null, []);
+    final index = matches.indexWhere((m) => sameListing(m, top));
+    if (index >= 0) matches.removeAt(index);
+    return RankedResults(top, matches);
+  }
+}
+
+/// True when [a] and [b] describe the same place. Uses `place_id` when both
+/// have one, else the name and address.
+bool sameListing(ProviderListing a, ProviderListing b) {
+  if (identical(a, b)) return true;
+  if (a.placeId != null && b.placeId != null) return a.placeId == b.placeId;
+  return a.name == b.name &&
+      (a.address == null || b.address == null || a.address == b.address);
+}
+
+enum ResultsTab { best, nearest, topRated }
+
+/// Results arranged by `recommendations`: the best match plus the three
+/// orders. Unknown place_ids are skipped.
+class RecommendedResults {
+  const RecommendedResults({
+    required this.best,
+    required this.reason,
+    required this.others,
+    required this.nearest,
+    required this.topRated,
+    required this.attribution,
+  });
+
+  final ProviderListing best;
+  final String? reason;
+
+  /// `order_best` without [best].
+  final List<ProviderListing> others;
+
+  /// `order_distance`, including [best].
+  final List<ProviderListing> nearest;
+
+  /// `order_rating`, including [best].
+  final List<ProviderListing> topRated;
+  final String? attribution;
+
+  bool isBest(ProviderListing p) => sameListing(p, best);
+
+  /// Number of distinct places across the card and all three lists.
+  int get count {
+    final all = <ProviderListing>[best];
+    for (final p in [...others, ...nearest, ...topRated]) {
+      if (!all.any((q) => sameListing(p, q))) all.add(p);
+    }
+    return all.length;
+  }
+
+  List<ProviderListing> listFor(ResultsTab tab) => switch (tab) {
+    ResultsTab.best => others,
+    ResultsTab.nearest => nearest,
+    ResultsTab.topRated => topRated,
+  };
+
+  /// Null when the response has no `recommendations` or no usable result.
+  static RecommendedResults? from(OrchestrationResponse d) {
+    final rec = d.recommendations;
+    if (rec == null) return null;
+
+    final matches = <ProviderListing>[...?d.topMatches];
+    final selected = d.selectedProvider;
+    final byId = <String, ProviderListing>{};
+    for (final m in matches) {
+      final id = m.placeId;
+      if (id != null) byId.putIfAbsent(id, () => m);
+    }
+    // The selected provider is the same place as its top_matches entry.
+    if (selected?.placeId != null) byId[selected!.placeId!] = selected;
+
+    List<ProviderListing> resolve(List<String> ids) {
+      final out = <ProviderListing>[];
+      for (final id in ids) {
+        final p = byId[id];
+        if (p != null && !out.any((q) => sameListing(p, q))) out.add(p);
+      }
+      return out;
+    }
+
+    final orderBest = resolve(rec.orderBest);
+    final best =
+        byId[rec.bestMatchId] ??
+        selected ??
+        (orderBest.isNotEmpty ? orderBest.first : null) ??
+        (matches.isNotEmpty ? matches.first : null);
+    if (best == null) return null;
+
+    final ranked = orderBest.isNotEmpty ? orderBest : matches;
+    return RecommendedResults(
+      best: best,
+      reason: rec.bestMatchReason ?? best.matchReason ?? d.matchingReason,
+      others: ranked.where((p) => !sameListing(p, best)).toList(),
+      nearest: resolve(rec.orderDistance),
+      topRated: resolve(rec.orderRating),
+      attribution: rec.attribution,
+    );
+  }
+}
+
+/// True when the response carries any of the newer user-facing fields.
+bool _hasNewFields(OrchestrationResponse d) {
+  final ru = d.requestUnderstanding;
+  if (ru?.category != null ||
+      ru?.searchItem != null ||
+      ru?.resolvedLocation != null) {
+    return true;
+  }
+  bool has(ProviderListing p) =>
+      p.matchReason != null ||
+      p.categoryLabel != null ||
+      p.distanceType != null ||
+      p.ratingVerified != null;
+  return (d.selectedProvider != null && has(d.selectedProvider!)) ||
+      (d.topMatches ?? const <TopMatch>[]).any(has);
+}
 
 class ResultsScreen extends ConsumerStatefulWidget {
   const ResultsScreen({super.key});
@@ -25,26 +172,26 @@ class ResultsScreen extends ConsumerStatefulWidget {
 class _ResultsScreenState extends ConsumerState<ResultsScreen>
     with TickerProviderStateMixin {
   bool _bookingConfirmed = false;
+  ResultsTab _tab = ResultsTab.best;
   List<Map<String, dynamic>>? _providerNotifications;
-  late AnimationController _pulseController;
-  late Animation<double> _pulseAnim;
 
-  @override
-  void initState() {
-    super.initState();
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    )..repeat(reverse: true);
-    _pulseAnim = Tween<double>(begin: 0.85, end: 1.0).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
-  }
+  OverlayEntry? _toastEntry;
+  AnimationController? _toastController;
+  Timer? _toastTimer;
 
   @override
   void dispose() {
-    _pulseController.dispose();
+    _removeToast();
     super.dispose();
+  }
+
+  void _removeToast() {
+    _toastTimer?.cancel();
+    _toastTimer = null;
+    _toastEntry?.remove();
+    _toastEntry = null;
+    _toastController?.dispose();
+    _toastController = null;
   }
 
   void _extractProviderNotifications() {
@@ -60,62 +207,52 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
   }
 
   void _showTopNotification() {
-    late OverlayEntry overlayEntry;
-    final animController = AnimationController(
+    _removeToast();
+    final controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 400),
     );
-    final slideAnim = Tween<Offset>(
-      begin: const Offset(1.0, 0.0),
+    final slide = Tween<Offset>(
+      begin: const Offset(0, -1.5),
       end: Offset.zero,
-    ).animate(
-      CurvedAnimation(parent: animController, curve: Curves.easeOutCubic),
-    );
+    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeOutCubic));
 
-    overlayEntry = OverlayEntry(
+    final entry = OverlayEntry(
       builder: (ctx) {
+        final c = ctx.appColors;
+        final text = Theme.of(ctx).textTheme;
         return Positioned(
-          top: MediaQuery.of(ctx).padding.top + 12,
-          left: 16,
-          right: 16,
+          top: MediaQuery.of(ctx).padding.top + AppSpacing.sm,
+          left: AppSpacing.md,
+          right: AppSpacing.md,
           child: SlideTransition(
-            position: slideAnim,
-            child: Material(
-              color: Colors.transparent,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF7C3AED), Color(0xFF6D28D9)],
+            position: slide,
+            child: Semantics(
+              liveRegion: true,
+              child: Material(
+                color: c.textPrimary,
+                borderRadius: AppRadii.mdAll,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm + AppSpacing.xxs,
                   ),
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF7C3AED).withValues(alpha: 0.35),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(9),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.check_circle_rounded,
+                        color: c.background,
+                        size: 18,
                       ),
-                      child: const Icon(Icons.send_rounded, color: Colors.white, size: 16),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        'Provider notification has been sent!',
-                        style: GoogleFonts.dmSans(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          'The provider has been notified.',
+                          style: text.labelLarge!.copyWith(color: c.background),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -124,37 +261,44 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
       },
     );
 
-    Overlay.of(context).insert(overlayEntry);
-    animController.forward();
-
-    Future.delayed(const Duration(seconds: 3), () {
-      animController.reverse().then((_) {
-        overlayEntry.remove();
-        animController.dispose();
+    _toastController = controller;
+    _toastEntry = entry;
+    Overlay.of(context).insert(entry);
+    controller.forward();
+    _toastTimer = Timer(const Duration(seconds: 3), () {
+      if (_toastController != controller) return;
+      controller.reverse().then((_) {
+        if (_toastController == controller) _removeToast();
       });
     });
   }
 
   Future<void> _handleConfirmBooking() async {
-    final theme = Theme.of(context);
+    final c = context.appColors;
+    final name = ref
+        .read(orchestrationProvider)
+        .response
+        ?.selectedProvider
+        ?.name;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: theme.colorScheme.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('Confirm Booking', style: GoogleFonts.dmSans(fontWeight: FontWeight.bold, color: theme.colorScheme.onSurface)),
+        title: const Text('Confirm booking'),
         content: Text(
-          'Are you sure you want to confirm this booking? The provider will be notified and a slot will be scheduled.',
-          style: GoogleFonts.dmSans(color: theme.colorScheme.primary),
+          name == null
+              ? 'We will send your request to the provider and reserve a '
+                    'time slot.'
+              : 'We will send your request to $name and reserve a time slot.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('Cancel', style: GoogleFonts.dmSans(color: theme.colorScheme.onSurface.withValues(alpha: 0.6), fontWeight: FontWeight.w600)),
+            style: TextButton.styleFrom(foregroundColor: c.textPrimary),
+            child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text('Yes, Book', style: GoogleFonts.dmSans(color: const Color(0xFF16A34A), fontWeight: FontWeight.bold)),
+            child: const Text('Book now'),
           ),
         ],
       ),
@@ -174,645 +318,694 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
     }
   }
 
+  /// Back to the request screen, which keeps the typed request.
+  void _startNewSearch({bool focusPrompt = false}) {
+    ref.read(orchestrationProvider.notifier).reset();
+    Navigator.pop(context, focusPrompt ? ResultsExit.focusPrompt : null);
+  }
+
+  /// Back to the prompt with the cursor in it, to type a location.
+  void _typeLocation() => _startNewSearch(focusPrompt: true);
+
+  /// Response for which the "Location needed" dialog was already opened
+  /// automatically (current_location_unavailable), so it opens only once.
+  OrchestrationResponse? _unavailableDialogFor;
+
+  /// Ticks "Use my current location" and sends the same request again,
+  /// through the same checks as the request screen (Case E dialog).
+  Future<void> _retryWithCurrentLocation({
+    bool showUnavailableFirst = false,
+  }) async {
+    ref.read(useCurrentLocationProvider.notifier).set(true);
+    final position = await ensureCurrentLocation(
+      context,
+      ref,
+      onEnterManually: _typeLocation,
+      showUnavailableFirst: showUnavailableFirst,
+    );
+    if (position == null || !mounted) return;
+    await ref
+        .read(orchestrationProvider.notifier)
+        .resend(currentLocation: position);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final state = ref.watch(orchestrationProvider);
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isTablet = screenWidth > 600;
-    final horizontalPad = isTablet ? 32.0 : 16.0;
+    final text = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      body: Stack(
-        children: [
-          Positioned(
-            top: 0, left: 0, right: 0,
-            child: Container(
-              height: 260,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: isDark
-                      ? [
-                          theme.colorScheme.primary.withValues(alpha: 0.15),
-                          theme.scaffoldBackgroundColor,
-                        ]
-                      : [const Color(0xFFF3F0FF), Colors.white],
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: horizontalPad, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.8),
-                    border: Border(bottom: BorderSide(color: theme.dividerColor.withValues(alpha: 0.5))),
-                  ),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          ref.read(orchestrationProvider.notifier).reset();
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          width: 38, height: 38,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.surface,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: theme.dividerColor),
-                          ),
-                          child: Icon(Icons.arrow_back_ios_new_rounded, color: theme.colorScheme.primary, size: 16),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Text('Results', style: GoogleFonts.poppins(fontSize: 25, fontWeight: FontWeight.bold, color: theme.colorScheme.onSurface)),
-                      const Spacer(),
-                      if (state.response != null)
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(context, MaterialPageRoute(
-                              builder: (_) => AgentTraceScreen(traces: state.response!.agentTrace ?? []),
-                            ));
-                          },
-                          child: Container(
-                            width: 38, height: 38,
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.surface,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: theme.dividerColor),
-                            ),
-                            child: Icon(Icons.timeline_rounded, color: theme.colorScheme.primary, size: 18),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                Expanded(child: _buildBody(context, state, horizontalPad)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBody(BuildContext context, OrchestrationState state, double hPad) {
-    final theme = Theme.of(context);
-    if (state.isLoading) return _buildLoadingState(context);
-    if (state.error != null) return _buildErrorState(context, state.error!);
-
-    final data = state.response;
-    if (data == null) {
-      return Center(child: Text('No data available', style: GoogleFonts.dmSans(fontSize: 14, color: theme.colorScheme.secondary)));
-    }
-
-    String dataSource = 'Unknown';
-    bool isGoogleMapsData = false;
-    String? fallbackReason;
-    for (final trace in data.agentTrace ?? []) {
-      if (trace.step?.toLowerCase() == 'discovery') {
-        final tool = trace.toolCalled ?? '';
-        if (tool.contains('google_maps')) {
-          dataSource = 'Google Maps API (Live)';
-          isGoogleMapsData = true;
-        } else {
-          dataSource = 'Mock / Fallback Data';
-          if (trace.output is Map) {
-            fallbackReason = (trace.output as Map)['fallback_reason']?.toString();
-          }
-        }
-        break;
-      }
-    }
-
-    return ListView(
-      padding: EdgeInsets.symmetric(horizontal: hPad, vertical: 16),
-      children: [
-        if (data.status != null) _buildStatusBadge(context, data.status!),
-        _buildDataSourceBadge(context, dataSource, isGoogleMapsData, fallbackReason),
-
-        if (data.fallbackResponse != null)
-          _buildFallbackCard(context, data.fallbackResponse!),
-
-        if (data.paymentFallback != null)
-          _buildPaymentFallbackCard(context, data.paymentFallback!),
-
-        if (data.requestUnderstanding != null) ...[
-          RequestUnderstandingCard(data: data.requestUnderstanding!),
-          const SizedBox(height: 16),
-        ],
-        if (data.selectedProvider != null) ...[
-          SelectedProviderCard(provider: data.selectedProvider!),
-          const SizedBox(height: 16),
-        ],
-        if (data.topMatches != null && data.topMatches!.isNotEmpty) ...[
-          TopMatchesList(matches: data.topMatches!),
-          const SizedBox(height: 16),
-        ],
-        if (data.matchingReason != null) ...[
-          _buildMatchingReason(context, data.matchingReason!),
-          const SizedBox(height: 16),
-        ],
-        if (data.pricing != null) ...[
-          PricingCard(pricing: data.pricing!),
-          const SizedBox(height: 16),
-        ],
-
-        // Booking confirmation gate — hide when payment failed or already booked
-        if (data.selectedProvider != null && data.pricing != null && !_bookingConfirmed && data.booking == null && data.paymentFallback == null) ...[
-          _buildConfirmBookingCard(context, state.isBooking),
-          const SizedBox(height: 16),
-        ],
-
-        // Show booking details only after confirmation
-        if (data.booking != null && _bookingConfirmed) ...[
-          BookingCard(booking: data.booking!),
-          const SizedBox(height: 16),
-        ],
-
-        // Cancellation fallback card
-        if (data.cancellationFallback != null && _bookingConfirmed) ...[
-          _buildCancellationFallbackCard(context, data.cancellationFallback!),
-          const SizedBox(height: 16),
-        ],
-
-        if (data.lifecycle != null && _bookingConfirmed) ...[
-          LifecycleTimeline(lifecycle: data.lifecycle!),
-          const SizedBox(height: 16),
-        ],
-        if (data.booking?.notifications != null && _bookingConfirmed) ...[
-          NotificationsCard(notifications: data.booking!.notifications!),
-          const SizedBox(height: 16),
-        ],
-        if (_bookingConfirmed && _providerNotifications != null && _providerNotifications!.isNotEmpty) ...[
-          ProviderFeedCard(notifications: _providerNotifications!),
-          const SizedBox(height: 16),
-        ],
-        if (data.completionEvidence != null && _bookingConfirmed) ...[
-          CompletionEvidenceCard(evidence: data.completionEvidence!),
-          const SizedBox(height: 16),
-        ],
-
-        if (data.agentTrace != null && data.agentTrace!.isNotEmpty) ...[
-          _buildAgentTraceSummary(context, data.agentTrace!),
-          const SizedBox(height: 16),
-        ],
-
-        if (data.booking != null && _bookingConfirmed) _buildFeedbackButton(context),
-        const SizedBox(height: 30),
-      ],
-    );
-  }
-
-  // ─── Loading ──────────────────────────────────────────────
-  Widget _buildLoadingState(BuildContext context) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ScaleTransition(
-            scale: _pulseAnim,
-            child: Container(
-              width: 72, height: 72,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [theme.colorScheme.primary, theme.colorScheme.primary]),
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [BoxShadow(color: theme.colorScheme.primary.withValues(alpha: 0.3), blurRadius: 20, offset: Offset(0, 8))],
-              ),
-              child: Icon(Icons.smart_toy_outlined, color: theme.colorScheme.surface, size: 32),
-            ),
-          ),
-          const SizedBox(height: 24),
-          Text('AI agents are working...', style: GoogleFonts.dmSans(fontSize: 17, fontWeight: FontWeight.w600, color: theme.colorScheme.onSurface)),
-          const SizedBox(height: 10),
-          _buildPipelineSteps(context),
-          const SizedBox(height: 20),
-          SizedBox(
-            width: 160,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(minHeight: 4, backgroundColor: theme.dividerColor.withValues(alpha: 0.5), valueColor: AlwaysStoppedAnimation<Color>(theme.colorScheme.primary)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPipelineSteps(BuildContext context) {
-    final theme = Theme.of(context);
-    final steps = ['Intent', 'Discovery', 'Matching', 'Pricing'];
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 4,
-      children: steps.asMap().entries.map((entry) {
-        final isLast = entry.key == steps.length - 1;
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(entry.value, style: GoogleFonts.dmSans(fontSize: 11, color: theme.colorScheme.secondary, fontWeight: FontWeight.w500)),
-            if (!isLast)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
-                child: Icon(Icons.chevron_right_rounded, size: 14, color: theme.dividerColor),
-              ),
-          ],
-        );
-      }).toList(),
-    );
-  }
-
-  // ─── Error ────────────────────────────────────────────────
-  Widget _buildErrorState(BuildContext context, String error) {
-    final theme = Theme.of(context);
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(32),
+      body: SafeArea(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 72, height: 72,
-              decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(20)),
-              child: const Icon(Icons.error_outline_rounded, size: 36, color: Colors.red),
-            ),
-            const SizedBox(height: 20),
-            Text('Something went wrong', style: GoogleFonts.dmSans(fontSize: 18, fontWeight: FontWeight.w700, color: theme.colorScheme.onSurface)),
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
-              child: Text(error, textAlign: TextAlign.center, style: GoogleFonts.dmSans(fontSize: 12, color: Colors.red[700], height: 1.4)),
-            ),
-            const SizedBox(height: 20),
-            GestureDetector(
-              onTap: () => Navigator.pop(context),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: [theme.colorScheme.primary, theme.colorScheme.primary]),
-                  borderRadius: BorderRadius.circular(14),
+            ContentWidth(
+              child: SizedBox(
+                height: 64,
+                child: Row(
+                  children: [
+                    IconTileButton(
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: 'Back',
+                      onPressed: _startNewSearch,
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(child: Text('Results', style: text.titleLarge)),
+                  ],
                 ),
-                child: Text('Try Again', style: GoogleFonts.dmSans(fontSize: 14, fontWeight: FontWeight.w600, color: theme.colorScheme.surface)),
               ),
             ),
+            Expanded(child: _buildBody(context, state)),
           ],
         ),
       ),
     );
   }
 
-  // ─── Badges ───────────────────────────────────────────────
-  Widget _buildStatusBadge(BuildContext context, String status) {
-    final theme = Theme.of(context);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12), border: Border.all(color: theme.dividerColor)),
-      child: Row(
+  Widget _scroll(List<Widget> children) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.xl),
+      child: ContentWidth(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < children.length; i++) ...[
+              if (i > 0) const SizedBox(height: AppSpacing.md),
+              children[i],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBody(BuildContext context, OrchestrationState state) {
+    if (state.isLoading) return const AgentWorkingState();
+
+    final data = state.response;
+    if (data == null) {
+      if (state.error != null) return _buildErrorState(context, state.error!);
+      return _buildMessageState(
+        context,
+        icon: Icons.search_rounded,
+        title: 'Nothing to show yet',
+        message: 'Go back and describe what you need.',
+        actionLabel: 'Back to your request',
+      );
+    }
+
+    if (data.status == 'clarification_needed' ||
+        data.effectiveClarificationReason != null) {
+      return _scroll([_buildClarification(context, data)]);
+    }
+
+    final recommended = RecommendedResults.from(data);
+    final results = RankedResults.from(data);
+    final ru = data.requestUnderstanding;
+
+    if (recommended == null && results.isEmpty) {
+      return _scroll([
+        if (ru != null) RequestUnderstandingCard(data: ru),
+        _buildNoResults(context, data),
+      ]);
+    }
+
+    final category = ru?.category;
+    final bookingFailed =
+        state.error != null && !_bookingConfirmed && data.booking == null;
+
+    final Widget topCard;
+    final List<Widget> moreOptions;
+    final int count;
+    if (recommended != null) {
+      topCard = SelectedProviderCard(
+        key: const ValueKey('best-match-card'),
+        provider: recommended.best,
+        reason: recommended.reason,
+        category: category,
+        label: 'Best match',
+      );
+      moreOptions = _buildRecommendedLists(recommended, category);
+      count = recommended.count;
+    } else {
+      final top = results.topPick!;
+      topCard = SelectedProviderCard(
+        provider: top,
+        reason:
+            top.matchReason ??
+            (_hasNewFields(data) ? data.matchingReason : null),
+        category: category,
+      );
+      moreOptions = [
+        if (results.others.isNotEmpty) ...[
+          _SectionLabel('More options'),
+          TopMatchesList(matches: results.others, category: category),
+        ],
+      ];
+      count = results.count;
+    }
+
+    return _scroll([
+      if (ru != null) RequestUnderstandingCard(data: ru, resultCount: count),
+      if (data.fallbackResponse != null &&
+          data.fallbackResponse!['message'] != null)
+        _Notice(
+          icon: Icons.info_outline_rounded,
+          message: data.fallbackResponse!['message'].toString(),
+        ),
+      if (data.paymentFallback != null)
+        _buildPaymentFallbackCard(context, data.paymentFallback!),
+      topCard,
+
+      // Home-service booking flow for the selected provider, kept right
+      // under its card so it isn't buried below the other results.
+      if (data.pricing != null) PricingCard(pricing: data.pricing!),
+
+      if (bookingFailed && data.pricing != null)
+        const _Notice(
+          icon: Icons.error_outline_rounded,
+          tone: StatusTone.error,
+          title: "We couldn't complete the booking",
+          message: 'Please check your connection and try again.',
+        ),
+
+      // Booking confirmation gate: hidden when payment failed or booked.
+      if (data.selectedProvider != null &&
+          data.pricing != null &&
+          !_bookingConfirmed &&
+          data.booking == null &&
+          data.paymentFallback == null)
+        _buildConfirmBookingCard(context, state.isBooking),
+
+      // Booking details only after confirmation.
+      if (data.booking != null && _bookingConfirmed)
+        BookingCard(booking: data.booking!),
+      if (data.cancellationFallback != null && _bookingConfirmed)
+        _buildCancellationFallbackCard(context, data.cancellationFallback!),
+      if (data.lifecycle != null && _bookingConfirmed)
+        LifecycleTimeline(lifecycle: data.lifecycle!),
+      if (data.booking?.notifications != null && _bookingConfirmed)
+        NotificationsCard(notifications: data.booking!.notifications!),
+      if (_bookingConfirmed &&
+          _providerNotifications != null &&
+          _providerNotifications!.isNotEmpty)
+        ProviderFeedCard(notifications: _providerNotifications!),
+      if (data.completionEvidence != null && _bookingConfirmed)
+        CompletionEvidenceCard(evidence: data.completionEvidence!),
+      if (data.booking != null && _bookingConfirmed)
+        OutlinedButton.icon(
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const FeedbackScreen()),
+          ),
+          icon: const Icon(Icons.rate_review_outlined, size: 18),
+          label: const Text('Leave feedback'),
+        ),
+
+      ...moreOptions,
+
+      // Required by Google's terms when showing Places data without a map.
+      if (recommended?.attribution == 'Google')
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.xs),
+          child: Text(
+            'Ratings and business details from Google',
+            textAlign: TextAlign.center,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall!.copyWith(color: context.appColors.textMuted),
+          ),
+        ),
+    ]);
+  }
+
+  /// Segmented "Best match / Nearest / Top rated" lists. Tabs without any
+  /// result are hidden; with a single tab the list shows without tabs.
+  List<Widget> _buildRecommendedLists(
+    RecommendedResults r,
+    String? category,
+  ) {
+    const labels = {
+      ResultsTab.best: 'Best match',
+      ResultsTab.nearest: 'Nearest',
+      ResultsTab.topRated: 'Top rated',
+    };
+    final tabs = [
+      ResultsTab.best,
+      if (r.nearest.isNotEmpty) ResultsTab.nearest,
+      if (r.topRated.isNotEmpty) ResultsTab.topRated,
+    ];
+    if (r.count < 2) return const [];
+
+    final tab = tabs.contains(_tab) ? _tab : ResultsTab.best;
+    final list = r.listFor(tab);
+    final text = Theme.of(context).textTheme;
+
+    return [
+      if (tabs.length > 1)
+        SegmentedTabs<ResultsTab>(
+          segments: [for (final t in tabs) (t, labels[t]!)],
+          selected: tab,
+          onChanged: (t) => setState(() => _tab = t),
+        )
+      else
+        _SectionLabel('More options'),
+      if (list.isEmpty)
+        Text(
+          'No other options for this search.',
+          style: text.bodyMedium!.copyWith(color: context.appColors.textMuted),
+        )
+      else
+        TopMatchesList(
+          key: ValueKey('results-list-${tab.name}'),
+          matches: list,
+          category: category,
+          // The best match is already the card above in the Best match tab.
+          isBestMatch: tab == ResultsTab.best ? null : r.isBest,
+        ),
+    ];
+  }
+
+  // ─── Clarification ─────────────────────────────────────────
+  Widget _buildClarification(BuildContext context, OrchestrationResponse d) {
+    final text = Theme.of(context).textTheme;
+    final question = d.requestUnderstanding?.clarificationQuestion;
+    final reason = d.effectiveClarificationReason;
+
+    // Same as the request screen's Case E: open the "Location needed"
+    // dialog once for this answer.
+    if (reason == 'current_location_unavailable' &&
+        !identical(_unavailableDialogFor, d)) {
+      _unavailableDialogFor = d;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _retryWithCurrentLocation(showUnavailableFirst: true);
+      });
+    }
+
+    final String fallbackQuestion = switch (reason) {
+      'location_missing' =>
+        'Where do you need this? Type your area and city, or use your '
+            'current location.',
+      'location_ambiguous' =>
+        'We found more than one place with that name. Please add the area '
+            'and city.',
+      'current_location_unavailable' =>
+        "We couldn't use your current location. Try again, or type your "
+            'area and city.',
+      _ => 'Please add what you are looking for and your area.',
+    };
+    final offerCurrentLocation =
+        reason == 'location_missing' ||
+        reason == 'current_location_unavailable';
+    final isLocationReason =
+        offerCurrentLocation || reason == 'location_ambiguous';
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(Icons.info_outline_rounded, size: 16, color: theme.colorScheme.primary),
-          const SizedBox(width: 8),
-          Expanded(child: Text('Pipeline: $status', style: GoogleFonts.dmSans(fontSize: 13, fontWeight: FontWeight.w600, color: theme.colorScheme.onSurface))),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: IconTile(
+              icon: isLocationReason
+                  ? Icons.place_outlined
+                  : Icons.help_outline_rounded,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text('We need a little more detail', style: text.headlineSmall),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            (question == null || question.trim().isEmpty)
+                ? fallbackQuestion
+                : question,
+            style: text.bodyLarge,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          if (offerCurrentLocation) ...[
+            PillButton(
+              key: const ValueKey('clarification-use-current-location'),
+              label: 'Use my current location',
+              trailingIcon: Icons.my_location_rounded,
+              expand: true,
+              onPressed: () => _retryWithCurrentLocation(),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            OutlinedButton.icon(
+              key: const ValueKey('clarification-type-location'),
+              onPressed: _typeLocation,
+              icon: const Icon(Icons.edit_outlined, size: 18),
+              label: const Text('Type a location'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 48),
+              ),
+            ),
+          ] else
+            PillButton(
+              label: 'Edit request',
+              trailingIcon: Icons.edit_outlined,
+              expand: true,
+              onPressed: isLocationReason ? _typeLocation : _startNewSearch,
+            ),
         ],
       ),
     );
   }
 
-  Widget _buildDataSourceBadge(BuildContext context, String dataSource, bool isLive, [String? fallbackReason]) {
-    final theme = Theme.of(context);
-    final subtitle = isLive
-        ? 'Providers found via Google Maps Places + Geocoding APIs'
-        : fallbackReason != null
-            ? 'Maps failed: $fallbackReason — mock fallback used'
-            : 'Using pre-loaded mock providers (Maps API key missing or no results)';
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: isLive ? Colors.green.withValues(alpha: 0.06) : Colors.orange.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: isLive ? Colors.green.withValues(alpha: 0.25) : Colors.orange.withValues(alpha: 0.25)),
-      ),
-      child: Row(
+  // ─── No results / search unavailable ───────────────────────
+  Widget _buildNoResults(BuildContext context, OrchestrationResponse d) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final fallback = d.fallbackResponse;
+    final unavailable =
+        d.status == 'search_unavailable' ||
+        fallback?['status'] == 'search_unavailable';
+    final rawMessage = fallback?['message']?.toString();
+    final message = (rawMessage == null || rawMessage.trim().isEmpty)
+        ? (unavailable
+              ? 'Search is not available right now. Please try again in a '
+                    'few minutes.'
+              : "We couldn't find a match for this request nearby.")
+        : rawMessage;
+    final alternatives = fallback?['alternatives'] is List
+        ? (fallback!['alternatives'] as List)
+              .map((a) => a?.toString().trim() ?? '')
+              .where((a) => a.isNotEmpty)
+              .toList()
+        : const <String>[];
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(isLive ? Icons.map_rounded : Icons.data_object_rounded, size: 16, color: isLive ? Colors.green[700] : Colors.orange[700]),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Data Source: $dataSource', style: GoogleFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w600, color: isLive ? Colors.green[800] : Colors.orange[800])),
-                Text(
-                  subtitle,
-                  style: GoogleFonts.dmSans(fontSize: 11, color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: IconTile(
+              icon: unavailable
+                  ? Icons.cloud_off_rounded
+                  : Icons.search_off_rounded,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            unavailable ? 'Search is unavailable' : 'No matches found',
+            style: text.headlineSmall,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            message,
+            style: text.bodyLarge!.copyWith(color: c.textSecondary),
+          ),
+          if (alternatives.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.lg),
+            Text('You could try', style: text.titleSmall),
+            const SizedBox(height: AppSpacing.xs),
+            for (final alt in alternatives)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: c.accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(child: Text(alt, style: text.bodyMedium)),
+                  ],
                 ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ─── Cards ────────────────────────────────────────────────
-  Widget _buildFallbackCard(BuildContext context, Map<String, dynamic> fallback) {
-    final theme = Theme.of(context);
-    final message = fallback['message']?.toString() ?? 'Something went wrong.';
-    final alternatives = fallback['alternatives'];
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(color: Colors.amber.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.amber.withValues(alpha: 0.25))),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.warning_amber_rounded, size: 18, color: Colors.amber[700]),
-              const SizedBox(width: 10),
-              Expanded(child: Text(message, style: GoogleFonts.dmSans(fontSize: 13, color: theme.colorScheme.onSurface, height: 1.4))),
-            ],
-          ),
-          if (alternatives is List && alternatives.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text('Suggestions:', style: GoogleFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w600, color: theme.colorScheme.primary)),
-            const SizedBox(height: 6),
-            ...alternatives.map((alt) => Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Row(
-                children: [
-                  Icon(Icons.arrow_right_rounded, size: 16, color: theme.colorScheme.primary),
-                  const SizedBox(width: 4),
-                  Expanded(child: Text(alt.toString(), style: GoogleFonts.dmSans(fontSize: 12, color: theme.colorScheme.onSurface))),
-                ],
               ),
-            )),
           ],
+          const SizedBox(height: AppSpacing.lg),
+          PillButton(
+            label: 'Try another search',
+            trailingIcon: Icons.search_rounded,
+            expand: true,
+            onPressed: _startNewSearch,
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildPaymentFallbackCard(BuildContext context, Map<String, dynamic> fallback) {
-    final theme = Theme.of(context);
-    final message = fallback['message']?.toString() ?? 'Payment confirmation failed.';
-    final action = fallback['recommended_action']?.toString();
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        color: Colors.red.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.red.withValues(alpha: 0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 32, height: 32,
-                decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(9)),
-                child: Icon(Icons.payment_rounded, size: 16, color: Colors.red[700]),
-              ),
-              const SizedBox(width: 10),
-              Expanded(child: Text('Payment Failed', style: GoogleFonts.dmSans(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.red[700]))),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(message, style: GoogleFonts.dmSans(fontSize: 13, color: theme.colorScheme.onSurface, height: 1.4)),
-          if (action != null) ...[
-            const SizedBox(height: 8),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.04), borderRadius: BorderRadius.circular(10)),
-              child: Row(
-                children: [
-                  Icon(Icons.lightbulb_outline_rounded, size: 14, color: Colors.red[400]),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(action, style: GoogleFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w600, color: theme.colorScheme.onSurface))),
-                ],
-              ),
+  // ─── Errors ────────────────────────────────────────────────
+  // The raw error is only logged (see OrchestrationNotifier); the user sees
+  // a short message.
+  Widget _buildErrorState(BuildContext context, String error) {
+    final lower = error.toLowerCase();
+    final String message;
+    if (lower.contains('timed out')) {
+      message = 'This is taking longer than usual. Please try again.';
+    } else if (lower.contains('could not reach')) {
+      message =
+          "We couldn't connect. Check your internet connection and try again.";
+    } else {
+      message = 'Something went wrong while searching. Please try again.';
+    }
+    return _buildMessageState(
+      context,
+      icon: Icons.wifi_off_rounded,
+      title: "We couldn't load results",
+      message: message,
+      actionLabel: 'Back to your request',
+    );
+  }
+
+  Widget _buildMessageState(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String message,
+    required String actionLabel,
+  }) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    return _scroll([
+      AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IconTile(icon: icon),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(title, style: text.headlineSmall),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              message,
+              style: text.bodyLarge!.copyWith(color: c.textSecondary),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            PillButton(
+              label: actionLabel,
+              trailingIcon: null,
+              expand: true,
+              onPressed: _startNewSearch,
             ),
           ],
-        ],
+        ),
       ),
+    ]);
+  }
+
+  // ─── Booking-flow cards ────────────────────────────────────
+  Widget _buildPaymentFallbackCard(
+    BuildContext context,
+    Map<String, dynamic> fallback,
+  ) {
+    return _Notice(
+      icon: Icons.credit_card_off_outlined,
+      tone: StatusTone.error,
+      title: 'Payment failed',
+      message:
+          fallback['message']?.toString() ??
+          "We couldn't confirm your payment.",
+      detail: fallback['recommended_action']?.toString(),
     );
   }
 
-  Widget _buildCancellationFallbackCard(BuildContext context, Map<String, dynamic> fallback) {
-    final theme = Theme.of(context);
-    final cancelled = fallback['cancelled_provider']?.toString() ?? 'Unknown';
+  Widget _buildCancellationFallbackCard(
+    BuildContext context,
+    Map<String, dynamic> fallback,
+  ) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final cancelled = fallback['cancelled_provider']?.toString();
     final replacement = fallback['replacement_provider'];
-    final replacementName = replacement is Map ? replacement['name']?.toString() : null;
-    final status = fallback['status']?.toString() ?? '';
+    final replacementName = replacement is Map
+        ? replacement['name']?.toString()
+        : null;
     final message = fallback['message']?.toString() ?? '';
-    final dbInserted = fallback['database_inserted'] == true;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        color: Colors.deepOrange.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.deepOrange.withValues(alpha: 0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 32, height: 32,
-                decoration: BoxDecoration(color: Colors.deepOrange.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(9)),
-                child: Icon(Icons.swap_horiz_rounded, size: 18, color: Colors.deepOrange[700]),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  status == 'replacement_provider_selected' ? 'Provider Cancelled → Replacement Selected' : 'Provider Cancelled',
-                  style: GoogleFonts.dmSans(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.deepOrange[700]),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _buildCancellationRow(context, 'Cancelled', cancelled, Colors.red),
-          if (replacementName != null)
-            _buildCancellationRow(context, 'Replacement', replacementName, Colors.green),
-          const SizedBox(height: 8),
-          Text(message, style: GoogleFonts.dmSans(fontSize: 12, color: theme.colorScheme.onSurface, height: 1.4)),
-          if (dbInserted) ...[
-            const SizedBox(height: 6),
-            Row(
-              children: [
-                Icon(Icons.check_circle_outline_rounded, size: 14, color: Colors.green[600]),
-                const SizedBox(width: 6),
-                Text('Waitlist record created in database', style: GoogleFonts.dmSans(fontSize: 11, color: Colors.green[700], fontWeight: FontWeight.w500)),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCancellationRow(BuildContext context, String label, String value, Color color) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+    Widget row(String label, String value, Color dot) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Row(
         children: [
           Container(
-            width: 8, height: 8,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
           ),
-          const SizedBox(width: 8),
-          Text('$label: ', style: GoogleFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.secondary)),
-          Expanded(child: Text(value, style: GoogleFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface))),
+          const SizedBox(width: AppSpacing.xs),
+          Text(
+            '$label: ',
+            style: text.bodyMedium!.copyWith(color: c.textSecondary),
+          ),
+          Expanded(child: Text(value, style: text.labelLarge)),
         ],
       ),
     );
-  }
 
-  Widget _buildMatchingReason(BuildContext context, String reason) {
-    final theme = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(14), border: Border.all(color: theme.dividerColor.withValues(alpha: 0.5))),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(Icons.lightbulb_outline_rounded, size: 16, color: theme.colorScheme.primary),
-          const SizedBox(width: 10),
-          Expanded(child: Text(reason, style: GoogleFonts.dmSans(fontSize: 12, color: theme.colorScheme.onSurface, height: 1.5))),
+          Row(
+            children: [
+              const IconTile(icon: Icons.swap_horiz_rounded, size: 36),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  replacementName != null
+                      ? 'Your provider cancelled. We found a replacement.'
+                      : 'Your provider cancelled',
+                  style: text.titleSmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          if (cancelled != null) row('Cancelled', cancelled, c.error),
+          if (replacementName != null)
+            row('Replacement', replacementName, c.success),
+          if (message.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              message,
+              style: text.bodyMedium!.copyWith(color: c.textSecondary),
+            ),
+          ],
         ],
       ),
     );
   }
 
   Widget _buildConfirmBookingCard(BuildContext context, bool isBooking) {
-    final theme = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: theme.dividerColor),
-        boxShadow: [BoxShadow(color: theme.dividerColor.withValues(alpha: 0.5).withValues(alpha: 0.4), blurRadius: 16, offset: Offset(0, 6))],
-      ),
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    return AppCard(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 52, height: 52,
-            decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(16)),
-            child: Icon(Icons.event_available_rounded, size: 28, color: theme.colorScheme.primary),
+          Row(
+            children: [
+              const IconTile(icon: Icons.event_available_rounded, size: 36),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text('Ready to book?', style: text.titleMedium)),
+            ],
           ),
-          const SizedBox(height: 14),
-          Text('Ready to book?', style: GoogleFonts.dmSans(fontSize: 17, fontWeight: FontWeight.w700, color: theme.colorScheme.onSurface)),
-          const SizedBox(height: 6),
-          Text('Review the details above, then confirm your booking.', textAlign: TextAlign.center, style: GoogleFonts.dmSans(fontSize: 13, color: theme.colorScheme.secondary)),
-          const SizedBox(height: 18),
-          SizedBox(
-            width: double.infinity,
-            child: GestureDetector(
-              onTap: isBooking ? null : _handleConfirmBooking,
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: isBooking
-                        ? [theme.disabledColor, theme.disabledColor]
-                        : [const Color(0xFF16A34A), const Color(0xFF22C55E)],
-                  ),
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [BoxShadow(color: Colors.green.withValues(alpha: isBooking ? 0.1 : 0.3), blurRadius: 12, offset: const Offset(0, 4))],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: isBooking
-                      ? [
-                          SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: theme.colorScheme.surface)),
-                          const SizedBox(width: 10),
-                          Text('Booking...', style: GoogleFonts.dmSans(fontSize: 15, fontWeight: FontWeight.w600, color: theme.colorScheme.surface)),
-                        ]
-                      : [
-                          Icon(Icons.check_circle_rounded, color: theme.colorScheme.surface, size: 18),
-                          const SizedBox(width: 8),
-                          Text('Confirm Booking', style: GoogleFonts.dmSans(fontSize: 15, fontWeight: FontWeight.w600, color: theme.colorScheme.surface)),
-                        ],
-                ),
-              ),
-            ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            'Check the details above, then confirm your booking.',
+            style: text.bodyMedium!.copyWith(color: c.textSecondary),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          PillButton(
+            label: isBooking ? 'Booking…' : 'Confirm booking',
+            trailingIcon: isBooking ? null : Icons.check_rounded,
+            expand: true,
+            onPressed: isBooking ? null : _handleConfirmBooking,
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildAgentTraceSummary(BuildContext context, List traces) {
-    final theme = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: theme.colorScheme.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: theme.dividerColor.withValues(alpha: 0.5))),
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xs),
+      child: Text(
+        label.toUpperCase(),
+        style: text.labelSmall!.copyWith(color: context.appColors.textMuted),
+      ),
+    );
+  }
+}
+
+/// Small card with an icon, optional title, a message and optional detail.
+class _Notice extends StatelessWidget {
+  const _Notice({
+    required this.icon,
+    required this.message,
+    this.title,
+    this.detail,
+    this.tone = StatusTone.neutral,
+  });
+
+  final IconData icon;
+  final String? title;
+  final String message;
+  final String? detail;
+  final StatusTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final iconColor = switch (tone) {
+      StatusTone.error => c.error,
+      StatusTone.warning => c.warning,
+      StatusTone.success => c.success,
+      StatusTone.accent => c.accent,
+      StatusTone.neutral => c.textSecondary,
+    };
+    return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 32, height: 32,
-            decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(9)),
-            child: Icon(Icons.bolt_rounded, size: 16, color: theme.colorScheme.primary),
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Icon(icon, size: 20, color: iconColor),
           ),
-          const SizedBox(width: 10),
-          Expanded(child: Text('${traces.length} agent steps completed', style: GoogleFonts.dmSans(fontSize: 13, fontWeight: FontWeight.w600, color: theme.colorScheme.onSurface))),
-          GestureDetector(
-            onTap: () {
-              Navigator.push(context, MaterialPageRoute(
-                builder: (_) => AgentTraceScreen(traces: ref.read(orchestrationProvider).response!.agentTrace!),
-              ));
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
-              child: Text('View all →', style: GoogleFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w600, color: theme.colorScheme.primary)),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (title != null) ...[
+                  Text(title!, style: text.titleSmall),
+                  const SizedBox(height: 2),
+                ],
+                Text(
+                  message,
+                  style: text.bodyMedium!.copyWith(
+                    color: title == null ? c.textPrimary : c.textSecondary,
+                  ),
+                ),
+                if (detail != null) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(detail!, style: text.labelLarge),
+                ],
+              ],
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildFeedbackButton(BuildContext context) {
-    final theme = Theme.of(context);
-    return GestureDetector(
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FeedbackScreen())),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(14), border: Border.all(color: theme.dividerColor)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.rate_review_rounded, size: 18, color: theme.colorScheme.primary),
-            const SizedBox(width: 8),
-            Text('Leave Feedback', style: GoogleFonts.dmSans(fontSize: 14, fontWeight: FontWeight.w600, color: theme.colorScheme.primary)),
-          ],
-        ),
       ),
     );
   }

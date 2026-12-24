@@ -1,0 +1,918 @@
+{
+ "status": "results_ready",
+ "fallback_response": null,
+ "completion_evidence": null,
+ "cancellation_fallback": null,
+ "payment_fallback": null,
+ "request_understanding": {
+  "service_type": "Gym",
+  "issue_description": "need a gym",
+  "location": "Bahria Town Phase 8",
+  "datetime_preference": null,
+  "urgency": "unknown",
+  "language_detected": "english",
+  "confidence": 0.95,
+  "missing_fields": [],
+  "clarification_question": null,
+  "category": "other",
+  "search_item": "gym",
+  "resolved_location": {
+   "label": "Phase 8 Bahria Town, Rawalpindi",
+   "precision": "exact",
+   "note": null,
+   "lat": 33.4786425,
+   "lng": 73.07889569999999
+  }
+ },
+ "selected_provider": {
+  "name": "Vision Fitness",
+  "address": "Business District Bahria, Town, 8 Phase, Bahria Business District Business District Bahria Town, Rawalpindi, 46620",
+  "rating": 5.0,
+  "distance_km": 3.23,
+  "matching_score": 0.869,
+  "source": "google_places",
+  "rating_estimated": false,
+  "metrics_estimated": false,
+  "category_label": "Gym",
+  "match_reason": "Listed as a gym. Rated 5.0 from 79 reviews, 3.2 km by road (about 5 min drive), open now.",
+  "distance_type": "road",
+  "travel_time_min": 5,
+  "rating_verified": true,
+  "phone": "(051) 2714670",
+  "place_id": "ChIJMatuPQCN3zgRGlS00UZb9jc",
+  "rating_count": 79,
+  "phone_international": "+92 51 2714670",
+  "website": "https://wa.me/923335399044?text=I%20found%20you%20on%20Google%20Maps",
+  "maps_url": "https://maps.google.com/?cid=4032510876080952346&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "menu_url": null,
+  "open_now": true,
+  "hours_today": "Tuesday: Open 24 hours",
+  "opening_hours": [
+   "Monday: Open 24 hours",
+   "Tuesday: Open 24 hours",
+   "Wednesday: Open 24 hours",
+   "Thursday: Open 24 hours",
+   "Friday: Open 24 hours",
+   "Saturday: Open 24 hours",
+   "Sunday: Open 24 hours"
+  ],
+  "price_level": null,
+  "price_range": null,
+  "services": [],
+  "summary": null
+ },
+ "top_matches": [
+  {
+   "name": "Vision Fitness",
+   "rating": 5.0,
+   "distance_km": 3.23,
+   "matching_score": 0.869,
+   "address": "Business District Bahria, Town, 8 Phase, Bahria Business District Business District Bahria Town, Rawalpindi, 46620",
+   "matching_scores": {
+    "rating_score": 0.9,
+    "review_score": 0.63,
+    "distance_score": 0.78,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 5.0 from 79 reviews, 3.2 km by road (about 5 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 5,
+   "rating_verified": true,
+   "phone": "(051) 2714670",
+   "place_id": "ChIJMatuPQCN3zgRGlS00UZb9jc",
+   "rating_count": 79,
+   "phone_international": "+92 51 2714670",
+   "website": "https://wa.me/923335399044?text=I%20found%20you%20on%20Google%20Maps",
+   "maps_url": "https://maps.google.com/?cid=4032510876080952346&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "FIT GYM",
+   "rating": 4.6,
+   "distance_km": 1.55,
+   "matching_score": 0.868,
+   "address": "Sector E Commercial, Phase 8 Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.76,
+    "review_score": 0.71,
+    "distance_score": 0.9,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Fitness center",
+   "match_reason": "Listed as a fitness center. Rated 4.6 from 134 reviews, 1.6 km by road (about 3 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 3,
+   "rating_verified": true,
+   "phone": "0333 6797688",
+   "place_id": "ChIJyapqDL3z3zgRHot1Nl-y2NQ",
+   "rating_count": 134,
+   "phone_international": "+92 333 6797688",
+   "website": "https://whatsapp.com/channel/0029VaD2Pw5BPzjgUyCMf82e",
+   "maps_url": "https://maps.google.com/?cid=15337204653015534366&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 7:00 AM – 11:30 PM",
+   "opening_hours": [
+    "Monday: 7:00 AM – 11:30 PM",
+    "Tuesday: 7:00 AM – 11:30 PM",
+    "Wednesday: 7:00 AM – 11:30 PM",
+    "Thursday: 7:00 AM – 11:30 PM",
+    "Friday: 7:00 AM – 11:30 PM",
+    "Saturday: 7:00 AM – 11:30 PM",
+    "Sunday: Closed"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Reforge",
+   "rating": 4.8,
+   "distance_km": 3.43,
+   "matching_score": 0.865,
+   "address": "First Floor, Overseas Commercial Plaza, 5 Sector, Bahria Greens Sector 5 Bahria Greens, Rawalpindi, 44330",
+   "matching_scores": {
+    "rating_score": 0.86,
+    "review_score": 0.75,
+    "distance_score": 0.77,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.8 from 182 reviews, 3.4 km by road (about 5 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 5,
+   "rating_verified": true,
+   "phone": null,
+   "place_id": "ChIJU3hHVLGN3zgReX-cFrBeGog",
+   "rating_count": 182,
+   "phone_international": null,
+   "website": "https://www.instagram.com/_reforge?igsh=MXEyd21vc2xpeDF6cA%3D%3D&utm_source=qr",
+   "maps_url": "https://maps.google.com/?cid=9807255248939286393&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 6:00 AM – 11:00 PM",
+   "opening_hours": [
+    "Monday: 6:00 AM – 11:00 PM",
+    "Tuesday: 6:00 AM – 11:00 PM",
+    "Wednesday: 6:00 AM – 11:00 PM",
+    "Thursday: 6:00 AM – 11:00 PM",
+    "Friday: 6:00 – 11:00 AM, 2:15 – 11:00 PM",
+    "Saturday: 6:00 AM – 10:00 PM",
+    "Sunday: Closed"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "THE GYM",
+   "rating": 4.9,
+   "distance_km": 1.42,
+   "matching_score": 0.862,
+   "address": "1st Floor Building, 13 i R Road, Commercial M Phase 8 Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.79,
+    "review_score": 0.53,
+    "distance_score": 0.91,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.9 from 37 reviews, 1.4 km by road (about 4 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 4,
+   "rating_verified": true,
+   "phone": "0331 9996689",
+   "place_id": "ChIJFSPqHwCN3zgRFq2LFxpSDu8",
+   "rating_count": 37,
+   "phone_international": "+92 331 9996689",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=17225795896756382998&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 7:00 AM – 1:00 AM",
+   "opening_hours": [
+    "Monday: 7:00 AM – 1:00 AM",
+    "Tuesday: 7:00 AM – 1:00 AM",
+    "Wednesday: 7:00 AM – 1:00 AM",
+    "Thursday: 7:00 AM – 1:00 AM",
+    "Friday: 7:00 AM – 1:00 AM",
+    "Saturday: 7:00 AM – 1:00 AM",
+    "Sunday: Closed"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Beast Gym",
+   "rating": 4.7,
+   "distance_km": 4.04,
+   "matching_score": 0.855,
+   "address": "F4Q2+W46 - 3rd Floor, Plaza No. 12, Commercial Hub Bahria Town Phase 8 Bahria Safari, Valley, Bahria Safari Valley Safari Valley Commercial Block Bahria Town, Rawalpindi, 46220",
+   "matching_scores": {
+    "rating_score": 0.83,
+    "review_score": 0.86,
+    "distance_score": 0.73,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.7 from 371 reviews, 4 km by road (about 6 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 6,
+   "rating_verified": true,
+   "phone": "0311 5247979",
+   "place_id": "ChIJ09xGQd3z3zgRgeuCPAVSEsw",
+   "rating_count": 371,
+   "phone_international": "+92 311 5247979",
+   "website": "https://beastgym.pk/",
+   "maps_url": "https://maps.google.com/?cid=14704905915761617793&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: Open 24 hours",
+   "opening_hours": [
+    "Monday: Open 24 hours",
+    "Tuesday: Open 24 hours",
+    "Wednesday: Open 24 hours",
+    "Thursday: Open 24 hours",
+    "Friday: Open 24 hours",
+    "Saturday: Open 24 hours",
+    "Sunday: Open 24 hours"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "CORE PHYSIQUE GYM",
+   "rating": 4.9,
+   "distance_km": 4.04,
+   "matching_score": 0.845,
+   "address": "F4Q2+W46 . BAHRIA phase 8. Old commercial hub. Building # 12. Second floor . Facing, Phase 8 Umar Block Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.87,
+    "review_score": 0.65,
+    "distance_score": 0.73,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.9 from 91 reviews, 4 km by road (about 6 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 6,
+   "rating_verified": true,
+   "phone": "0336 9203555",
+   "place_id": "ChIJh17FCADz3zgRPubM8MFkNnE",
+   "rating_count": 91,
+   "phone_international": "+92 336 9203555",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=8157818559159658046&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 6:30 AM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 6:30 AM – 12:00 AM",
+    "Tuesday: 6:30 AM – 12:00 AM",
+    "Wednesday: 6:30 AM – 12:00 AM",
+    "Thursday: 6:30 AM – 12:00 AM",
+    "Friday: 6:30 AM – 12:00 AM",
+    "Saturday: 6:30 AM – 12:00 AM",
+    "Sunday: 10:00 AM – 8:00 PM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Fitness Studio GYM",
+   "rating": 4.6,
+   "distance_km": 4.17,
+   "matching_score": 0.819,
+   "address": "Fitness Studio gym, near Rainbow Cash and carry, Bahria Safari Valley Safari Valley Commercial Block Bahria Safari Valley, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.77,
+    "review_score": 0.73,
+    "distance_score": 0.72,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.6 from 153 reviews, 4.2 km by road (about 6 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 6,
+   "rating_verified": true,
+   "phone": "0334 9431219",
+   "place_id": "ChIJ1_69eYTz3zgRitfHj131L8M",
+   "rating_count": 153,
+   "phone_international": "+92 334 9431219",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=14064729943494350730&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 9:00 AM – 8:00 PM",
+   "opening_hours": [
+    "Monday: 9:00 AM – 8:00 PM",
+    "Tuesday: 9:00 AM – 8:00 PM",
+    "Wednesday: 9:00 AM – 8:00 PM",
+    "Thursday: 9:00 AM – 8:00 PM",
+    "Friday: 9:00 AM – 8:00 PM",
+    "Saturday: 11:00 AM – 1:30 PM",
+    "Sunday: Closed"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "ZAIN's GYM",
+   "rating": 4.5,
+   "distance_km": 2.27,
+   "matching_score": 0.816,
+   "address": "Sector F Phase 8 Bahria Town, Rawalpindi, 46770",
+   "matching_scores": {
+    "rating_score": 0.68,
+    "review_score": 0.57,
+    "distance_score": 0.85,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.5 from 51 reviews, 2.3 km by road (about 4 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 4,
+   "rating_verified": true,
+   "phone": "0340 4088313",
+   "place_id": "ChIJR7bYeynz3zgR8eW42wsdv5A",
+   "rating_count": 51,
+   "phone_international": "+92 340 4088313",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=10430087198781531633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 7:00 AM – 11:55 PM",
+   "opening_hours": [
+    "Monday: 7:00 AM – 11:55 PM",
+    "Tuesday: 7:00 AM – 11:55 PM",
+    "Wednesday: 7:00 AM – 11:55 PM",
+    "Thursday: 7:00 AM – 11:55 PM",
+    "Friday: 7:00 AM – 11:55 PM",
+    "Saturday: 7:00 AM – 11:55 PM",
+    "Sunday: Closed"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Arnold Gym",
+   "rating": 4.6,
+   "distance_km": 2.86,
+   "matching_score": 0.806,
+   "address": "5 Circulation Strip, Ali Block Usman Block Bahria Safari Valley, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.7,
+    "review_score": 0.53,
+    "distance_score": 0.81,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.6 from 39 reviews, 2.9 km by road (about 5 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 5,
+   "rating_verified": true,
+   "phone": "0336 9873308",
+   "place_id": "ChIJkS-5XACN3zgRV2DY9r8LlvM",
+   "rating_count": 39,
+   "phone_international": "+92 336 9873308",
+   "website": "https://arnoldgym.ju.mp/",
+   "maps_url": "https://maps.google.com/?cid=17552229516831121495&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 6:00 AM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 6:00 AM – 12:00 AM",
+    "Tuesday: 6:00 AM – 12:00 AM",
+    "Wednesday: 6:00 AM – 12:00 AM",
+    "Thursday: 6:00 AM – 12:00 AM",
+    "Friday: 6:00 AM – 12:00 AM",
+    "Saturday: 6:00 AM – 12:00 AM",
+    "Sunday: Closed"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  },
+  {
+   "name": "Lifetime Fitness Gym",
+   "rating": 4.6,
+   "distance_km": 0.99,
+   "matching_score": 0.795,
+   "address": "UNITED BANK LIMITED (UBL), UPSTAIRS, 50-I COMMERCIAL M.R. ROAD, Bahria Town Phase 8 Extensinon Phase 8 Bahria Town, Rawalpindi, 46000",
+   "matching_scores": {
+    "rating_score": 0.6,
+    "review_score": 0.35,
+    "distance_score": 0.93,
+    "open_score": 1.0,
+    "relevance_score": 1.0
+   },
+   "source": "google_places",
+   "category_label": "Gym",
+   "match_reason": "Listed as a gym. Rated 4.6 from 10 reviews, 1 km by road (about 3 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 3,
+   "rating_verified": true,
+   "phone": "0333 8143466",
+   "place_id": "ChIJzbBWblyN3zgRoBjXQE5qCfI",
+   "rating_count": 10,
+   "phone_international": "+92 333 8143466",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=17440587916296788128&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 7:00 AM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 7:00 AM – 12:00 AM",
+    "Tuesday: 7:00 AM – 12:00 AM",
+    "Wednesday: 7:00 AM – 12:00 AM",
+    "Thursday: 7:00 AM – 12:00 AM",
+    "Friday: 7:00 AM – 12:00 AM",
+    "Saturday: 7:00 AM – 12:00 AM",
+    "Sunday: Closed"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [],
+   "summary": null
+  }
+ ],
+ "matching_reason": "Rated 5.0 from 79 reviews, 3.2 km by road and open now.",
+ "recommendations": {
+  "best_match_id": "ChIJMatuPQCN3zgRGlS00UZb9jc",
+  "best_match_reason": "Rated 5.0 from 79 reviews, 3.2 km by road and open now.",
+  "order_best": [
+   "ChIJMatuPQCN3zgRGlS00UZb9jc",
+   "ChIJyapqDL3z3zgRHot1Nl-y2NQ",
+   "ChIJU3hHVLGN3zgReX-cFrBeGog",
+   "ChIJFSPqHwCN3zgRFq2LFxpSDu8",
+   "ChIJ09xGQd3z3zgRgeuCPAVSEsw",
+   "ChIJh17FCADz3zgRPubM8MFkNnE",
+   "ChIJ1_69eYTz3zgRitfHj131L8M",
+   "ChIJR7bYeynz3zgR8eW42wsdv5A",
+   "ChIJkS-5XACN3zgRV2DY9r8LlvM",
+   "ChIJzbBWblyN3zgRoBjXQE5qCfI"
+  ],
+  "order_distance": [
+   "ChIJzbBWblyN3zgRoBjXQE5qCfI",
+   "ChIJFSPqHwCN3zgRFq2LFxpSDu8",
+   "ChIJyapqDL3z3zgRHot1Nl-y2NQ",
+   "ChIJR7bYeynz3zgR8eW42wsdv5A",
+   "ChIJkS-5XACN3zgRV2DY9r8LlvM",
+   "ChIJMatuPQCN3zgRGlS00UZb9jc",
+   "ChIJU3hHVLGN3zgReX-cFrBeGog",
+   "ChIJ09xGQd3z3zgRgeuCPAVSEsw",
+   "ChIJh17FCADz3zgRPubM8MFkNnE",
+   "ChIJ1_69eYTz3zgRitfHj131L8M"
+  ],
+  "order_rating": [
+   "ChIJMatuPQCN3zgRGlS00UZb9jc",
+   "ChIJh17FCADz3zgRPubM8MFkNnE",
+   "ChIJU3hHVLGN3zgReX-cFrBeGog",
+   "ChIJ09xGQd3z3zgRgeuCPAVSEsw",
+   "ChIJFSPqHwCN3zgRFq2LFxpSDu8",
+   "ChIJ1_69eYTz3zgRitfHj131L8M",
+   "ChIJyapqDL3z3zgRHot1Nl-y2NQ",
+   "ChIJkS-5XACN3zgRV2DY9r8LlvM",
+   "ChIJR7bYeynz3zgR8eW42wsdv5A",
+   "ChIJzbBWblyN3zgRoBjXQE5qCfI"
+  ],
+  "attribution": "Google"
+ },
+ "pricing": null,
+ "booking": null,
+ "lifecycle": null,
+ "agent_trace": [
+  {
+   "step": "intent",
+   "tool_called": "openai/gpt-oss-120b",
+   "duration_ms": 833,
+   "summary": null,
+   "input": {
+    "message": "I need a gym in Bahria Town Phase 8"
+   },
+   "output": {
+    "category": "other",
+    "search_item": "gym",
+    "service_type": "Gym",
+    "issue_description": "need a gym",
+    "location": "Bahria Town Phase 8",
+    "city": null,
+    "datetime_preference": null,
+    "urgency": "unknown",
+    "budget_sensitivity": "unknown",
+    "job_complexity": "unknown",
+    "constraints": [],
+    "user_preferences": [],
+    "language_detected": "english",
+    "missing_fields": [],
+    "confidence": 0.95,
+    "clarification_question": null
+   }
+  },
+  {
+   "step": "discovery",
+   "tool_called": "google_places_text_search + osrm_route_table",
+   "duration_ms": 805,
+   "summary": "providers_found",
+   "input": {
+    "service_type": "Gym",
+    "search_item": "gym",
+    "category": "other",
+    "location": "Bahria Town Phase 8",
+    "city": null
+   },
+   "output": {
+    "status": "providers_found",
+    "providers_count": 20,
+    "source": "google_places",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "request_category": "other",
+    "item_spec": {
+     "key": "gym",
+     "label": "Gym",
+     "plural": "gyms"
+    },
+    "resolved_location": {
+     "label": "Phase 8 Bahria Town, Rawalpindi",
+     "precision": "exact",
+     "note": null,
+     "lat": 33.4786425,
+     "lng": 73.07889569999999,
+     "matched_part": "Bahria Town Phase 8",
+     "missing_parts": [],
+     "query": "Bahria Town Phase 8",
+     "place_id": "ChIJHw9ee8zy3zgR6wOTMpdNk6A"
+    },
+    "search": {
+     "stats": {
+      "google_requests": 0,
+      "cache_hits": [
+       "location:bahria town phase 8",
+       "search:gym|33.479|73.079"
+      ]
+     },
+     "text_query": "gym",
+     "radius_m": 10000,
+     "places_returned": 20,
+     "skipped_closed": [],
+     "skipped_far": [],
+     "routing": "road"
+    },
+    "providers": [
+     {
+      "name": "THE GYM",
+      "distance_km": 1.42,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "FIT GYM",
+      "distance_km": 1.55,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Beast Gym",
+      "distance_km": 4.04,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Lifetime Fitness Gym",
+      "distance_km": 0.99,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Arnold Gym",
+      "distance_km": 2.86,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Fitness Studio GYM",
+      "distance_km": 4.17,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "ZAIN's GYM",
+      "distance_km": 2.27,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "CORE PHYSIQUE GYM",
+      "distance_km": 4.04,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Vision Fitness",
+      "distance_km": 3.23,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Reforge",
+      "distance_km": 3.43,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "GEN Z FITNESS CLUB",
+      "distance_km": 5.68,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Max fitness",
+      "distance_km": 4.12,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Stack Fitness Gym",
+      "distance_km": 4.11,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "NA Fitness Club",
+      "distance_km": 3.46,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Xtreme Fitness Gym",
+      "distance_km": 18.52,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "SKY Fitness Gym",
+      "distance_km": 6.61,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Forge Gym",
+      "distance_km": 15.93,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "GritFit Prime",
+      "distance_km": 7.49,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Fitness Haven",
+      "distance_km": 8.08,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Fitness First Gym",
+      "distance_km": 17.1,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "matching",
+   "tool_called": "recommendation_agent (openai/gpt-oss-120b) + type_safety_net + bayesian_rating_order",
+   "duration_ms": 6974,
+   "summary": "Rated 5.0 from 79 reviews, 3.2 km by road and open now.",
+   "input": {
+    "providers_count": 20
+   },
+   "output": {
+    "status": "provider_selected",
+    "selected_provider": "Vision Fitness",
+    "matching_score": 0.869,
+    "decision_factors": [
+     "relevance",
+     "rating",
+     "review_count",
+     "distance",
+     "open_now"
+    ],
+    "summary": "Rated 5.0 from 79 reviews, 3.2 km by road and open now.",
+    "recommendation": {
+     "method": "llm",
+     "model": "openai/gpt-oss-120b",
+     "llm_error": null,
+     "reason_source": "llm",
+     "best_override": null,
+     "candidates": 20,
+     "relevant": 20,
+     "rejected": [],
+     "duration_ms": 6974
+    },
+    "orders": {
+     "order_best": [
+      "Vision Fitness",
+      "FIT GYM",
+      "Reforge",
+      "THE GYM",
+      "Beast Gym",
+      "CORE PHYSIQUE GYM",
+      "Fitness Studio GYM",
+      "ZAIN's GYM",
+      "Arnold Gym",
+      "Lifetime Fitness Gym"
+     ],
+     "order_distance": [
+      "Lifetime Fitness Gym",
+      "THE GYM",
+      "FIT GYM",
+      "ZAIN's GYM",
+      "Arnold Gym",
+      "Vision Fitness",
+      "Reforge",
+      "Beast Gym",
+      "CORE PHYSIQUE GYM",
+      "Fitness Studio GYM"
+     ],
+     "order_rating": [
+      "Vision Fitness",
+      "CORE PHYSIQUE GYM",
+      "Reforge",
+      "Beast Gym",
+      "THE GYM",
+      "Fitness Studio GYM",
+      "FIT GYM",
+      "Arnold Gym",
+      "ZAIN's GYM",
+      "Lifetime Fitness Gym"
+     ]
+    }
+   }
+  },
+  {
+   "step": "pricing",
+   "tool_called": null,
+   "duration_ms": 1,
+   "summary": "Pricing and booking apply to home services only.",
+   "input": {
+    "request_category": "other"
+   },
+   "output": {
+    "status": "skipped",
+    "summary": "Pricing and booking apply to home services only."
+   }
+  }
+ ]
+}

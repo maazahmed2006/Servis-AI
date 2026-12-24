@@ -1,206 +1,116 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+
+import '../design/design.dart';
 import '../models/pricing.dart';
 
+/// Price estimate for home services. Shows the price, the expected range and
+/// a short breakdown of the user-relevant parts (visit fee, travel, discount).
 class PricingCard extends StatelessWidget {
-  final Pricing pricing;
   const PricingCard({super.key, required this.pricing});
+
+  final Pricing pricing;
+
+  static final NumberFormat _amount = NumberFormat('#,##0');
+
+  static String _fmt(dynamic v) => v is num ? _amount.format(v) : '$v';
+
+  /// "PKR 1,500", or "1,500" when the response has no currency.
+  static String _money(String? currency, dynamic v) =>
+      currency == null ? _fmt(v) : '$currency ${_fmt(v)}';
+
+  /// Currency sent with the price, else the one on the range. Never a
+  /// default: a missing code shows plain amounts.
+  String? get _currency {
+    final rangeCurrency = pricing.range?['currency'];
+    return pricing.currency ??
+        (rangeCurrency is String && rangeCurrency.trim().isNotEmpty
+            ? rangeCurrency.trim()
+            : null);
+  }
+
+  List<MapEntry<String, String>> _breakdownLines(String? currency) {
+    final b = pricing.breakdown;
+    if (b == null) return const [];
+    final lines = <MapEntry<String, String>>[];
+    final base = b['base_rate'];
+    if (base is num) {
+      lines.add(MapEntry('Visit fee', _money(currency, base)));
+    }
+    final travel = b['travel_fee'];
+    if (travel is num) {
+      final km = b['distance_km'];
+      final label = km is num
+          ? 'Travel (${km.toStringAsFixed(1)} km)'
+          : 'Travel';
+      lines.add(MapEntry(label, _money(currency, travel)));
+    }
+    final discount = b['budget_discount'];
+    if (discount is num && discount > 0) {
+      lines.add(MapEntry('Discount', '- ${_money(currency, discount)}'));
+    }
+    return lines;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final currency = _currency;
+    final min = pricing.range?['min'];
+    final max = pricing.range?['max'];
+    final lines = _breakdownLines(currency);
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: isDark ? 0.2 : 0.05),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
+    return AppCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Header
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.05),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(18),
+          Row(
+            children: [
+              const IconTile(icon: Icons.payments_outlined, size: 36),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text('Estimated price', style: text.titleSmall)),
+            ],
+          ),
+          if (pricing.price != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            Text(_money(currency, pricing.price), style: text.headlineLarge),
+          ],
+          if (min != null && max != null) ...[
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              'Usually ${_money(currency, min)} to ${_fmt(max)}',
+              style: text.bodyMedium!.copyWith(color: c.textSecondary),
+            ),
+          ],
+          if (lines.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            const Divider(),
+            const SizedBox(height: AppSpacing.sm),
+            for (final line in lines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        line.key,
+                        style: text.bodyMedium!.copyWith(
+                          color: c.textSecondary,
+                        ),
+                      ),
+                    ),
+                    Text(line.value, style: text.labelLarge),
+                  ],
+                ),
               ),
+          ] else if (pricing.summary != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              pricing.summary!,
+              style: text.bodyMedium!.copyWith(color: c.textSecondary),
             ),
-            child: Row(
-              children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        theme.colorScheme.primary,
-                        theme.colorScheme.primary.withValues(alpha: 0.8),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(11),
-                    boxShadow: [
-                      BoxShadow(
-                        color: theme.colorScheme.primary.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: const Icon(Icons.payments_rounded,
-                      color: Colors.white, size: 20),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  'Pricing Estimate',
-                  style: GoogleFonts.dmSans(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          // Price display
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (pricing.price != null) ...[
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          '${pricing.currency ?? "PKR"} ${pricing.price}',
-                          style: GoogleFonts.dmSans(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w800,
-                            color: theme.colorScheme.onSurface,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          'estimated',
-                          style: GoogleFonts.dmSans(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w500,
-                            color: theme.colorScheme.primary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                ],
-
-                if (pricing.range != null) ...[
-                  Text(
-                    'Range: ${pricing.range!["min"] ?? "?"} – ${pricing.range!["max"] ?? "?"} ${pricing.range!["currency"] ?? "PKR"}',
-                    style: GoogleFonts.dmSans(
-                      fontSize: 12,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
-
-                if (pricing.summary != null) ...[
-                  Text(
-                    pricing.summary!,
-                    style: GoogleFonts.dmSans(
-                      fontSize: 13,
-                      color: theme.colorScheme.onSurface,
-                      height: 1.5,
-                    ),
-                    softWrap: true,
-                  ),
-                  const SizedBox(height: 8),
-                ],
-
-                if (pricing.breakdown != null &&
-                    pricing.breakdown!.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: isDark ? 0.3 : 0.5),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Breakdown',
-                          style: GoogleFonts.dmSans(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: theme.colorScheme.primary,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        ...pricing.breakdown!.entries.map(
-                          (e) => Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    e.key,
-                                    style: GoogleFonts.dmSans(
-                                      fontSize: 12,
-                                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Text(
-                                  '${e.value}',
-                                  style: GoogleFonts.dmSans(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: theme.colorScheme.onSurface,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
+          ],
         ],
       ),
     );

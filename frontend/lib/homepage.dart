@@ -1,321 +1,299 @@
-import 'dart:ui';
+import 'package:chatbotui/design/design.dart';
 import 'package:chatbotui/login_page.dart';
+import 'package:chatbotui/widgets/agent_stages.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-class HomePage extends StatefulWidget {
+/// Pre-login landing page.
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
+  static const _exampleRequest =
+      'I need an electrician in Bahria Town Rawalpindi to fix a faulty '
+      'circuit. My budget is Rs. 3,000.';
 
-class _HomePageState extends State<HomePage>
-    with SingleTickerProviderStateMixin {
-  late AnimationController pulseController;
-  late Animation<double> pulseAnim;
-
-  // ── colour palette ─────────────────────────────────────────
-  static const Color kPurple900 = Color(0xFF1E1B4B);
-  static const Color kPurple700 = Color(0xFF4C1D95);
-  static const Color kPurple400 = Color(0xFF7C3AED);
-  static const Color kPurple300 = Color(0xFFA78BFA);
-  static const Color kPurple200 = Color(0xFFC4B5FD);
-  static const Color kPurple100 = Color(0xFFDDD6FE);
-  static const Color kPurple50 = Color(0xFFEDE9FE);
-
-  @override
-  void initState() {
-    super.initState();
-    pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 2),
-    )..repeat(reverse: true);
-
-    pulseAnim = Tween<double>(begin: 0.95, end: 1.05).animate(
-      CurvedAnimation(parent: pulseController, curve: Curves.easeInOut),
+  void _openLogin(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
     );
   }
 
   @override
-  void dispose() {
-    pulseController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          // soft lavender gradient at the top
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              height: 360,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFFF3F0FF), Colors.white],
-                ),
-              ),
-            ),
-          ),
+    final size = Responsive.sizeOf(context);
+    final isDesktop = size == ScreenSize.desktop;
+    final c = context.appColors;
 
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 50),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // ── title ──────────────────────────────────
-                  RichText(
-                    text: TextSpan(
+    final header = _TopBar(onSignIn: () => _openLogin(context));
+    final hero = _Hero(
+      size: size,
+      onGetStarted: isDesktop ? () => _openLogin(context) : null,
+    );
+    const example = _ExampleCard(text: _exampleRequest);
+    const stages = _HowItWorksCard();
+
+    if (isDesktop) {
+      return Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              header,
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
+                  child: ContentWidth(
+                    maxWidth: 1200,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TextSpan(
-                          text: "SERVIS ",
-                          style: GoogleFonts.archivoBlack(
-                            color: kPurple900,
-                            fontSize: 52,
-                            fontWeight: FontWeight.w700,
-                            height: 1.1,
+                        Expanded(
+                          flex: 11,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.xl),
+                            child: hero,
                           ),
                         ),
-                        TextSpan(
-                          text: "AI",
-                          style: GoogleFonts.oswald(
-                            color: kPurple400,
-                            fontSize: 52,
-                            fontWeight: FontWeight.w700,
-                            height: 1.1,
+                        const SizedBox(width: AppSpacing.xxl + AppSpacing.md),
+                        const Expanded(
+                          flex: 9,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              example,
+                              SizedBox(height: AppSpacing.md),
+                              stages,
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
-                  const SizedBox(height: 10),
-
-                  // ── subtitle ───────────────────────────────
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32),
-                    child: Text(
-                      "Service at your doorstep,\nin a single prompt.",
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.dmSans(
-                        color: const Color(0xFF6B7280),
-                        fontSize: 20,
-                        fontWeight: FontWeight.w400,
-                        height: 1.65,
-                      ),
+    // Mobile and tablet: single column with a floating bottom CTA.
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                header,
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.only(
+                      top: size == ScreenSize.tablet
+                          ? AppSpacing.xxl
+                          : AppSpacing.lg,
+                      // Leaves room for the floating CTA.
+                      bottom: 120,
                     ),
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  // ── animated orb ───────────────────────────
-                  ScaleTransition(
-                    scale: pulseAnim,
-                    child: SizedBox(
-                      width: 200,
-                      height: 200,
-                      child: Stack(
-                        alignment: Alignment.center,
+                    child: ContentWidth(
+                      maxWidth: 720,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          // outer ring
-                          Container(
-                            width: 200,
-                            height: 200,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: kPurple300.withOpacity(0.4),
-                                width: 1.5,
-                              ),
-                            ),
-                          ),
-                          // middle ring
-                          Container(
-                            width: 160,
-                            height: 160,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: kPurple300.withOpacity(0.6),
-                                width: 1.5,
-                              ),
-                            ),
-                          ),
-                          // inner ring
-                          Container(
-                            width: 120,
-                            height: 120,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: kPurple200.withOpacity(0.8),
-                                width: 1.5,
-                              ),
-                            ),
-                          ),
-                          // bot face — white core with purple accents
-                          Container(
-                            width: 88,
-                            height: 88,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white,
-                              border: Border.all(color: kPurple200, width: 2),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: kPurple50,
-                                  blurRadius: 0,
-                                  spreadRadius: 12,
-                                ),
-                                BoxShadow(
-                                  color: const Color.fromARGB(
-                                    255,
-                                    155,
-                                    124,
-                                    249,
-                                  ).withOpacity(0.9),
-                                  blurRadius: 24,
-                                  spreadRadius: 12,
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    _buildEye(),
-                                    const SizedBox(width: 12),
-                                    _buildEye(),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-                                Container(
-                                  width: 22,
-                                  height: 5,
-                                  decoration: BoxDecoration(
-                                    color: kPurple200,
-                                    borderRadius: const BorderRadius.only(
-                                      bottomLeft: Radius.circular(8),
-                                      bottomRight: Radius.circular(8),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                          hero,
+                          const SizedBox(height: AppSpacing.xl),
+                          example,
+                          const SizedBox(height: AppSpacing.md),
+                          stages,
                         ],
                       ),
                     ),
                   ),
-
-                  const SizedBox(height: 30),
-
-                  // ── hint text ──────────────────────────────
-                  Text(
-                    "Get instant services in a single prompt",
-                    style: GoogleFonts.dmSans(
-                      color: kPurple300,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      letterSpacing: 0.1,
+                ),
+              ],
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [c.background.withValues(alpha: 0), c.background],
+                    stops: const [0, 0.45],
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    top: AppSpacing.xl,
+                    bottom: AppSpacing.md,
+                  ),
+                  child: ContentWidth(
+                    maxWidth: 560,
+                    child: PillButton(
+                      label: 'Get started',
+                      expand: true,
+                      floating: true,
+                      onPressed: () => _openLogin(context),
                     ),
                   ),
-
-                  const Spacer(),
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
-                    child: ClipRRect(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: kPurple400.withOpacity(1),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: kPurple400.withOpacity(0.3),
-                            width: 1.5,
-                          ),
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(20),
-                            splashColor: kPurple100.withOpacity(0.4),
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const LoginScreen(),
-                                ),
-                              );
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 16,
-                                horizontal: 24,
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    "Get Started",
-                                    style: GoogleFonts.dmSans(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white,
-                                      letterSpacing: 0.2,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Container(
-                                    width: 26,
-                                    height: 26,
-                                    decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: kPurple400,
-                                    ),
-                                    child: const Icon(
-                                      Icons.arrow_forward,
-                                      color: Colors.white,
-                                      size: 14,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.onSignIn});
+
+  final VoidCallback onSignIn;
+
+  @override
+  Widget build(BuildContext context) {
+    return ContentWidth(
+      maxWidth: 1200,
+      child: SizedBox(
+        height: 64,
+        child: Row(
+          children: [
+            const Expanded(
+              child: Align(alignment: Alignment.centerLeft, child: BrandMark()),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            TextButton(onPressed: onSignIn, child: const Text('Sign in')),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Hero extends StatelessWidget {
+  const _Hero({required this.size, this.onGetStarted});
+
+  final ScreenSize size;
+
+  /// Shown as an inline button when not null (desktop). Mobile and tablet
+  /// use the floating bottom CTA instead.
+  final VoidCallback? onGetStarted;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final c = context.appColors;
+    final display = switch (size) {
+      ScreenSize.mobile => text.displaySmall!,
+      ScreenSize.tablet => text.displayMedium!,
+      ScreenSize.desktop => text.displayLarge!,
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const StatusPill(
+          label: 'Multi-agent service assistant',
+          tone: StatusTone.accent,
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Semantics(
+          header: true,
+          child: Text.rich(
+            TextSpan(
+              children: [
+                const TextSpan(text: 'One prompt.\n'),
+                TextSpan(
+                  text: 'Multiple intelligent agents.\n',
+                  style: TextStyle(color: c.primary),
+                ),
+                const TextSpan(text: 'The right service provider.'),
+              ],
+            ),
+            style: display,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Text(
+            'Describe the service you need in English, Urdu or Roman Urdu. '
+            'Servis AI\'s agents understand your request, find nearby '
+            'professionals, compare them and prepare a price estimate. '
+            'Nothing is booked until you confirm.',
+            style: text.bodyLarge!.copyWith(color: c.textMuted),
+          ),
+        ),
+        if (onGetStarted != null) ...[
+          const SizedBox(height: AppSpacing.xl),
+          PillButton(
+            label: 'Get started',
+            floating: true,
+            onPressed: onGetStarted,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ExampleCard extends StatelessWidget {
+  const _ExampleCard({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final c = context.appColors;
+    return AppCard(
+      elevated: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const IconTile(icon: Icons.chat_bubble_outline_rounded, size: 36),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  'A request can be as simple as',
+                  style: t.titleSmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text('“$text”', style: t.headlineSmall),
+          const SizedBox(height: AppSpacing.md),
+          const Divider(),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'Roman Urdu works too: “Mera AC kharab hai, G-13 Islamabad mein '
+            'repair chahiye.”',
+            style: t.bodySmall!.copyWith(color: c.textSecondary),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildEye() {
-    return Container(
-      width: 12,
-      height: 12,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: kPurple400,
-        boxShadow: [
-          BoxShadow(color: kPurple300.withOpacity(0.5), blurRadius: 6),
+class _HowItWorksCard extends StatelessWidget {
+  const _HowItWorksCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('How it works', style: t.titleMedium),
+          const SizedBox(height: AppSpacing.md + AppSpacing.xxs),
+          const AgentStageList(stages: [...kOrchestrateStages, kBookingStage]),
         ],
       ),
     );

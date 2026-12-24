@@ -1,0 +1,994 @@
+{
+ "status": "results_ready",
+ "fallback_response": null,
+ "completion_evidence": null,
+ "cancellation_fallback": null,
+ "payment_fallback": null,
+ "request_understanding": {
+  "service_type": "biryani",
+  "issue_description": "need biryani",
+  "location": "Bahria Town Phase 8, Punjab Villas 5",
+  "datetime_preference": null,
+  "urgency": "unknown",
+  "language_detected": "english",
+  "confidence": 0.9,
+  "missing_fields": [],
+  "clarification_question": null,
+  "category": "food",
+  "search_item": "biryani",
+  "resolved_location": {
+   "label": "Phase 8 Bahria Town, Rawalpindi",
+   "precision": "area",
+   "note": "We couldn't find Punjab Villas 5, so results are around Bahria Town Phase 8.",
+   "lat": 33.4786425,
+   "lng": 73.07889569999999
+  }
+ },
+ "selected_provider": {
+  "name": "Taj Mahal Restaurant & Biryani House",
+  "address": "Plot no 13 basement hall, overseas 05 commercial, 05, Overseas, commercial Phase 08 Bahria Town, Rawalpindi",
+  "rating": 4.7,
+  "distance_km": 3.48,
+  "matching_score": 0.786,
+  "source": "google_places",
+  "rating_estimated": false,
+  "metrics_estimated": false,
+  "category_label": "Barbecue restaurant",
+  "match_reason": "Biryani is in the name. Rated 4.7 from 56 reviews, 3.5 km by road (about 5 min drive), open now.",
+  "distance_type": "road",
+  "travel_time_min": 5,
+  "rating_verified": true,
+  "phone": "0300 2849371",
+  "place_id": "ChIJHXw5O1CN3zgR91OHxv0xkGU",
+  "rating_count": 56,
+  "phone_international": "+92 300 2849371",
+  "website": null,
+  "maps_url": "https://maps.google.com/?cid=7318404360504300535&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "menu_url": null,
+  "open_now": true,
+  "hours_today": "Tuesday: 10:00 AM – 3:00 AM",
+  "opening_hours": [
+   "Monday: 10:00 AM – 3:00 AM",
+   "Tuesday: 10:00 AM – 3:00 AM",
+   "Wednesday: 10:00 AM – 3:00 AM",
+   "Thursday: 10:00 AM – 3:00 AM",
+   "Friday: 10:00 AM – 3:00 AM",
+   "Saturday: 10:00 AM – 3:00 AM",
+   "Sunday: 10:00 AM – 3:00 AM"
+  ],
+  "price_level": "Inexpensive",
+  "price_range": "Rs 1-1,000",
+  "services": [
+   "Dine-in",
+   "Takeaway",
+   "Delivery"
+  ],
+  "summary": null
+ },
+ "top_matches": [
+  {
+   "name": "Taj Mahal Restaurant & Biryani House",
+   "rating": 4.7,
+   "distance_km": 3.48,
+   "matching_score": 0.786,
+   "address": "Plot no 13 basement hall, overseas 05 commercial, 05, Overseas, commercial Phase 08 Bahria Town, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.76,
+    "review_score": 0.59,
+    "distance_score": 0.77,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Barbecue restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.7 from 56 reviews, 3.5 km by road (about 5 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 5,
+   "rating_verified": true,
+   "phone": "0300 2849371",
+   "place_id": "ChIJHXw5O1CN3zgR91OHxv0xkGU",
+   "rating_count": 56,
+   "phone_international": "+92 300 2849371",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=7318404360504300535&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 10:00 AM – 3:00 AM",
+   "opening_hours": [
+    "Monday: 10:00 AM – 3:00 AM",
+    "Tuesday: 10:00 AM – 3:00 AM",
+    "Wednesday: 10:00 AM – 3:00 AM",
+    "Thursday: 10:00 AM – 3:00 AM",
+    "Friday: 10:00 AM – 3:00 AM",
+    "Saturday: 10:00 AM – 3:00 AM",
+    "Sunday: 10:00 AM – 3:00 AM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "AlMadina Karachi Biryani",
+   "rating": 4.9,
+   "distance_km": 4.04,
+   "matching_score": 0.757,
+   "address": "Shop no 2 plaza, 54 Hub commercial, opposite Bahria Hospital OPD Gate, Bahria Safari Valley Phase 8 Bahria Safari Valley, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.74,
+    "review_score": 0.46,
+    "distance_score": 0.73,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.9 from 23 reviews, 4 km by road (about 6 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 6,
+   "rating_verified": true,
+   "phone": "0300 6765214",
+   "place_id": "ChIJ60opmbrt3zgR9rK2Jpk701g",
+   "rating_count": 23,
+   "phone_international": "+92 300 6765214",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=6400525024389149430&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:00 AM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 12:00 AM",
+    "Tuesday: 11:00 AM – 12:00 AM",
+    "Wednesday: 11:00 AM – 12:00 AM",
+    "Thursday: 11:00 AM – 12:00 AM",
+    "Friday: 11:00 AM – 12:00 AM",
+    "Saturday: 11:00 AM – 12:00 AM",
+    "Sunday: 11:00 AM – 12:00 AM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Karachi chaman biryani",
+   "rating": 4.8,
+   "distance_km": 6.69,
+   "matching_score": 0.737,
+   "address": "Bahria town / phase 7, shop 4 / plaza 41, Plaza 41, Bahria Intellectual Village Bahria Town Intellectual Village, Rawalpindi, 44000",
+   "matching_scores": {
+    "rating_score": 0.8,
+    "review_score": 0.6,
+    "distance_score": 0.55,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Asian restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.8 from 63 reviews, 6.7 km by road (about 8 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 8,
+   "rating_verified": true,
+   "phone": "0310 2509900",
+   "place_id": "ChIJw53oSLXt3zgReH1JX0Q3_PU",
+   "rating_count": 63,
+   "phone_international": "+92 310 2509900",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=17725103000219385208&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 9:00 AM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 9:00 AM – 12:00 AM",
+    "Tuesday: 9:00 AM – 12:00 AM",
+    "Wednesday: 9:00 AM – 12:00 AM",
+    "Thursday: 9:00 AM – 12:00 AM",
+    "Friday: 9:00 AM – 12:00 AM",
+    "Saturday: 9:00 AM – 12:00 AM",
+    "Sunday: 9:00 AM – 12:00 AM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Karachi student biryani & pulao centre",
+   "rating": 4.1,
+   "distance_km": 2.13,
+   "matching_score": 0.736,
+   "address": "Bahria Town, Sector C, Phase 8 Phase 8 dolphin Chowk, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.53,
+    "review_score": 0.49,
+    "distance_score": 0.86,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Pakistani restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.1 from 29 reviews, 2.1 km by road (about 4 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 4,
+   "rating_verified": true,
+   "phone": "0343 7523126",
+   "place_id": "ChIJwz08OgCN3zgRC6PTIf7zQx0",
+   "rating_count": 29,
+   "phone_international": "+92 343 7523126",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=2108797323354284811&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 9:00 AM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 9:00 AM – 12:00 AM",
+    "Tuesday: 9:00 AM – 12:00 AM",
+    "Wednesday: 9:00 AM – 12:00 AM",
+    "Thursday: 9:00 AM – 12:00 AM",
+    "Friday: 9:00 AM – 12:00 AM",
+    "Saturday: 9:00 AM – 12:00 AM",
+    "Sunday: 9:00 AM – 12:00 AM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Mian G Karachi Chicken Biryani",
+   "rating": 4.8,
+   "distance_km": 7.1,
+   "matching_score": 0.733,
+   "address": "DHA Phase 1, Sector F Bahria Phase 7, Rawalpindi, 44000",
+   "matching_scores": {
+    "rating_score": 0.81,
+    "review_score": 0.62,
+    "distance_score": 0.53,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Indian restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.8 from 69 reviews, 7.1 km by road (about 8 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 8,
+   "rating_verified": true,
+   "phone": "0337 9689922",
+   "place_id": "ChIJS5rRBtXt3zgRo9cnEGY-8lQ",
+   "rating_count": 69,
+   "phone_international": "+92 337 9689922",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=6121023451628558243&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 12:00 PM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 12:00 PM – 12:00 AM",
+    "Tuesday: 12:00 PM – 12:00 AM",
+    "Wednesday: 12:00 PM – 12:00 AM",
+    "Thursday: 12:00 PM – 12:00 AM",
+    "Friday: 12:00 PM – 12:00 AM",
+    "Saturday: 12:00 PM – 12:00 AM",
+    "Sunday: 12:00 PM – 12:00 AM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Delivery",
+    "Reservations"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Karachi Bombay Biryani",
+   "rating": 4.5,
+   "distance_km": 5.49,
+   "matching_score": 0.73,
+   "address": "Rafi commercial, near wazir cash and carry, Rafi Commerical Phase 8 Bahria Town, Rawalpindi, 46220",
+   "matching_scores": {
+    "rating_score": 0.69,
+    "review_score": 0.62,
+    "distance_score": 0.63,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Indian restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.5 from 69 reviews, 5.5 km by road (about 8 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 8,
+   "rating_verified": true,
+   "phone": "0331 5032547",
+   "place_id": "ChIJjfpeKtjz3zgR5wnkntmhhDE",
+   "rating_count": 69,
+   "phone_international": "+92 331 5032547",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=3568154760829995495&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:30 AM – 11:00 PM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 11:00 PM",
+    "Tuesday: 11:30 AM – 11:00 PM",
+    "Wednesday: 11:30 AM – 11:00 PM",
+    "Thursday: 11:00 AM – 11:00 PM",
+    "Friday: 11:00 AM – 11:00 PM",
+    "Saturday: 11:00 AM – 11:00 PM",
+    "Sunday: 11:00 AM – 11:00 PM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Karachi student biryani and murgh paleio center",
+   "rating": 2.0,
+   "distance_km": 0.0,
+   "matching_score": 0.709,
+   "address": "Bahria Town phase 8 hub commercial Hub, commercial Phase 8 Bahria Town, Rawalpindi, 00000",
+   "matching_scores": {
+    "rating_score": 0.41,
+    "review_score": 0.16,
+    "distance_score": 1.0,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Restaurant",
+   "match_reason": "Biryani is in the name. Rated 2.0 from 2 reviews, less than 0.1 km by road (about 1 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 1,
+   "rating_verified": true,
+   "phone": "0329 5415143",
+   "place_id": "ChIJv_n7TXON3zgRqLtHucaBEuU",
+   "rating_count": 2,
+   "phone_international": "+92 329 5415143",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=16506398274778282920&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 10:00 AM – 1:00 AM",
+   "opening_hours": [
+    "Monday: 10:00 AM – 1:00 AM",
+    "Tuesday: 10:00 AM – 1:00 AM",
+    "Wednesday: 10:00 AM – 1:00 AM",
+    "Thursday: 10:00 AM – 1:00 AM",
+    "Friday: 10:00 AM – 1:00 AM",
+    "Saturday: 10:00 AM – 1:00 AM",
+    "Sunday: 10:00 AM – 1:00 AM"
+   ],
+   "price_level": null,
+   "price_range": null,
+   "services": [
+    "Dine-in",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Biryani Hub Bahria Town Phase 7",
+   "rating": 3.9,
+   "distance_km": 5.74,
+   "matching_score": 0.689,
+   "address": "￼ Shop G6, Spring North، G39P+87W, Phase 7 Bahria Town, Islamabad, 46000",
+   "matching_scores": {
+    "rating_score": 0.45,
+    "review_score": 0.98,
+    "distance_score": 0.62,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Indian restaurant",
+   "match_reason": "Biryani is in the name. Rated 3.9 from 881 reviews, 5.7 km by road (about 7 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 7,
+   "rating_verified": true,
+   "phone": "0321 2756194",
+   "place_id": "ChIJNQVRwqOT3zgR6cMsCdM7VEU",
+   "rating_count": 881,
+   "phone_international": "+92 321 2756194",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=4995683664238789609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:00 AM – 4:00 AM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 4:00 AM",
+    "Tuesday: 11:00 AM – 4:00 AM",
+    "Wednesday: 11:00 AM – 4:00 AM",
+    "Thursday: 11:00 AM – 4:00 AM",
+    "Friday: 11:00 AM – 4:00 AM",
+    "Saturday: 11:00 AM – 4:00 AM",
+    "Sunday: 11:00 AM – 4:00 AM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Karachi Naseeb Bombay Biryani bahira town phase 7",
+   "rating": 4.1,
+   "distance_km": 5.95,
+   "matching_score": 0.688,
+   "address": "Bahria Intellectual Village Phase VII, Rawalpindi, 46220",
+   "matching_scores": {
+    "rating_score": 0.54,
+    "review_score": 0.74,
+    "distance_score": 0.6,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Chicken restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.1 from 163 reviews, 6 km by road (about 7 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 7,
+   "rating_verified": true,
+   "phone": "0308 1570668",
+   "place_id": "ChIJ-_ybkniT3zgRTnlbqLSwGRQ",
+   "rating_count": 163,
+   "phone_international": "+92 308 1570668",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=1448383045141494094&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 12:30 – 11:00 PM",
+   "opening_hours": [
+    "Monday: 12:30 – 11:00 PM",
+    "Tuesday: 12:30 – 11:00 PM",
+    "Wednesday: 12:30 – 11:00 PM",
+    "Thursday: 12:30 – 11:00 PM",
+    "Friday: 12:30 – 11:00 PM",
+    "Saturday: 12:30 – 11:00 PM",
+    "Sunday: 12:30 – 11:00 PM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery",
+    "Reservations"
+   ],
+   "summary": null
+  },
+  {
+   "name": "Karachi Student Biryani & Yakhni Pulao",
+   "rating": 4.8,
+   "distance_km": 10.71,
+   "matching_score": 0.665,
+   "address": "Street 19, Adiyala Rd, main markaz Sector 1 Gulshan Abad, Rawalpindi",
+   "matching_scores": {
+    "rating_score": 0.82,
+    "review_score": 0.64,
+    "distance_score": 0.29,
+    "open_score": 1.0,
+    "relevance_score": 0.85
+   },
+   "source": "google_places",
+   "category_label": "Pakistani restaurant",
+   "match_reason": "Biryani is in the name. Rated 4.8 from 80 reviews, 10.7 km by road (about 16 min drive), open now.",
+   "distance_type": "road",
+   "travel_time_min": 16,
+   "rating_verified": true,
+   "phone": "0340 8565473",
+   "place_id": "ChIJs1qYFEuT3zgRbTT5fj1el8s",
+   "rating_count": 80,
+   "phone_international": "+92 340 8565473",
+   "website": null,
+   "maps_url": "https://maps.google.com/?cid=14670297929398957165&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "menu_url": null,
+   "open_now": true,
+   "hours_today": "Tuesday: 11:00 AM – 12:00 AM",
+   "opening_hours": [
+    "Monday: 11:00 AM – 12:00 AM",
+    "Tuesday: 11:00 AM – 12:00 AM",
+    "Wednesday: 11:00 AM – 12:00 AM",
+    "Thursday: 11:00 AM – 12:00 AM",
+    "Friday: 11:00 AM – 12:00 AM",
+    "Saturday: 11:00 AM – 12:00 AM",
+    "Sunday: 11:00 AM – 12:00 AM"
+   ],
+   "price_level": "Inexpensive",
+   "price_range": "Rs 1-1,000",
+   "services": [
+    "Dine-in",
+    "Takeaway",
+    "Delivery"
+   ],
+   "summary": null
+  }
+ ],
+ "matching_reason": "Rated 4.7 from 56 reviews, 3.5 km by road and open now.",
+ "recommendations": {
+  "best_match_id": "ChIJHXw5O1CN3zgR91OHxv0xkGU",
+  "best_match_reason": "Rated 4.7 from 56 reviews, 3.5 km by road and open now.",
+  "order_best": [
+   "ChIJHXw5O1CN3zgR91OHxv0xkGU",
+   "ChIJ60opmbrt3zgR9rK2Jpk701g",
+   "ChIJw53oSLXt3zgReH1JX0Q3_PU",
+   "ChIJwz08OgCN3zgRC6PTIf7zQx0",
+   "ChIJS5rRBtXt3zgRo9cnEGY-8lQ",
+   "ChIJjfpeKtjz3zgR5wnkntmhhDE",
+   "ChIJv_n7TXON3zgRqLtHucaBEuU",
+   "ChIJNQVRwqOT3zgR6cMsCdM7VEU",
+   "ChIJ-_ybkniT3zgRTnlbqLSwGRQ",
+   "ChIJs1qYFEuT3zgRbTT5fj1el8s"
+  ],
+  "order_distance": [
+   "ChIJv_n7TXON3zgRqLtHucaBEuU",
+   "ChIJwz08OgCN3zgRC6PTIf7zQx0",
+   "ChIJHXw5O1CN3zgR91OHxv0xkGU",
+   "ChIJ60opmbrt3zgR9rK2Jpk701g",
+   "ChIJjfpeKtjz3zgR5wnkntmhhDE",
+   "ChIJNQVRwqOT3zgR6cMsCdM7VEU",
+   "ChIJ-_ybkniT3zgRTnlbqLSwGRQ",
+   "ChIJw53oSLXt3zgReH1JX0Q3_PU",
+   "ChIJS5rRBtXt3zgRo9cnEGY-8lQ",
+   "ChIJs1qYFEuT3zgRbTT5fj1el8s"
+  ],
+  "order_rating": [
+   "ChIJs1qYFEuT3zgRbTT5fj1el8s",
+   "ChIJS5rRBtXt3zgRo9cnEGY-8lQ",
+   "ChIJw53oSLXt3zgReH1JX0Q3_PU",
+   "ChIJHXw5O1CN3zgR91OHxv0xkGU",
+   "ChIJ60opmbrt3zgR9rK2Jpk701g",
+   "ChIJjfpeKtjz3zgR5wnkntmhhDE",
+   "ChIJ-_ybkniT3zgRTnlbqLSwGRQ",
+   "ChIJwz08OgCN3zgRC6PTIf7zQx0",
+   "ChIJNQVRwqOT3zgR6cMsCdM7VEU",
+   "ChIJv_n7TXON3zgRqLtHucaBEuU"
+  ],
+  "attribution": "Google"
+ },
+ "pricing": null,
+ "booking": null,
+ "lifecycle": null,
+ "agent_trace": [
+  {
+   "step": "intent",
+   "tool_called": "openai/gpt-oss-120b",
+   "duration_ms": 11304,
+   "summary": null,
+   "input": {
+    "message": "I need biryani in Bahria Town Phase 8, Punjab Villas 5."
+   },
+   "output": {
+    "category": "food",
+    "search_item": "biryani",
+    "service_type": "biryani",
+    "issue_description": "need biryani",
+    "location": "Bahria Town Phase 8, Punjab Villas 5",
+    "city": null,
+    "datetime_preference": null,
+    "urgency": "unknown",
+    "budget_sensitivity": "unknown",
+    "job_complexity": "unknown",
+    "constraints": [],
+    "user_preferences": [],
+    "language_detected": "english",
+    "missing_fields": [],
+    "confidence": 0.9,
+    "clarification_question": null
+   }
+  },
+  {
+   "step": "discovery",
+   "tool_called": "google_places_text_search + osrm_route_table",
+   "duration_ms": 793,
+   "summary": "providers_found",
+   "input": {
+    "service_type": "biryani",
+    "search_item": "biryani",
+    "category": "food",
+    "location": "Bahria Town Phase 8, Punjab Villas 5",
+    "city": null
+   },
+   "output": {
+    "status": "providers_found",
+    "providers_count": 20,
+    "source": "google_places",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "request_category": "food",
+    "item_spec": {
+     "key": "biryani",
+     "label": "Biryani",
+     "plural": "biryani places"
+    },
+    "resolved_location": {
+     "label": "Phase 8 Bahria Town, Rawalpindi",
+     "precision": "area",
+     "note": "We couldn't find Punjab Villas 5, so results are around Bahria Town Phase 8.",
+     "lat": 33.4786425,
+     "lng": 73.07889569999999,
+     "matched_part": "Bahria Town Phase 8",
+     "missing_parts": [
+      "Punjab Villas 5"
+     ],
+     "query": "Bahria Town Phase 8",
+     "place_id": "ChIJHw9ee8zy3zgR6wOTMpdNk6A"
+    },
+    "search": {
+     "stats": {
+      "google_requests": 0,
+      "cache_hits": [
+       "location:bahria town phase 8 punjab villas 5",
+       "location:bahria town phase 8",
+       "search:biryani restaurant|33.479|73.079"
+      ]
+     },
+     "text_query": "biryani restaurant",
+     "radius_m": 10000,
+     "places_returned": 20,
+     "skipped_closed": [],
+     "skipped_far": [],
+     "routing": "road"
+    },
+    "providers": [
+     {
+      "name": "AlMadina Karachi Biryani",
+      "distance_km": 4.04,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi Cuizine",
+      "distance_km": 5.58,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Mian G Karachi Chicken Biryani",
+      "distance_km": 7.1,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi Bombay Biryani",
+      "distance_km": 5.49,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi chaman biryani",
+      "distance_km": 6.69,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Zam Zam Karachi Biryani",
+      "distance_km": 4.14,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Biryani Hub Bahria Town Phase 7",
+      "distance_km": 5.74,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi Naseeb Bombay Biryani bahira town phase 7",
+      "distance_km": 5.95,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi Student Biryani & Yakhni Pulao",
+      "distance_km": 10.71,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi student biryani and murgh paleio center",
+      "distance_km": 0.0,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Al Fajar Biryani Bahria Town Phase 7 Rawalpindi",
+      "distance_km": 8.73,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Bitezey",
+      "distance_km": 12.03,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Biryani Hub Bahria Town Phase 4",
+      "distance_km": 15.4,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi student biryani & pulao centre",
+      "distance_km": 2.13,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Rice Hub",
+      "distance_km": 1.26,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi Biryani & BBQ Restaurant اصل لاہوری ناشتہ Asal Lahori Nashta",
+      "distance_km": 18.4,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Taj Mahal Restaurant & Biryani House",
+      "distance_km": 3.48,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Karachi Qalandari Biryani & Pakwan Centre",
+      "distance_km": 22.26,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Biryani & Pulao Restaurant",
+      "distance_km": 18.68,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     },
+     {
+      "name": "Rice Hub Bar-B-Q",
+      "distance_km": 1.28,
+      "distance_type": "road",
+      "evidence": {
+       "types": [
+        "search_result"
+       ],
+       "strength": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "step": "matching",
+   "tool_called": "recommendation_agent (openai/gpt-oss-120b) + type_safety_net + bayesian_rating_order",
+   "duration_ms": 23404,
+   "summary": "Rated 4.7 from 56 reviews, 3.5 km by road and open now.",
+   "input": {
+    "providers_count": 20
+   },
+   "output": {
+    "status": "provider_selected",
+    "selected_provider": "Taj Mahal Restaurant & Biryani House",
+    "matching_score": 0.786,
+    "decision_factors": [
+     "relevance",
+     "rating",
+     "review_count",
+     "distance",
+     "open_now"
+    ],
+    "summary": "Rated 4.7 from 56 reviews, 3.5 km by road and open now.",
+    "recommendation": {
+     "method": "llm",
+     "model": "openai/gpt-oss-120b",
+     "llm_error": null,
+     "reason_source": "llm",
+     "best_override": null,
+     "candidates": 20,
+     "relevant": 15,
+     "rejected": [
+      {
+       "id": "ChIJrWoubg-T3zgR7mBrhFZgbJ8",
+       "name": "Karachi Cuizine",
+       "reason": "No explicit mention of biryani in name or summary."
+      },
+      {
+       "id": "ChIJf_LMlQCT3zgRPLfEKnFX7rc",
+       "name": "Bitezey",
+       "reason": "Name and summary do not indicate biryani."
+      },
+      {
+       "id": "ChIJ09zb-V2N3zgRBbYVoNt8yfc",
+       "name": "Rice Hub",
+       "reason": "Does not mention biryani."
+      },
+      {
+       "id": "ChIJ4V_0tUzt3zgRdBfQ6uyl3Ww",
+       "name": "Karachi Biryani & BBQ Restaurant اصل لاہوری ناشتہ Asal Lahori Nashta",
+       "reason": "No biryani indicated in name or summary."
+      },
+      {
+       "id": "ChIJ-2kknMLz3zgRZj-aid0kH5s",
+       "name": "Rice Hub Bar-B-Q",
+       "reason": "No biryani indicated in name or summary."
+      }
+     ],
+     "duration_ms": 23403,
+     "menu_links": {
+      "sites_checked": 0,
+      "menus_found": 0
+     }
+    },
+    "orders": {
+     "order_best": [
+      "Taj Mahal Restaurant & Biryani House",
+      "AlMadina Karachi Biryani",
+      "Karachi chaman biryani",
+      "Karachi student biryani & pulao centre",
+      "Mian G Karachi Chicken Biryani",
+      "Karachi Bombay Biryani",
+      "Karachi student biryani and murgh paleio center",
+      "Biryani Hub Bahria Town Phase 7",
+      "Karachi Naseeb Bombay Biryani bahira town phase 7",
+      "Karachi Student Biryani & Yakhni Pulao"
+     ],
+     "order_distance": [
+      "Karachi student biryani and murgh paleio center",
+      "Karachi student biryani & pulao centre",
+      "Taj Mahal Restaurant & Biryani House",
+      "AlMadina Karachi Biryani",
+      "Karachi Bombay Biryani",
+      "Biryani Hub Bahria Town Phase 7",
+      "Karachi Naseeb Bombay Biryani bahira town phase 7",
+      "Karachi chaman biryani",
+      "Mian G Karachi Chicken Biryani",
+      "Karachi Student Biryani & Yakhni Pulao"
+     ],
+     "order_rating": [
+      "Karachi Student Biryani & Yakhni Pulao",
+      "Mian G Karachi Chicken Biryani",
+      "Karachi chaman biryani",
+      "Taj Mahal Restaurant & Biryani House",
+      "AlMadina Karachi Biryani",
+      "Karachi Bombay Biryani",
+      "Karachi Naseeb Bombay Biryani bahira town phase 7",
+      "Karachi student biryani & pulao centre",
+      "Biryani Hub Bahria Town Phase 7",
+      "Karachi student biryani and murgh paleio center"
+     ]
+    }
+   }
+  },
+  {
+   "step": "pricing",
+   "tool_called": null,
+   "duration_ms": 1,
+   "summary": "Pricing and booking apply to home services only.",
+   "input": {
+    "request_category": "food"
+   },
+   "output": {
+    "status": "skipped",
+    "summary": "Pricing and booking apply to home services only."
+   }
+  }
+ ]
+}

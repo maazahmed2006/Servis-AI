@@ -1,0 +1,2355 @@
+{
+ "endpoint": "places:searchText",
+ "request": {
+  "textQuery": "gym",
+  "origin": [
+   33.4786425,
+   73.07889569999999
+  ]
+ },
+ "response": {
+  "places": [
+   {
+    "id": "ChIJFSPqHwCN3zgRFq2LFxpSDu8",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0331 9996689",
+    "internationalPhoneNumber": "+92 331 9996689",
+    "formattedAddress": "1st Floor Building, 13 i R Road, Commercial M Phase 8 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.486067999999996,
+     "longitude": 73.0746157
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=17225795896756382998&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 1,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 7:00 AM – 1:00 AM",
+      "Tuesday: 7:00 AM – 1:00 AM",
+      "Wednesday: 7:00 AM – 1:00 AM",
+      "Thursday: 7:00 AM – 1:00 AM",
+      "Friday: 7:00 AM – 1:00 AM",
+      "Saturday: 7:00 AM – 1:00 AM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 37,
+    "displayName": {
+     "text": "THE GYM",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJyapqDL3z3zgRHot1Nl-y2NQ",
+    "types": [
+     "fitness_center",
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0333 6797688",
+    "internationalPhoneNumber": "+92 333 6797688",
+    "formattedAddress": "Sector E Commercial, Phase 8 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.479812599999995,
+     "longitude": 73.0915924
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=15337204653015534366&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://whatsapp.com/channel/0029VaD2Pw5BPzjgUyCMf82e",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 23,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 7:00 AM – 11:30 PM",
+      "Tuesday: 7:00 AM – 11:30 PM",
+      "Wednesday: 7:00 AM – 11:30 PM",
+      "Thursday: 7:00 AM – 11:30 PM",
+      "Friday: 7:00 AM – 11:30 PM",
+      "Saturday: 7:00 AM – 11:30 PM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T18:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 134,
+    "displayName": {
+     "text": "FIT GYM",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Fitness center",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "fitness_center"
+   },
+   {
+    "id": "ChIJ09xGQd3z3zgRgeuCPAVSEsw",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0311 5247979",
+    "internationalPhoneNumber": "+92 311 5247979",
+    "formattedAddress": "F4Q2+W46 - 3rd Floor, Plaza No. 12, Commercial Hub Bahria Town Phase 8 Bahria Safari, Valley, Bahria Safari Valley Safari Valley Commercial Block Bahria Town, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.4898125,
+     "longitude": 73.1003125
+    },
+    "rating": 4.7,
+    "googleMapsUri": "https://maps.google.com/?cid=14704905915761617793&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://beastgym.pk/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 371,
+    "displayName": {
+     "text": "Beast Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJzbBWblyN3zgRoBjXQE5qCfI",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0333 8143466",
+    "internationalPhoneNumber": "+92 333 8143466",
+    "formattedAddress": "UNITED BANK LIMITED (UBL), UPSTAIRS, 50-I COMMERCIAL M.R. ROAD, Bahria Town Phase 8 Extensinon Phase 8 Bahria Town, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.483212,
+     "longitude": 73.0777588
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=17440587916296788128&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 7:00 AM – 12:00 AM",
+      "Tuesday: 7:00 AM – 12:00 AM",
+      "Wednesday: 7:00 AM – 12:00 AM",
+      "Thursday: 7:00 AM – 12:00 AM",
+      "Friday: 7:00 AM – 12:00 AM",
+      "Saturday: 7:00 AM – 12:00 AM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 10,
+    "displayName": {
+     "text": "Lifetime Fitness Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJkS-5XACN3zgRV2DY9r8LlvM",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0336 9873308",
+    "internationalPhoneNumber": "+92 336 9873308",
+    "formattedAddress": "5 Circulation Strip, Ali Block Usman Block Bahria Safari Valley, Rawalpindi",
+    "location": {
+     "latitude": 33.491169,
+     "longitude": 73.077417
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=17552229516831121495&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://arnoldgym.ju.mp/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 6:00 AM – 12:00 AM",
+      "Tuesday: 6:00 AM – 12:00 AM",
+      "Wednesday: 6:00 AM – 12:00 AM",
+      "Thursday: 6:00 AM – 12:00 AM",
+      "Friday: 6:00 AM – 12:00 AM",
+      "Saturday: 6:00 AM – 12:00 AM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 39,
+    "displayName": {
+     "text": "Arnold Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJ1_69eYTz3zgRitfHj131L8M",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0334 9431219",
+    "internationalPhoneNumber": "+92 334 9431219",
+    "formattedAddress": "Fitness Studio gym, near Rainbow Cash and carry, Bahria Safari Valley Safari Valley Commercial Block Bahria Safari Valley, Rawalpindi",
+    "location": {
+     "latitude": 33.490793,
+     "longitude": 73.0979995
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=14064729943494350730&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 13,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 9:00 AM – 8:00 PM",
+      "Tuesday: 9:00 AM – 8:00 PM",
+      "Wednesday: 9:00 AM – 8:00 PM",
+      "Thursday: 9:00 AM – 8:00 PM",
+      "Friday: 9:00 AM – 8:00 PM",
+      "Saturday: 11:00 AM – 1:30 PM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T15:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 153,
+    "displayName": {
+     "text": "Fitness Studio GYM",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJR7bYeynz3zgR8eW42wsdv5A",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0340 4088313",
+    "internationalPhoneNumber": "+92 340 4088313",
+    "formattedAddress": "Sector F Phase 8 Bahria Town, Rawalpindi, 46770",
+    "location": {
+     "latitude": 33.47976080000001,
+     "longitude": 73.09581610000001
+    },
+    "rating": 4.5,
+    "googleMapsUri": "https://maps.google.com/?cid=10430087198781531633&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 55
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 55
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 55
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 55
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 55
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 23,
+        "minute": 55
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 7:00 AM – 11:55 PM",
+      "Tuesday: 7:00 AM – 11:55 PM",
+      "Wednesday: 7:00 AM – 11:55 PM",
+      "Thursday: 7:00 AM – 11:55 PM",
+      "Friday: 7:00 AM – 11:55 PM",
+      "Saturday: 7:00 AM – 11:55 PM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T18:55:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 51,
+    "displayName": {
+     "text": "ZAIN's GYM",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJh17FCADz3zgRPubM8MFkNnE",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0336 9203555",
+    "internationalPhoneNumber": "+92 336 9203555",
+    "formattedAddress": "F4Q2+W46 . BAHRIA phase 8. Old commercial hub. Building # 12. Second floor . Facing, Phase 8 Umar Block Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.489778,
+     "longitude": 73.1002583
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=8157818559159658046&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 20,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 6,
+        "minute": 30
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 6,
+        "minute": 30
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 6,
+        "minute": 30
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 6,
+        "minute": 30
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 6,
+        "minute": 30
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 6,
+        "minute": 30
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 6:30 AM – 12:00 AM",
+      "Tuesday: 6:30 AM – 12:00 AM",
+      "Wednesday: 6:30 AM – 12:00 AM",
+      "Thursday: 6:30 AM – 12:00 AM",
+      "Friday: 6:30 AM – 12:00 AM",
+      "Saturday: 6:30 AM – 12:00 AM",
+      "Sunday: 10:00 AM – 8:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 91,
+    "displayName": {
+     "text": "CORE PHYSIQUE GYM",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJMatuPQCN3zgRGlS00UZb9jc",
+    "types": [
+     "gym",
+     "fitness_center",
+     "yoga_studio",
+     "sports_club",
+     "sports_activity_location",
+     "consultant",
+     "association_or_organization",
+     "health",
+     "point_of_interest",
+     "service",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 2714670",
+    "internationalPhoneNumber": "+92 51 2714670",
+    "formattedAddress": "Business District Bahria, Town, 8 Phase, Bahria Business District Business District Bahria Town, Rawalpindi, 46620",
+    "location": {
+     "latitude": 33.498151899999996,
+     "longitude": 73.0720594
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=4032510876080952346&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://wa.me/923335399044?text=I%20found%20you%20on%20Google%20Maps",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 79,
+    "displayName": {
+     "text": "Vision Fitness",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJU3hHVLGN3zgReX-cFrBeGog",
+    "types": [
+     "gym",
+     "fitness_center",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "First Floor, Overseas Commercial Plaza, 5 Sector, Bahria Greens Sector 5 Bahria Greens, Rawalpindi, 44330",
+    "location": {
+     "latitude": 33.502148399999996,
+     "longitude": 73.0707001
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=9807255248939286393&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://www.instagram.com/_reforge?igsh=MXEyd21vc2xpeDF6cA%3D%3D&utm_source=qr",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 14,
+        "minute": 15
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 22,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 6:00 AM – 11:00 PM",
+      "Tuesday: 6:00 AM – 11:00 PM",
+      "Wednesday: 6:00 AM – 11:00 PM",
+      "Thursday: 6:00 AM – 11:00 PM",
+      "Friday: 6:00 – 11:00 AM, 2:15 – 11:00 PM",
+      "Saturday: 6:00 AM – 10:00 PM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T18:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 182,
+    "displayName": {
+     "text": "Reforge",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJEUpZBWqT3zgRZkRK6dcTcsA",
+    "types": [
+     "gym",
+     "fitness_center",
+     "sports_club",
+     "school",
+     "sports_activity_location",
+     "educational_institution",
+     "association_or_organization",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0327 7766229",
+    "internationalPhoneNumber": "+92 327 7766229",
+    "formattedAddress": "PLOT NO 11, TOWER SECTOR, springs, BAHRIA SPRINGS COMMERCIAL, STREET EIFFLE Bahria, PHASE 7 Sector 1 Bahria Greens, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.5159666,
+     "longitude": 73.0848145
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=13867168020680033382&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 5,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 5,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 5,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 5,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 5,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 5,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 5:00 AM – 1:00 AM",
+      "Tuesday: 5:00 AM – 1:00 AM",
+      "Wednesday: 5:00 AM – 1:00 AM",
+      "Thursday: 5:00 AM – 1:00 AM",
+      "Friday: 5:00 AM – 1:00 AM",
+      "Saturday: 5:00 AM – 12:00 AM",
+      "Sunday: 1:00 – 11:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 57,
+    "displayName": {
+     "text": "GEN Z FITNESS CLUB",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJ8_9XOQDz3zgRXBOfroM-8bM",
+    "types": [
+     "gym",
+     "fitness_center",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0300 7895677",
+    "internationalPhoneNumber": "+92 300 7895677",
+    "formattedAddress": "Ali Haider Ave, Bahria Safari Valley Phase 8 Bahria Town, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.4913105,
+     "longitude": 73.09379640000002
+    },
+    "rating": 4.6,
+    "googleMapsUri": "https://maps.google.com/?cid=12966213537467667292&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://www.maxfitnessgym.online/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 23,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 7:00 AM – 11:30 PM",
+      "Tuesday: 7:00 AM – 11:30 PM",
+      "Wednesday: 7:00 AM – 11:30 PM",
+      "Thursday: 7:00 AM – 11:30 PM",
+      "Friday: 7:00 AM – 11:30 PM",
+      "Saturday: 7:00 AM – 11:30 PM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T18:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 22,
+    "displayName": {
+     "text": "Max fitness",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJ01QVitrz3zgR2BWuvC0QCrE",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0323 5400158",
+    "internationalPhoneNumber": "+92 323 5400158",
+    "formattedAddress": "Plot # 15 Umer Avenue, Commercial Safari Valley Commercial Block Bahria Safari Valley, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.4894154,
+     "longitude": 73.0999427
+    },
+    "rating": 3.9,
+    "googleMapsUri": "https://maps.google.com/?cid=12757026683105449432&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 7:00 AM – 12:00 AM",
+      "Tuesday: 7:00 AM – 12:00 AM",
+      "Wednesday: 7:00 AM – 12:00 AM",
+      "Thursday: 7:00 AM – 12:00 AM",
+      "Friday: 7:00 AM – 12:00 AM",
+      "Saturday: 7:00 AM – 12:00 AM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 50,
+    "displayName": {
+     "text": "Stack Fitness Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJQzZGv3CN3zgRZmPS8fcmTMI",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0320 1575095",
+    "internationalPhoneNumber": "+92 320 1575095",
+    "formattedAddress": "Business District, 1st floor, Concept Heights, Bahria Business District Phase 8 Bahria Town, Rawalpindi, 46620",
+    "location": {
+     "latitude": 33.4985342,
+     "longitude": 73.07741779999999
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=14000608187943904102&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "http://www.nafitnessclub.com/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 22,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 22,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 7:00 AM – 10:00 PM",
+      "Tuesday: 7:00 AM – 10:00 PM",
+      "Wednesday: 7:00 AM – 10:00 PM",
+      "Thursday: 7:00 AM – 10:00 PM",
+      "Friday: 7:00 AM – 10:00 PM",
+      "Saturday: 7:00 AM – 10:00 PM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T17:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 10,
+    "displayName": {
+     "text": "NA Fitness Club",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJGfLsjFbs3zgRTyKJ4HyRP9I",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0312 9108545",
+    "internationalPhoneNumber": "+92 312 9108545",
+    "formattedAddress": "First Floor, Zong / Telenor Franchise, Main PWD Rd, behind Al-Noor Chemist, Block A Police Foundation, Islamabad, 44000",
+    "location": {
+     "latitude": 33.5671219,
+     "longitude": 73.138402
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=15149987637026693711&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 23,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 6:00 AM – 11:30 PM",
+      "Tuesday: 6:00 AM – 11:30 PM",
+      "Wednesday: 6:00 AM – 11:30 PM",
+      "Thursday: 6:00 AM – 11:30 PM",
+      "Friday: 6:00 AM – 11:30 PM",
+      "Saturday: 6:00 AM – 11:30 PM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T18:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 501,
+    "displayName": {
+     "text": "Xtreme Fitness Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJtdzUcgDt3zgR7kDtPNVZ8qU",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0330 0622221",
+    "internationalPhoneNumber": "+92 330 0622221",
+    "formattedAddress": "1st floor, F Roman Grove 1 Sector F DHA Phase 1, Rawalpindi, 44000",
+    "location": {
+     "latitude": 33.520021899999996,
+     "longitude": 73.09235629999999
+    },
+    "rating": 4.4,
+    "googleMapsUri": "https://maps.google.com/?cid=11957718733007175918&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "http://www.skyfitness.pk/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 7,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 1,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: 7:00 AM – 1:00 AM",
+      "Wednesday: 7:00 AM – 1:00 AM",
+      "Thursday: 7:00 AM – 1:00 AM",
+      "Friday: 7:00 AM – 1:00 AM",
+      "Saturday: 7:00 AM – 1:00 AM",
+      "Sunday: 12:00 PM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 92,
+    "displayName": {
+     "text": "SKY Fitness Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJA3XXHwDt3zgRWSyhgG3Gze4",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0316 5380452",
+    "internationalPhoneNumber": "+92 316 5380452",
+    "formattedAddress": "Lane, next to Dare Arqam School, opposite Gate No. 5, Gulistan Colony Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5752254,
+     "longitude": 73.08801129999999
+    },
+    "googleMapsUri": "https://maps.google.com/?cid=17207627924864314457&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 13,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 16,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 13,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 16,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 13,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 16,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 13,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 16,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 13,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 16,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 13,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 16,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 6:00 AM – 1:00 PM, 4:00 PM – 12:00 AM",
+      "Tuesday: 6:00 AM – 1:00 PM, 4:00 PM – 12:00 AM",
+      "Wednesday: 6:00 AM – 1:00 PM, 4:00 PM – 12:00 AM",
+      "Thursday: 6:00 AM – 1:00 PM, 4:00 PM – 12:00 AM",
+      "Friday: 6:00 AM – 1:00 PM, 4:00 PM – 12:00 AM",
+      "Saturday: 6:00 AM – 1:00 PM, 4:00 PM – 12:00 AM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "displayName": {
+     "text": "Forge Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJfXslSQDt3zgRHMP-BT0_8qY",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 6145040",
+    "internationalPhoneNumber": "+92 51 6145040",
+    "formattedAddress": "phase 7, V8 mall Food street, 7 Bahria Expy, Bahria Town Intellectual Village, Islamabad, 46000",
+    "location": {
+     "latitude": 33.525804199999996,
+     "longitude": 73.0975421
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=12029747085986153244&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://www.instagram.com/gritfitprime_/profilecard/?igsh=cDJpdHo1MjMwYjAx",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 110,
+    "displayName": {
+     "text": "GritFit Prime",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJK0teAfWV3zgRHnHE2VGRoZ4",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0330 6483402",
+    "internationalPhoneNumber": "+92 330 6483402",
+    "formattedAddress": "68-F Food Street, Phase 7 Bahria Town, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.5280256,
+     "longitude": 73.09832329999999
+    },
+    "rating": 4.5,
+    "googleMapsUri": "https://maps.google.com/?cid=11430577109974937886&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 16,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 6:00 AM – 12:00 AM",
+      "Tuesday: 6:00 AM – 12:00 AM",
+      "Wednesday: 6:00 AM – 12:00 AM",
+      "Thursday: 6:00 AM – 12:00 AM",
+      "Friday: 6:00 AM – 12:00 AM",
+      "Saturday: 6:00 AM – 12:00 AM",
+      "Sunday: 4:00 – 11:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 147,
+    "displayName": {
+     "text": "Fitness Haven",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   },
+   {
+    "id": "ChIJ37La8xTt3zgRclqa4Z6e04Q",
+    "types": [
+     "gym",
+     "sports_activity_location",
+     "health",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0317 5110457",
+    "internationalPhoneNumber": "+92 317 5110457",
+    "formattedAddress": "First Floor, opposite Executive Marquee near Gate, Block E Police Foundation, Islamabad, 44000",
+    "location": {
+     "latitude": 33.5604681,
+     "longitude": 73.1348965
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=9571168038319446642&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 1,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 6,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 1,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 6:00 AM – 1:00 AM",
+      "Tuesday: 6:00 AM – 1:00 AM",
+      "Wednesday: 6:00 AM – 1:00 AM",
+      "Thursday: 6:00 AM – 1:00 AM",
+      "Friday: 6:00 AM – 1:00 AM",
+      "Saturday: 6:00 AM – 1:00 AM",
+      "Sunday: Closed"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 219,
+    "displayName": {
+     "text": "Fitness First Gym",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Gym",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "gym"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2820 @@
+{
+ "endpoint": "places:searchText",
+ "request": {
+  "textQuery": "biryani restaurant",
+  "origin": [
+   33.4786425,
+   73.07889569999999
+  ]
+ },
+ "response": {
+  "places": [
+   {
+    "id": "ChIJ60opmbrt3zgR9rK2Jpk701g",
+    "types": [
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0300 6765214",
+    "internationalPhoneNumber": "+92 300 6765214",
+    "formattedAddress": "Shop no 2 plaza, 54 Hub commercial, opposite Bahria Hospital OPD Gate, Bahria Safari Valley Phase 8 Bahria Safari Valley, Rawalpindi",
+    "location": {
+     "latitude": 33.490916299999995,
+     "longitude": 73.0991374
+    },
+    "rating": 4.9,
+    "googleMapsUri": "https://maps.google.com/?cid=6400525024389149430&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 12:00 AM",
+      "Tuesday: 11:00 AM – 12:00 AM",
+      "Wednesday: 11:00 AM – 12:00 AM",
+      "Thursday: 11:00 AM – 12:00 AM",
+      "Friday: 11:00 AM – 12:00 AM",
+      "Saturday: 11:00 AM – 12:00 AM",
+      "Sunday: 11:00 AM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 23,
+    "displayName": {
+     "text": "AlMadina Karachi Biryani",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJrWoubg-T3zgR7mBrhFZgbJ8",
+    "types": [
+     "indian_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 2000804",
+    "internationalPhoneNumber": "+92 51 2000804",
+    "formattedAddress": "SHOP NO 04 GROUND Floor Plaza 100-C Spring North Bahria Town Phase 7 Rawalpindi/Islamabad Spring, North, Rawalpindi, 46620",
+    "location": {
+     "latitude": 33.5170921,
+     "longitude": 73.084919
+    },
+    "rating": 4.5,
+    "googleMapsUri": "https://maps.google.com/?cid=11487662674220376302&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 30
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 10,
+        "minute": 30
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 10,
+        "minute": 30
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 10,
+        "minute": 30
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 10,
+        "minute": 30
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 10,
+        "minute": 30
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 30
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 10:30 AM – 12:00 AM",
+      "Tuesday: 10:30 AM – 12:00 AM",
+      "Wednesday: 10:30 AM – 12:00 AM",
+      "Thursday: 10:30 AM – 12:00 AM",
+      "Friday: 10:30 AM – 12:00 AM",
+      "Saturday: 11:30 AM – 12:00 AM",
+      "Sunday: 11:30 AM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 239,
+    "displayName": {
+     "text": "Karachi Cuizine",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Indian restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "reservable": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "indian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJS5rRBtXt3zgRo9cnEGY-8lQ",
+    "types": [
+     "pakistani_restaurant",
+     "indian_restaurant",
+     "meal_takeaway",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0337 9689922",
+    "internationalPhoneNumber": "+92 337 9689922",
+    "formattedAddress": "DHA Phase 1, Sector F Bahria Phase 7, Rawalpindi, 44000",
+    "location": {
+     "latitude": 33.522366999999996,
+     "longitude": 73.09418579999999
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=6121023451628558243&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 12:00 AM",
+      "Tuesday: 12:00 PM – 12:00 AM",
+      "Wednesday: 12:00 PM – 12:00 AM",
+      "Thursday: 12:00 PM – 12:00 AM",
+      "Friday: 12:00 PM – 12:00 AM",
+      "Saturday: 12:00 PM – 12:00 AM",
+      "Sunday: 12:00 PM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 69,
+    "displayName": {
+     "text": "Mian G Karachi Chicken Biryani",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Indian restaurant",
+     "languageCode": "en"
+    },
+    "delivery": true,
+    "reservable": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "indian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJjfpeKtjz3zgR5wnkntmhhDE",
+    "types": [
+     "indian_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0331 5032547",
+    "internationalPhoneNumber": "+92 331 5032547",
+    "formattedAddress": "Rafi commercial, near wazir cash and carry, Rafi Commerical Phase 8 Bahria Town, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.502570899999995,
+     "longitude": 73.0967332
+    },
+    "rating": 4.5,
+    "googleMapsUri": "https://maps.google.com/?cid=3568154760829995495&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 30
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 30
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 23,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 11:00 PM",
+      "Tuesday: 11:30 AM – 11:00 PM",
+      "Wednesday: 11:30 AM – 11:00 PM",
+      "Thursday: 11:00 AM – 11:00 PM",
+      "Friday: 11:00 AM – 11:00 PM",
+      "Saturday: 11:00 AM – 11:00 PM",
+      "Sunday: 11:00 AM – 11:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T18:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 69,
+    "displayName": {
+     "text": "Karachi Bombay Biryani",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Indian restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "indian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJw53oSLXt3zgReH1JX0Q3_PU",
+    "types": [
+     "asian_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0310 2509900",
+    "internationalPhoneNumber": "+92 310 2509900",
+    "formattedAddress": "Bahria town / phase 7, shop 4 / plaza 41, Plaza 41, Bahria Intellectual Village Bahria Town Intellectual Village, Rawalpindi, 44000",
+    "location": {
+     "latitude": 33.523055299999996,
+     "longitude": 73.09404789999999
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=17725103000219385208&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 9:00 AM – 12:00 AM",
+      "Tuesday: 9:00 AM – 12:00 AM",
+      "Wednesday: 9:00 AM – 12:00 AM",
+      "Thursday: 9:00 AM – 12:00 AM",
+      "Friday: 9:00 AM – 12:00 AM",
+      "Saturday: 9:00 AM – 12:00 AM",
+      "Sunday: 9:00 AM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 63,
+    "displayName": {
+     "text": "Karachi chaman biryani",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Asian restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "asian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJKzR1dvrz3zgRCbjLCGPz3Sw",
+    "types": [
+     "indian_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0331 4634600",
+    "internationalPhoneNumber": "+92 331 4634600",
+    "formattedAddress": "Shop #4, Sikander Heights, Hub commercial, Bahria Safari Valley Safari Valley Commercial Block Bahria Safari Valley, Rawalpindi",
+    "location": {
+     "latitude": 33.4910344,
+     "longitude": 73.09806379999999
+    },
+    "rating": 3.3,
+    "googleMapsUri": "https://maps.google.com/?cid=3233007714196764681&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 2,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 2:00 AM",
+      "Tuesday: 11:00 AM – 2:00 AM",
+      "Wednesday: 11:00 AM – 2:00 AM",
+      "Thursday: 11:00 AM – 2:00 AM",
+      "Friday: 11:00 AM – 2:00 AM",
+      "Saturday: 11:00 AM – 2:00 AM",
+      "Sunday: 11:00 AM – 2:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T21:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 78,
+    "displayName": {
+     "text": "Zam Zam Karachi Biryani",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Indian restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "indian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJNQVRwqOT3zgR6cMsCdM7VEU",
+    "types": [
+     "indian_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0321 2756194",
+    "internationalPhoneNumber": "+92 321 2756194",
+    "formattedAddress": "￼ Shop G6, Spring North، G39P+87W, Phase 7 Bahria Town, Islamabad, 46000",
+    "location": {
+     "latitude": 33.5182876,
+     "longitude": 73.0857517
+    },
+    "rating": 3.9,
+    "googleMapsUri": "https://maps.google.com/?cid=4995683664238789609&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 4,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 4:00 AM",
+      "Tuesday: 11:00 AM – 4:00 AM",
+      "Wednesday: 11:00 AM – 4:00 AM",
+      "Thursday: 11:00 AM – 4:00 AM",
+      "Friday: 11:00 AM – 4:00 AM",
+      "Saturday: 11:00 AM – 4:00 AM",
+      "Sunday: 11:00 AM – 4:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T23:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 881,
+    "displayName": {
+     "text": "Biryani Hub Bahria Town Phase 7",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Indian restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "indian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJ-_ybkniT3zgRTnlbqLSwGRQ",
+    "types": [
+     "chicken_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0308 1570668",
+    "internationalPhoneNumber": "+92 308 1570668",
+    "formattedAddress": "Bahria Intellectual Village Phase VII, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.5196875,
+     "longitude": 73.0871875
+    },
+    "rating": 4.1,
+    "googleMapsUri": "https://maps.google.com/?cid=1448383045141494094&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 30
+       },
+       "close": {
+        "day": 0,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 30
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 30
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 30
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 30
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 30
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 30
+       },
+       "close": {
+        "day": 6,
+        "hour": 23,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:30 – 11:00 PM",
+      "Tuesday: 12:30 – 11:00 PM",
+      "Wednesday: 12:30 – 11:00 PM",
+      "Thursday: 12:30 – 11:00 PM",
+      "Friday: 12:30 – 11:00 PM",
+      "Saturday: 12:30 – 11:00 PM",
+      "Sunday: 12:30 – 11:00 PM"
+     ],
+     "nextCloseTime": "2026-12-22T18:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 163,
+    "displayName": {
+     "text": "Karachi Naseeb Bombay Biryani bahira town phase 7",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Chicken restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "reservable": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "chicken_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJs1qYFEuT3zgRbTT5fj1el8s",
+    "types": [
+     "pakistani_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0340 8565473",
+    "internationalPhoneNumber": "+92 340 8565473",
+    "formattedAddress": "Street 19, Adiyala Rd, main markaz Sector 1 Gulshan Abad, Rawalpindi",
+    "location": {
+     "latitude": 33.531304,
+     "longitude": 73.060942
+    },
+    "rating": 4.8,
+    "googleMapsUri": "https://maps.google.com/?cid=14670297929398957165&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 12:00 AM",
+      "Tuesday: 11:00 AM – 12:00 AM",
+      "Wednesday: 11:00 AM – 12:00 AM",
+      "Thursday: 11:00 AM – 12:00 AM",
+      "Friday: 11:00 AM – 12:00 AM",
+      "Saturday: 11:00 AM – 12:00 AM",
+      "Sunday: 11:00 AM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 80,
+    "displayName": {
+     "text": "Karachi Student Biryani & Yakhni Pulao",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Pakistani restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "pakistani_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJv_n7TXON3zgRqLtHucaBEuU",
+    "types": [
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0329 5415143",
+    "internationalPhoneNumber": "+92 329 5415143",
+    "formattedAddress": "Bahria Town phase 8 hub commercial Hub, commercial Phase 8 Bahria Town, Rawalpindi, 00000",
+    "location": {
+     "latitude": 33.4786291,
+     "longitude": 73.0789278
+    },
+    "rating": 2,
+    "googleMapsUri": "https://maps.google.com/?cid=16506398274778282920&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 1,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 1,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 10:00 AM – 1:00 AM",
+      "Tuesday: 10:00 AM – 1:00 AM",
+      "Wednesday: 10:00 AM – 1:00 AM",
+      "Thursday: 10:00 AM – 1:00 AM",
+      "Friday: 10:00 AM – 1:00 AM",
+      "Saturday: 10:00 AM – 1:00 AM",
+      "Sunday: 10:00 AM – 1:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T20:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 2,
+    "displayName": {
+     "text": "Karachi student biryani and murgh paleio center",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant"
+   },
+   {
+    "id": "ChIJMWCfhdnt3zgRqgwq3covpIo",
+    "types": [
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 5172333",
+    "internationalPhoneNumber": "+92 51 5172333",
+    "formattedAddress": "Attar Plaza, No. 6, Lower Ground Floor, mini commercial, Phase 7 Bahria Town, Rawalpindi, 46220",
+    "location": {
+     "latitude": 33.5214549,
+     "longitude": 73.10769309999999
+    },
+    "rating": 3.9,
+    "googleMapsUri": "https://maps.google.com/?cid=9990162421755022506&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "websiteUri": "https://www.alfajarbiryani.com/",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 2,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 2:00 AM",
+      "Tuesday: 11:00 AM – 2:00 AM",
+      "Wednesday: 11:00 AM – 2:00 AM",
+      "Thursday: 11:00 AM – 2:00 AM",
+      "Friday: 11:00 AM – 2:00 AM",
+      "Saturday: 11:00 AM – 2:00 AM",
+      "Sunday: 11:00 AM – 2:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T21:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 200,
+    "displayName": {
+     "text": "Al Fajar Biryani Bahria Town Phase 7 Rawalpindi",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "reservable": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJf_LMlQCT3zgRPLfEKnFX7rc",
+    "types": [
+     "meal_delivery",
+     "chinese_noodle_restaurant",
+     "food_delivery",
+     "chinese_restaurant",
+     "indian_restaurant",
+     "meal_takeaway",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0310 8326474",
+    "internationalPhoneNumber": "+92 310 8326474",
+    "formattedAddress": "Nayab Valley, Street No.3, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.5385353,
+     "longitude": 73.0527671
+    },
+    "rating": 4.7,
+    "googleMapsUri": "https://maps.google.com/?cid=13253626896958404412&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 23,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 23,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 11:30 PM",
+      "Tuesday: 11:00 AM – 11:30 PM",
+      "Wednesday: 11:00 AM – 11:30 PM",
+      "Thursday: 11:00 AM – 11:30 PM",
+      "Friday: 11:00 AM – 11:30 PM",
+      "Saturday: 11:00 AM – 11:30 PM",
+      "Sunday: 11:00 AM – 11:30 PM"
+     ],
+     "nextCloseTime": "2026-12-22T18:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 111,
+    "displayName": {
+     "text": "Bitezey",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Indian restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "indian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJ5zbp6iTt3zgRJrlk9zbGFH4",
+    "types": [
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 2728881",
+    "internationalPhoneNumber": "+92 51 2728881",
+    "formattedAddress": "Shop no 2 ground floor 169، A plaza، Block D St, phase 4 Civic Center Bahria Town, راولپنڈی",
+    "location": {
+     "latitude": 33.5491503,
+     "longitude": 73.12360029999999
+    },
+    "rating": 3.9,
+    "googleMapsUri": "https://maps.google.com/?cid=9085104287694240038&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 11,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 4,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 11:00 AM – 4:00 AM",
+      "Tuesday: 11:00 AM – 4:00 AM",
+      "Wednesday: 11:00 AM – 4:00 AM",
+      "Thursday: 11:00 AM – 4:00 AM",
+      "Friday: 11:00 AM – 4:00 AM",
+      "Saturday: 11:00 AM – 4:00 AM",
+      "Sunday: 11:00 AM – 4:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T23:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 662,
+    "displayName": {
+     "text": "Biryani Hub Bahria Town Phase 4",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJwz08OgCN3zgRC6PTIf7zQx0",
+    "types": [
+     "pakistani_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0343 7523126",
+    "internationalPhoneNumber": "+92 343 7523126",
+    "formattedAddress": "Bahria Town, Sector C, Phase 8 Phase 8 dolphin Chowk, Rawalpindi",
+    "location": {
+     "latitude": 33.491155,
+     "longitude": 73.0723922
+    },
+    "rating": 4.1,
+    "googleMapsUri": "https://maps.google.com/?cid=2108797323354284811&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 9,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 9:00 AM – 12:00 AM",
+      "Tuesday: 9:00 AM – 12:00 AM",
+      "Wednesday: 9:00 AM – 12:00 AM",
+      "Thursday: 9:00 AM – 12:00 AM",
+      "Friday: 9:00 AM – 12:00 AM",
+      "Saturday: 9:00 AM – 12:00 AM",
+      "Sunday: 9:00 AM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 29,
+    "displayName": {
+     "text": "Karachi student biryani & pulao centre",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Pakistani restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "pakistani_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJ09zb-V2N3zgRBbYVoNt8yfc",
+    "types": [
+     "restaurant",
+     "asian_restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0319 5060679",
+    "internationalPhoneNumber": "+92 319 5060679",
+    "formattedAddress": "Sector i , Phase 8 , Main service road ,Bahriatown, Phase 8 I, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.484967,
+     "longitude": 73.0756871
+    },
+    "rating": 5,
+    "googleMapsUri": "https://maps.google.com/?cid=17854939480412501509&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 13,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 30
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 1:00 PM – 3:30 AM",
+      "Tuesday: 1:00 PM – 3:30 AM",
+      "Wednesday: 1:00 PM – 3:30 AM",
+      "Thursday: 1:00 PM – 3:30 AM",
+      "Friday: 1:00 PM – 3:30 AM",
+      "Saturday: 1:00 PM – 3:30 AM",
+      "Sunday: 1:00 PM – 3:30 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:30:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 19,
+    "displayName": {
+     "text": "Rice Hub",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant"
+   },
+   {
+    "id": "ChIJ4V_0tUzt3zgRdBfQ6uyl3Ww",
+    "types": [
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0300 8368616",
+    "internationalPhoneNumber": "+92 300 8368616",
+    "formattedAddress": "H49R+Q6P, Central Rd, PWD Housing Society Sector C PWD Society, Rawalpindi",
+    "location": {
+     "latitude": 33.5694632,
+     "longitude": 73.14058840000001
+    },
+    "rating": 3.9,
+    "googleMapsUri": "https://maps.google.com/?cid=7844608562919642996&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+     ]
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 214,
+    "displayName": {
+     "text": "Karachi Biryani & BBQ Restaurant اصل لاہوری ناشتہ Asal Lahori Nashta",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJHXw5O1CN3zgR91OHxv0xkGU",
+    "types": [
+     "barbecue_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0300 2849371",
+    "internationalPhoneNumber": "+92 300 2849371",
+    "formattedAddress": "Plot no 13 basement hall, overseas 05 commercial, 05, Overseas, commercial Phase 08 Bahria Town, Rawalpindi",
+    "location": {
+     "latitude": 33.5024782,
+     "longitude": 73.0710616
+    },
+    "rating": 4.7,
+    "googleMapsUri": "https://maps.google.com/?cid=7318404360504300535&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 3,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 3,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 10:00 AM – 3:00 AM",
+      "Tuesday: 10:00 AM – 3:00 AM",
+      "Wednesday: 10:00 AM – 3:00 AM",
+      "Thursday: 10:00 AM – 3:00 AM",
+      "Friday: 10:00 AM – 3:00 AM",
+      "Saturday: 10:00 AM – 3:00 AM",
+      "Sunday: 10:00 AM – 3:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T22:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 56,
+    "displayName": {
+     "text": "Taj Mahal Restaurant & Biryani House",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Barbecue restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "barbecue_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJN6eRCKSV3zgRrIMO1iuNdW4",
+    "types": [
+     "asian_restaurant",
+     "indian_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "formattedAddress": "Madina Market, B-Block Block B Satellite Town, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.6365254,
+     "longitude": 73.0703259
+    },
+    "rating": 4.2,
+    "googleMapsUri": "https://maps.google.com/?cid=7959423135861605292&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 4,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 10,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 4,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 10:00 AM – 4:00 AM",
+      "Tuesday: 10:00 AM – 4:00 AM",
+      "Wednesday: 10:00 AM – 4:00 AM",
+      "Thursday: 10:00 AM – 4:00 AM",
+      "Friday: 10:00 AM – 4:00 AM",
+      "Saturday: 10:00 AM – 4:00 AM",
+      "Sunday: 10:00 AM – 4:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T23:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 404,
+    "displayName": {
+     "text": "Karachi Qalandari Biryani & Pakwan Centre",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Indian restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "indian_restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJX6cZmIvt3zgRCY-Ij419DCg",
+    "types": [
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "(051) 2374687",
+    "internationalPhoneNumber": "+92 51 2374687",
+    "formattedAddress": "Jannat Arcade block C pwd behind al-noor chemist, Block A Police Foundation, Islamabad",
+    "location": {
+     "latitude": 33.5659828,
+     "longitude": 73.1384735
+    },
+    "rating": 4,
+    "googleMapsUri": "https://maps.google.com/?cid=2885819508189597449&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 6,
+        "hour": 0,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 12,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 0,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 12:00 PM – 12:00 AM",
+      "Tuesday: 12:00 PM – 12:00 AM",
+      "Wednesday: 12:00 PM – 12:00 AM",
+      "Thursday: 12:00 PM – 12:00 AM",
+      "Friday: 12:00 PM – 12:00 AM",
+      "Saturday: 12:00 PM – 12:00 AM",
+      "Sunday: 12:00 PM – 12:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T19:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+    "userRatingCount": 209,
+    "displayName": {
+     "text": "Biryani & Pulao Restaurant",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Restaurant",
+     "languageCode": "en"
+    },
+    "takeout": true,
+    "delivery": true,
+    "dineIn": true,
+    "reservable": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "restaurant",
+    "priceRange": {
+     "startPrice": {
+      "currencyCode": "PKR",
+      "units": "1"
+     },
+     "endPrice": {
+      "currencyCode": "PKR",
+      "units": "1000"
+     }
+    }
+   },
+   {
+    "id": "ChIJ-2kknMLz3zgRZj-aid0kH5s",
+    "types": [
+     "asian_restaurant",
+     "restaurant",
+     "food",
+     "point_of_interest",
+     "establishment"
+    ],
+    "nationalPhoneNumber": "0319 5060679",
+    "internationalPhoneNumber": "+92 319 5060679",
+    "formattedAddress": "Rafi Commercial, Main Boulevard, Rafi Block Phase 8 Bahria Town, Rawalpindi, 46000",
+    "location": {
+     "latitude": 33.485183299999996,
+     "longitude": 73.07572309999999
+    },
+    "rating": 3.8,
+    "googleMapsUri": "https://maps.google.com/?cid=11177693334071820134&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "regularOpeningHours": {
+     "openNow": true,
+     "periods": [
+      {
+       "open": {
+        "day": 0,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 1,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 1,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 2,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 2,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 3,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 3,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 4,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 4,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 5,
+        "hour": 2,
+        "minute": 0
+       }
+      },
+      {
+       "open": {
+        "day": 5,
+        "hour": 14,
+        "minute": 30
+       },
+       "close": {
+        "day": 6,
+        "hour": 2,
+        "minute": 30
+       }
+      },
+      {
+       "open": {
+        "day": 6,
+        "hour": 14,
+        "minute": 0
+       },
+       "close": {
+        "day": 0,
+        "hour": 2,
+        "minute": 0
+       }
+      }
+     ],
+     "weekdayDescriptions": [
+      "Monday: 2:00 PM – 2:00 AM",
+      "Tuesday: 2:00 PM – 2:00 AM",
+      "Wednesday: 2:00 PM – 2:00 AM",
+      "Thursday: 2:00 PM – 2:00 AM",
+      "Friday: 2:30 PM – 2:30 AM",
+      "Saturday: 2:00 PM – 2:00 AM",
+      "Sunday: 2:00 PM – 2:00 AM"
+     ],
+     "nextCloseTime": "2026-12-22T21:00:00Z"
+    },
+    "businessStatus": "OPERATIONAL",
+    "userRatingCount": 13,
+    "displayName": {
+     "text": "Rice Hub Bar-B-Q",
+     "languageCode": "en"
+    },
+    "primaryTypeDisplayName": {
+     "text": "Asian restaurant",
+     "languageCode": "en"
+    },
+    "dineIn": true,
+    "currentOpeningHours": {
+     "openNow": true
+    },
+    "primaryType": "asian_restaurant"
+   }
+  ]
+ }
+}
